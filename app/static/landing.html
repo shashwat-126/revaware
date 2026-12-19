@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevAware: keep stored AI answers correct when documents change</title>
+<meta name="description" content="RevAware is a dependency-guided, uncertainty-aware maintenance engine for retrieval-augmented generation. After a document revision it decides, for every stored answer, whether to retain, revalidate, recompute or send it for review.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fbf'/%3E%3Cpath d='M18 44V20h16a9 9 0 0 1 2 17.8L44 44h-8l-6-5h-4v5zm8-12h8a2.8 2.8 0 0 0 0-5.6h-8z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0b1b33;--navy2:#13305a;--blue:#2f7df6;--blue-d:#1f5fbf;--ink:#16202e;--muted:#5a6678;--line:#e3e8ef;--bg:#f6f8fb;--card:#fff;--green:#1f9d63;--amber:#d98a0b;--red:#d9503f;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:var(--blue-d)}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,27,51,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.2px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:16px}
+nav .links{display:flex;gap:18px;margin-left:auto;align-items:center}
+nav .links a{color:#c9d6ea;text-decoration:none;font-size:14.5px}nav .links a:hover{color:#fff}
+.btn{display:inline-block;background:var(--blue);color:#fff!important;text-decoration:none;padding:11px 22px;border-radius:11px;font-weight:650;font-size:15.5px;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(47,125,246,.35);transition:transform .12s,background .12s}
+.btn:hover{background:#4a8ff8;transform:translateY(-1px)}.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45);box-shadow:none}.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.sm{padding:8px 16px;font-size:14px;box-shadow:none}
+header.hero{background:radial-gradient(1200px 500px at 80% -10%,#1d4a8c 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:84px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:5px 13px;border-radius:99px;font-size:13px;color:#cfe0ff;margin-bottom:18px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.12;margin:0 0 18px;letter-spacing:-.6px}
+.hero p.lead{font-size:18.5px;color:#d3e0f5;max-width:560px;margin:0 0 28px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero figure{margin:0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero figure img{border-radius:9px}.hero figcaption{color:#5a6678;font-size:12.5px;padding:8px 8px 4px}
+.stats{margin-top:-34px;position:relative;z-index:5}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:0 10px 30px rgba(15,30,60,.08)}
+.stat b{display:block;font-size:30px;color:var(--blue-d);line-height:1.1;letter-spacing:-.5px}.stat span{font-size:13.5px;color:var(--muted)}
+section{padding:78px 0}section.alt{background:var(--bg)}
+h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.4px;margin:0 0 12px;line-height:1.2}
+.kicker{color:var(--blue-d);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px}
+.sub{color:var(--muted);max-width:720px;font-size:17px;margin:0 0 34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15.5px}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:10px;letter-spacing:.3px}
+.p-green{background:#e3f5ec;color:#157a4b}.p-blue{background:#e4eefe;color:#1f5fbf}.p-red{background:#fde8e5;color:#b8402f}.p-amber{background:#fdf1dc;color:#9a6407}
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(15,30,60,.10)}
+.shot figcaption{font-size:14px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line);background:#fbfcfe}
+figure{margin:0}
+.steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;position:relative;font-size:15.5px}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps li b{display:block;font-size:16px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.charts .shot img{background:#fff}
+table.api{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.api th,table.api td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}table.api th{background:#f0f4fa;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+code{font-family:"SFMono-Regular",Consolas,Menlo,monospace;background:#eef2f8;padding:2px 7px;border-radius:6px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chips span{background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:99px;font-size:14px;color:#2c3a50}
+.note{background:#fff8e8;border:1px solid #f3dca4;border-radius:14px;padding:16px 20px;color:#6b4d06;font-size:15px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.team .card{text-align:center}.team .av{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#7ab2ff);color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px}
+.cta-band{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;text-align:center;padding:70px 0}
+.cta-band p{color:#cfe0ff;max-width:620px;margin:0 auto 26px;font-size:18px}
+footer{background:#08142a;color:#9fb2d0;padding:30px 0;font-size:14px}footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+ul.tick{list-style:none;padding:0;margin:0}ul.tick li{padding:6px 0 6px 28px;position:relative;font-size:16px}ul.tick li:before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:800}
+@media(max-width:900px){.hero .wrap,.two,.gallery{grid-template-columns:1fr}.stats .grid,.cards4,.team{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}nav .links a:not(.btn){display:none}header.hero{padding:56px 0 60px}}
+@media(max-width:520px){.stats .grid,.cards4,.team{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/"><i>R</i>RevAware</a>
+  <div class="links"><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#app">Application</a><a href="#build">Architecture &amp; API</a><a href="#team">Team</a><a class="btn sm" href="/login">Try now</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="badge">Revision-aware retrieval-augmented generation</span>
+    <h1>Keep stored AI answers correct when documents change.</h1>
+    <p class="lead">RevAware is a dependency-guided, uncertainty-aware maintenance engine. After a document revision it decides, for every stored answer, whether to <b>retain</b>, <b>revalidate</b>, <b>recompute</b> or <b>send it to a person</b>, and it shows exactly why.</p>
+    <div class="cta"><a class="btn" href="/login">Try now &rarr;</a><a class="btn ghost" href="#how">See how it works</a></div>
+  </div>
+  <figure><img src="/static/img/ui-revised.webp" alt="RevAware interface showing answers after a revision with impact class and action taken"><figcaption>The application after a revision: every answer shows its impact, the action taken and why.</figcaption></figure>
+</div></header>
+
+<div class="stats"><div class="wrap"><div class="grid">
+  <div class="stat"><b>0</b><span>stale answers retained on 89 development scenarios, against 42 to 141 for four related strategies</span></div>
+  <div class="stat"><b>0.923</b><span>fact recall at precision 1.000 for verified LLM extraction on an external clinic set (regex: 0.615)</span></div>
+  <div class="stat"><b>~23%</b><span>fewer tokens than a full refresh at the same correctness on the frozen test set</span></div>
+  <div class="stat"><b>59% &rarr; 0</b><span>token saving falls from 59% to near zero as the share of revised facts grows from 1% to 70%</span></div>
+</div></div></div>
+
+<section id="problem"><div class="wrap two">
+  <div>
+    <div class="kicker">The problem</div>
+    <h2>Stored answers go stale, and nobody tells you.</h2>
+    <p class="sub" style="margin-bottom:14px">Many RAG systems store the answers they generate. When a source document is revised, some of those answers silently become wrong. Refreshing everything is expensive; keeping everything is unsafe.</p>
+    <ul class="tick"><li>A price changes, but a bundle price derived from it is not edited in the text.</li><li>A document-level cache keeps the old bundle answer because its own paragraph did not change.</li><li>RevAware follows the facts each answer depends on and regenerates exactly the affected ones.</li></ul>
+  </div>
+  <figure class="shot"><img src="/static/img/stale-example.png" alt="Example: storage price changes from 20 to 25 and the derived suite price must change from 28 to 33" loading="lazy"><figcaption>A revision that changes a derived answer without editing its own sentence.</figcaption></figure>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+  <div class="kicker">The solution</div>
+  <h2>Four actions, chosen per answer, with a reason for each.</h2>
+  <p class="sub">The system extracts facts and rules from the old and the new version, builds dependency graphs, computes impact signals and applies an uncertainty policy. A missing link is never taken as proof of safety.</p>
+  <div class="cards4">
+    <div class="card"><span class="pill p-green">RETAIN</span><h3>Keep it</h3><p>Every dependency was checked and is unchanged. No model call is needed.</p></div>
+    <div class="card"><span class="pill p-blue">REVALIDATE</span><h3>Re-check it</h3><p>Something is unclear. A short check against the new facts decides; it falls back to recomputing.</p></div>
+    <div class="card"><span class="pill p-red">RECOMPUTE</span><h3>Regenerate it</h3><p>A fact, rule or evidence it depends on changed. Only these answers are regenerated.</p></div>
+    <div class="card"><span class="pill p-amber">REVIEW</span><h3>Ask a person</h3><p>Sources disagree and the conflict cannot be resolved. The answer waits in a review queue.</p></div>
+  </div>
+  <div class="two" style="margin-top:44px">
+    <figure class="shot"><img src="/static/img/architecture.png" alt="Architecture of the maintenance pipeline" loading="lazy"><figcaption>Architecture: ingestion and diff, verified extraction, dependency graphs, impact analysis, uncertainty policy, execution and audit.</figcaption></figure>
+    <ol class="steps">
+      <li><b>Diff the versions</b>Chunk both versions and find what was added, modified or deleted.</li>
+      <li><b>Extract and verify</b>Read facts and derivation rules; the language model proposes, code verifies.</li>
+      <li><b>Build dependency graphs</b>Old and new graphs show which answers depend on which facts.</li>
+      <li><b>Score the impact</b>Hard signals mean certain impact; warnings mean &ldquo;check it&rdquo;.</li>
+      <li><b>Act and record</b>Execute the action, count the tokens and write an audit record.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <figure class="shot"><img src="/static/img/flowchart.png" alt="Decision flowchart for one stored answer" loading="lazy"><figcaption>The decision flow for one stored answer.</figcaption></figure>
+  <div>
+    <div class="kicker">Verified generative AI</div>
+    <h2>The model proposes. Code verifies.</h2>
+    <p class="sub" style="margin-bottom:14px">Language models read unusual phrasing well but can invent values. RevAware lets the model propose facts and lets ordinary code decide what is accepted.</p>
+    <ul class="tick"><li>Every fact must quote one real sentence from the document.</li><li>The entity must be in that sentence, and the number must sit next to its unit.</li><li>Case, spacing and unit spelling are repaired; anything else is rejected and counted.</li><li>Accepted facts keep their exact source span, so every answer can be traced.</li></ul>
+    <p style="margin-top:14px"><img src="/static/img/verify.png" alt="Verification flow: accept, repair or reject" loading="lazy" style="border:1px solid var(--line);border-radius:12px"></p>
+  </div>
+</div></section>
+
+<section class="alt" id="results"><div class="wrap">
+  <div class="kicker">Results</div>
+  <h2>Safer than document-level invalidation, cheaper than a full refresh.</h2>
+  <p class="sub">Measured on the project's own datasets, with paired statistical tests and a code freeze that keeps held-out data untouched.</p>
+  <div class="charts">
+    <figure class="shot"><img src="/static/img/chart-stale.png" alt="Stale answers retained by each strategy" loading="lazy"><figcaption>Stale answers retained on 89 development scenarios: 0 for RevAware, 24 to 141 for related strategies.</figcaption></figure>
+    <figure class="shot"><img src="/static/img/chart-saving.png" alt="Token saving by dataset" loading="lazy"><figcaption>Token saving against a full refresh, by dataset, with 95% intervals.</figcaption></figure>
+    <figure class="shot"><img src="/static/img/chart-regime.png" alt="Token saving against the share of facts revised" loading="lazy"><figcaption>The saving is a regime: largest when a revision touches a small part of the store.</figcaption></figure>
+  </div>
+  <div class="cards4" style="margin-top:24px;grid-template-columns:repeat(3,1fr)">
+    <div class="card"><h3>Robust to missing links</h3><p>With half of the dependency edges removed, false retention rose only from 0.182 to 0.236, against 0.227 to 0.391 for an old-graph method.</p></div>
+    <div class="card"><h3>Held-out extraction</h3><p>A pre-registered, run-once evaluation on frozen code met its threshold; a second model family reproduced the result.</p></div>
+    <div class="card"><h3>Auditable</h3><p>Every decision stores its signals, reasons and dependency path, and answers in doubt go to a review queue.</p></div>
+  </div>
+  <!--<div class="note" style="margin-top:26px"><b>Scope.</b> RevAware is a research prototype. It was evaluated on small datasets whose labels were drafted by an AI assistant, and independent human annotation is planned. Results should be read within that scope.</div> -->
+</div></section>
+
+<section id="app"><div class="wrap">
+  <div class="kicker">The application</div>
+  <h2>See every decision and why it was made.</h2>
+  <p class="sub">Load a scenario or paste your own text, apply a revision and inspect the impact, the dependency graph, the review queue and the audit trail.</p>
+  <div class="gallery">
+    <figure class="shot"><img src="/static/img/ui-loaded.webp" alt="Application with documents and stored answers" loading="lazy"><figcaption><b>1. Load documents.</b> Version 1, an editable version 2, and stored answers with their evidence.</figcaption></figure>
+    <figure class="shot"><img src="/static/img/ui-revised.webp" alt="Answers after revision" loading="lazy"><figcaption><b>2. Apply the revision.</b> Changed text is highlighted and each answer shows impact and action.</figcaption></figure>
+    <figure class="shot"><img src="/static/img/ui-impact.webp" alt="Impact and cost tab" loading="lazy"><figcaption><b>3. Impact and cost.</b> Actions taken, tokens against a full refresh and a per-question table.</figcaption></figure>
+    <figure class="shot"><img src="/static/img/ui-graph.webp" alt="Dependency graph" loading="lazy"><figcaption><b>4. Dependency graph.</b> The changed fact and the answers that depend on it.</figcaption></figure>
+  </div>
+  <p style="text-align:center;margin-top:30px"><a class="btn" href="/login">Try now &rarr;</a></p>
+</div></section>
+
+<section class="alt" id="build"><div class="wrap">
+  <div class="kicker">Architecture &amp; API</div>
+  <h2>A small, inspectable service.</h2>
+  <p class="sub">A Python library (<code>revaware</code>) does the work; a Flask application serves the interface and a JSON API; state lives in SQLite with write-ahead logging.</p>
+  <div class="two" style="align-items:start">
+    <div>
+      <table class="api"><thead><tr><th>Route</th><th>Method</th><th>Purpose</th></tr></thead><tbody>
+        <tr><td><code>/api/scenarios</code></td><td>GET</td><td>List scenario sets</td></tr>
+        <tr><td><code>/api/session</code></td><td>POST</td><td>Create a session</td></tr>
+        <tr><td><code>/api/session/&lt;id&gt;/revise</code></td><td>POST</td><td>Apply a revision, return decisions</td></tr>
+        <tr><td><code>/api/session/&lt;id&gt;/audit</code></td><td>GET</td><td>Audit record per answer</td></tr>
+        <tr><td><code>/api/health</code></td><td>GET</td><td>Service status</td></tr>
+        <tr><td><code>/auth/login</code></td><td>POST</td><td>Sign in with an access key</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <p style="margin-top:0"><b>Built with</b></p>
+      <div class="chips"><span>Python 3.12</span><span>Flask</span><span>gunicorn</span><span>SQLite (WAL)</span><span>BM25 retrieval</span><span>Regex + LLM extraction</span><span>Verification layer</span><span>Docker</span><span>Render</span><span>pytest</span></div>
+      <p style="margin-top:20px"><b>Use cases</b></p>
+      <ul class="tick"><li>Support assistants over FAQs and price lists</li><li>Benefits, insurance and policy handbooks</li><li>Technical documentation and service limits</li><li>Compliance and notice-period documents</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <div class="kicker">The team</div>
+  <!-- <h2>Built at M S Ramaiah Institute of Technology.</h2>
+  <p class="sub">Department of Computer Science and Engineering, Bangalore, for the course CSL74: Skill Enhancement Laboratory, under the guidance of Dr Sangeetha V.</p> -->
+  <div class="team">
+    <div class="card"><div class="av">LB</div><h3>Lavanya Bingi</h3><p>1MS23CS098</p></div>
+    <div class="card"><div class="av">RL</div><h3>Rajuri Likhitha</h3><p>1MS23CS149</p></div>
+    <div class="card"><div class="av">SJ</div><h3>Sanjay J</h3><p>1MS23CS165</p></div>
+    <div class="card"><div class="av">SK</div><h3>Shashwat Kumar</h3><p>1MS23CS168</p></div>
+  </div>
+</div></section>
+
+<div class="cta-band"><div class="wrap">
+  <h2 style="color:#fff">Ready to see it work?</h2>
+  <p>Sign in with the access key you were given, load a scenario and watch only the affected answers change.</p>
+  <a class="btn" href="/login">Try now &rarr;</a>
+</div></div>
+<footer><div class="wrap"><span>RevAware &middot; revision-aware RAG &middot; research prototype</span><span>MSRIT, Department of CSE &middot; CSL74</span></div></footer>
+</body>
+</html>

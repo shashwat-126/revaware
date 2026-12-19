@@ -1,0 +1,213 @@
+{
+ "scenario_id": "held_faq_02",
+ "domain": "faq",
+ "split": "heldout",
+ "revision_types": [
+  "paraphrase"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "pricing": "## What does Pro Tier cost?\nPro Tier costs 30 dollars a month.\n\n## What does Lite Tier cost?\nLite Tier costs 10 dollars a month.\n\n## What is Duo Pack?\nThe total cost of Duo Pack is Pro Tier and Lite Tier together.\n"
+  },
+  "v2": {
+   "pricing": "## What does Pro Tier cost?\nPro Tier is billed 30 dollars each month.\n\n## What does Lite Tier cost?\nLite Tier costs 10 dollars a month.\n\n## What is Duo Pack?\nThe total cost of Duo Pack is Pro Tier and Lite Tier together.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Pro Tier",
+    "relation": "cost",
+    "value": 30.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "pricing",
+    "chunk_id": "pricing#0",
+    "span": "Pro Tier costs 30 dollars a month"
+   },
+   {
+    "entity": "Lite Tier",
+    "relation": "cost",
+    "value": 10.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "pricing",
+    "chunk_id": "pricing#1",
+    "span": "Lite Tier costs 10 dollars a month"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Pro Tier",
+    "relation": "cost",
+    "value": 30.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "pricing",
+    "chunk_id": "pricing#0",
+    "span": "Pro Tier is billed 30 dollars each month"
+   },
+   {
+    "entity": "Lite Tier",
+    "relation": "cost",
+    "value": 10.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "pricing",
+    "chunk_id": "pricing#1",
+    "span": "Lite Tier costs 10 dollars a month"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Duo Pack",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Pro Tier",
+     "Lite Tier"
+    ],
+    "form": "natural",
+    "doc": "pricing",
+    "chunk_id": "pricing#2",
+    "span": "The total cost of Duo Pack is Pro Tier and Lite Tier together"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Duo Pack",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Pro Tier",
+     "Lite Tier"
+    ],
+    "form": "natural",
+    "doc": "pricing",
+    "chunk_id": "pricing#2",
+    "span": "The total cost of Duo Pack is Pro Tier and Lite Tier together"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Pro Tier|cost",
+    "target": "Duo Pack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Lite Tier|cost",
+    "target": "Duo Pack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Pro Tier|cost",
+    "target": "Duo Pack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Lite Tier|cost",
+    "target": "Duo Pack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Pro Tier?",
+   "key": "Pro Tier|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "pricing#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What would Duo Pack set me back per month?",
+   "key": "Duo Pack|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 40.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 40.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "pricing#0",
+    "pricing#1",
+    "pricing#2"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the cost of Lite Tier?",
+   "key": "Lite Tier|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 10.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 10.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "pricing#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

@@ -1,0 +1,1187 @@
+{
+ "scenario_id": "tech_pilot_007",
+ "domain": "tech",
+ "split": "test",
+ "revision_types": [
+  "scope_change"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 6
+ },
+ "documents": {
+  "v1": {
+   "services": "## Orders Service\nOrders Service supports 190 requests per second. The timeout of Orders Service is 13 seconds. Orders Service requires 2432 megabytes of memory. Orders Service is billed at 1850 dollars monthly.\n\n## Messaging Service\nMessaging Service supports 280 requests per second. Messaging Service times out after 9 seconds. The memory of Messaging Service is 2240 megabytes. The cost of Messaging Service is 1550 dollars per month.\n\n## Billing Service\nBilling Service is rated for 490 requests per second. The timeout of Billing Service is 24 seconds. The memory of Billing Service is 3200 megabytes. Billing Service costs 300 dollars per month.\n\n## Search Service\nThe capacity of Search Service is 140 requests per second. Search Service times out after 47 seconds. The memory of Search Service is 2560 megabytes. The cost of Search Service is 1200 dollars per month.\n\n## Shipping Service\nThe capacity of Shipping Service is 220 requests per second. Shipping Service times out after 9 seconds. The memory of Shipping Service is 1472 megabytes. Shipping Service is billed at 1300 dollars monthly.\n\n## Catalog Service\nCatalog Service supports 440 requests per second. The timeout of Catalog Service is 18 seconds. The memory of Catalog Service is 1216 megabytes. Catalog Service costs 1650 dollars per month.",
+   "architecture": "## West Cluster\nThe effective capacity of West Cluster is the minimum of the capacity of Orders Service, Messaging Service and Billing Service. The total memory of West Cluster is the sum of the memory of Orders Service, Messaging Service and Billing Service. The total cost of West Cluster is the sum of the cost of Orders Service, Messaging Service and Billing Service.\n\n## East Cluster\nThe effective capacity of East Cluster is the minimum of the capacity of Search Service, Shipping Service and Catalog Service. The total memory of East Cluster is the sum of the memory of Search Service, Shipping Service and Catalog Service. The total cost of East Cluster is the sum of the cost of Search Service, Shipping Service and Catalog Service.\n\n## Global Platform\nWest Cluster and East Cluster together provide the combined capacity of Global Platform. The total memory of Global Platform is the sum of the memory of West Cluster and East Cluster. West Cluster and East Cluster together provide the combined cost of Global Platform.",
+   "operations": "## Orders Service operations\nThe on-call rotation for Orders Service changes on Tuesdays.\n\n## Messaging Service operations\nThe on-call rotation for Messaging Service changes on Tuesdays.\n\n## Billing Service operations\nThe on-call rotation for Billing Service changes on Wednesdays.\n\n## Search Service operations\nThe on-call rotation for Search Service changes on Mondays.\n\n## Shipping Service operations\nThe on-call rotation for Shipping Service changes on Tuesdays.\n\n## Catalog Service operations\nThe on-call rotation for Catalog Service changes on Wednesdays."
+  },
+  "v2": {
+   "services": "## Orders Service\nOrders Service supports 190 requests per second. The timeout of Orders Service is 13 seconds. Orders Service requires 2432 megabytes of memory. Orders Service is billed at 1850 dollars monthly.\n\n## Messaging Service\nMessaging Service supports 280 requests per second. Messaging Service times out after 9 seconds. The memory of Messaging Service is 2240 megabytes. The cost of Messaging Service is 1550 dollars per month.\n\n## Billing Service\nBilling Service is rated for 490 requests per second. The timeout of Billing Service is 24 seconds. The memory of Billing Service is 3200 megabytes. Billing Service costs 300 dollars per month.\n\n## Search Service\nThe capacity of Search Service is 140 requests per second. Search Service times out after 47 seconds. The memory of Search Service is 2560 megabytes. The cost of Search Service is 1200 dollars per month.\n\n## Shipping Service\nThe capacity of Shipping Service is 220 requests per second. Shipping Service times out after 9 seconds. The memory of Shipping Service is 1472 megabytes. Shipping Service is billed at 1300 dollars monthly.\n\n## Catalog Service\nCatalog Service supports 440 requests per second. The timeout of Catalog Service is 18 seconds. The memory of Catalog Service is 1216 megabytes. Catalog Service costs 1650 dollars per month, but only in the EU region.",
+   "architecture": "## West Cluster\nThe effective capacity of West Cluster is the minimum of the capacity of Orders Service, Messaging Service and Billing Service. The total memory of West Cluster is the sum of the memory of Orders Service, Messaging Service and Billing Service. The total cost of West Cluster is the sum of the cost of Orders Service, Messaging Service and Billing Service.\n\n## East Cluster\nThe effective capacity of East Cluster is the minimum of the capacity of Search Service, Shipping Service and Catalog Service. The total memory of East Cluster is the sum of the memory of Search Service, Shipping Service and Catalog Service. The total cost of East Cluster is the sum of the cost of Search Service, Shipping Service and Catalog Service.\n\n## Global Platform\nWest Cluster and East Cluster together provide the combined capacity of Global Platform. The total memory of Global Platform is the sum of the memory of West Cluster and East Cluster. West Cluster and East Cluster together provide the combined cost of Global Platform.",
+   "operations": "## Orders Service operations\nThe on-call rotation for Orders Service changes on Tuesdays.\n\n## Messaging Service operations\nThe on-call rotation for Messaging Service changes on Tuesdays.\n\n## Billing Service operations\nThe on-call rotation for Billing Service changes on Wednesdays.\n\n## Search Service operations\nThe on-call rotation for Search Service changes on Mondays.\n\n## Shipping Service operations\nThe on-call rotation for Shipping Service changes on Tuesdays.\n\n## Catalog Service operations\nThe on-call rotation for Catalog Service changes on Wednesdays."
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Billing Service",
+    "relation": "capacity",
+    "value": 490.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Billing Service",
+    "relation": "cost",
+    "value": 300.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Billing Service",
+    "relation": "memory",
+    "value": 3200.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Billing Service",
+    "relation": "timeout",
+    "value": 24.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "capacity",
+    "value": 440.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "cost",
+    "value": 1650.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "memory",
+    "value": 1216.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "timeout",
+    "value": 18.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Messaging Service",
+    "relation": "capacity",
+    "value": 280.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Messaging Service",
+    "relation": "cost",
+    "value": 1550.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Messaging Service",
+    "relation": "memory",
+    "value": 2240.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Messaging Service",
+    "relation": "timeout",
+    "value": 9.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "capacity",
+    "value": 190.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "cost",
+    "value": 1850.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "memory",
+    "value": 2432.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "timeout",
+    "value": 13.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "capacity",
+    "value": 140.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "cost",
+    "value": 1200.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "memory",
+    "value": 2560.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "timeout",
+    "value": 47.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "capacity",
+    "value": 220.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "cost",
+    "value": 1300.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "memory",
+    "value": 1472.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "timeout",
+    "value": 9.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Billing Service",
+    "relation": "capacity",
+    "value": 490.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Billing Service",
+    "relation": "cost",
+    "value": 300.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Billing Service",
+    "relation": "memory",
+    "value": 3200.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Billing Service",
+    "relation": "timeout",
+    "value": 24.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "capacity",
+    "value": 440.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "cost",
+    "value": 1650.0,
+    "unit": "dollars per month",
+    "scope": "the EU region",
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "memory",
+    "value": 1216.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "timeout",
+    "value": 18.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Messaging Service",
+    "relation": "capacity",
+    "value": 280.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Messaging Service",
+    "relation": "cost",
+    "value": 1550.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Messaging Service",
+    "relation": "memory",
+    "value": 2240.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Messaging Service",
+    "relation": "timeout",
+    "value": 9.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "capacity",
+    "value": 190.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "cost",
+    "value": 1850.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "memory",
+    "value": 2432.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "timeout",
+    "value": 13.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "capacity",
+    "value": 140.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "cost",
+    "value": 1200.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "memory",
+    "value": 2560.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "timeout",
+    "value": 47.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "capacity",
+    "value": 220.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "cost",
+    "value": 1300.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "memory",
+    "value": 1472.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "timeout",
+    "value": 9.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "East Cluster",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Search Service",
+     "Shipping Service",
+     "Catalog Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "East Cluster",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Search Service",
+     "Shipping Service",
+     "Catalog Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "East Cluster",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Search Service",
+     "Shipping Service",
+     "Catalog Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "West Cluster",
+     "East Cluster"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "West Cluster",
+     "East Cluster"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "West Cluster",
+     "East Cluster"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "West Cluster",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Orders Service",
+     "Messaging Service",
+     "Billing Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "West Cluster",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Orders Service",
+     "Messaging Service",
+     "Billing Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "West Cluster",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Orders Service",
+     "Messaging Service",
+     "Billing Service"
+    ],
+    "form": "basic"
+   }
+  ],
+  "v2": [
+   {
+    "target": "East Cluster",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Search Service",
+     "Shipping Service",
+     "Catalog Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "East Cluster",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Search Service",
+     "Shipping Service",
+     "Catalog Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "East Cluster",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Search Service",
+     "Shipping Service",
+     "Catalog Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "West Cluster",
+     "East Cluster"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "West Cluster",
+     "East Cluster"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "West Cluster",
+     "East Cluster"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "West Cluster",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Orders Service",
+     "Messaging Service",
+     "Billing Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "West Cluster",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Orders Service",
+     "Messaging Service",
+     "Billing Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "West Cluster",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Orders Service",
+     "Messaging Service",
+     "Billing Service"
+    ],
+    "form": "basic"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Search Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "West Cluster|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "East Cluster|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "West Cluster|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "East Cluster|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "West Cluster|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "East Cluster|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|capacity",
+    "target": "West Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Messaging Service|capacity",
+    "target": "West Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Billing Service|capacity",
+    "target": "West Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|cost",
+    "target": "West Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Messaging Service|cost",
+    "target": "West Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Billing Service|cost",
+    "target": "West Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|memory",
+    "target": "West Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Messaging Service|memory",
+    "target": "West Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Billing Service|memory",
+    "target": "West Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ],
+  "v2": [
+   {
+    "source": "Search Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "West Cluster|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "East Cluster|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "West Cluster|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "East Cluster|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "West Cluster|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "East Cluster|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|capacity",
+    "target": "West Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Messaging Service|capacity",
+    "target": "West Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Billing Service|capacity",
+    "target": "West Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|cost",
+    "target": "West Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Messaging Service|cost",
+    "target": "West Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Billing Service|cost",
+    "target": "West Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|memory",
+    "target": "West Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Messaging Service|memory",
+    "target": "West Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Billing Service|memory",
+    "target": "West Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Global Platform?",
+   "key": "Global Platform|capacity",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 330.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 330.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Global Platform?",
+   "key": "Global Platform|cost",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 7850.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:East Cluster:dependency:Catalog Service:scope"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the memory of Global Platform?",
+   "key": "Global Platform|memory",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 13120.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 13120.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the capacity of East Cluster?",
+   "key": "East Cluster|capacity",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 140.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 140.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#1",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the memory of West Cluster?",
+   "key": "West Cluster|memory",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 7872.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 7872.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2"
+   ]
+  },
+  {
+   "qid": "q6",
+   "text": "What is the capacity of West Cluster?",
+   "key": "West Cluster|capacity",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 190.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 190.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2"
+   ]
+  },
+  {
+   "qid": "q7",
+   "text": "What is the cost of Search Service?",
+   "key": "Search Service|cost",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 1200.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1200.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q8",
+   "text": "What is the memory of Orders Service?",
+   "key": "Orders Service|memory",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 2432.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 2432.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#0"
+   ]
+  },
+  {
+   "qid": "q9",
+   "text": "What is the capacity of Search Service?",
+   "key": "Search Service|capacity",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 140.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 140.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q10",
+   "text": "What is the capacity of Catalog Service?",
+   "key": "Catalog Service|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 440.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 440.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q11",
+   "text": "What is the timeout of Global Platform?",
+   "key": "Global Platform|timeout",
+   "category": "ambiguous",
+   "depth": 0,
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": []
+  }
+ ],
+ "annotation": {
+  "status": "synthetic_unreviewed",
+  "annotators": [],
+  "adjudicated": false,
+  "notes": "Gold derived by construction from a latent world model; needs human review before it is used for any benchmark claim."
+ }
+}

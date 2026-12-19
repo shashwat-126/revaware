@@ -1,0 +1,233 @@
+{
+ "scenario_id": "held_tech_04",
+ "domain": "tech",
+ "split": "heldout",
+ "revision_types": [
+  "addition"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "mesh": "## Node Red\nNode Red supports 200 requests per second.\n\n## Node Blue\nNode Blue supports 260 requests per second.\n\n## Edge Mesh\nEdge Mesh gets its capacity from adding Node Red and Node Blue together.\n"
+  },
+  "v2": {
+   "mesh": "## Node Red\nNode Red supports 200 requests per second.\n\n## Node Blue\nNode Blue supports 260 requests per second.\n\n## Node Green\nNode Green supports 180 requests per second.\n\n## Edge Mesh\nEdge Mesh gets its capacity from adding Node Red and Node Blue together.\n\n## Changelog 14\nChangelog 14: Node Green joined Edge Mesh.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Node Red",
+    "relation": "capacity",
+    "value": 200.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mesh",
+    "chunk_id": "mesh#0",
+    "span": "Node Red supports 200 requests per second"
+   },
+   {
+    "entity": "Node Blue",
+    "relation": "capacity",
+    "value": 260.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mesh",
+    "chunk_id": "mesh#1",
+    "span": "Node Blue supports 260 requests per second"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Node Red",
+    "relation": "capacity",
+    "value": 200.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mesh",
+    "chunk_id": "mesh#0",
+    "span": "Node Red supports 200 requests per second"
+   },
+   {
+    "entity": "Node Blue",
+    "relation": "capacity",
+    "value": 260.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mesh",
+    "chunk_id": "mesh#1",
+    "span": "Node Blue supports 260 requests per second"
+   },
+   {
+    "entity": "Node Green",
+    "relation": "capacity",
+    "value": 180.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mesh",
+    "chunk_id": "mesh#2",
+    "span": "Node Green supports 180 requests per second"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Edge Mesh",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Node Red",
+     "Node Blue"
+    ],
+    "form": "natural",
+    "doc": "mesh",
+    "chunk_id": "mesh#2",
+    "span": "Edge Mesh gets its capacity from adding Node Red and Node Blue together"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Edge Mesh",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Node Red",
+     "Node Blue",
+     "Node Green"
+    ],
+    "form": "natural",
+    "doc": "mesh",
+    "chunk_id": "mesh#3",
+    "span": "Edge Mesh gets its capacity from adding Node Red and Node Blue together"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Node Red|capacity",
+    "target": "Edge Mesh|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Node Blue|capacity",
+    "target": "Edge Mesh|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Node Red|capacity",
+    "target": "Edge Mesh|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Node Blue|capacity",
+    "target": "Edge Mesh|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Node Green|capacity",
+    "target": "Edge Mesh|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Edge Mesh?",
+   "key": "Edge Mesh|capacity",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 460.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 640.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "mesh#0",
+    "mesh#1",
+    "mesh#2",
+    "mesh#3",
+    "mesh#4"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the capacity of Node Red?",
+   "key": "Node Red|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 200.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 200.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "mesh#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the capacity of Node Green?",
+   "key": "Node Green|capacity",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "value",
+    "value": 180.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "mesh#2"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

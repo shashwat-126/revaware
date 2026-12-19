@@ -1,0 +1,713 @@
+{
+ "scenario_id": "policy_bench_025",
+ "domain": "policy",
+ "split": "calib",
+ "revision_types": [
+  "conflict"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 6
+ },
+ "documents": {
+  "v1": {
+   "services": "## Premier Plan\nPremier Plan imposes a 30-day waiting period. Premier Plan caps each claim at 44500 dollars. Premier Plan carries a deductible of 650 dollars.\n\n## Family Plan\nThe waiting period of Family Plan is 86 days. Family Plan covers claims up to 45500 dollars. Family Plan carries a deductible of 800 dollars.\n\n## Corporate Plan\nThe waiting period of Corporate Plan is 72 days. Corporate Plan caps each claim at 15500 dollars. The deductible of Corporate Plan is 550 dollars.\n\n## Student Plan\nStudent Plan has a waiting period of 86 days. The claim limit of Student Plan is 40500 dollars. Student Plan carries a deductible of 950 dollars.\n\n## Plus Plan\nThe waiting period of Plus Plan is 19 days. The claim limit of Plus Plan is 28000 dollars. Plus Plan applies a 950-dollar deductible.\n\n## Basic Plan\nBasic Plan has a waiting period of 87 days. Basic Plan covers claims up to 31500 dollars. The deductible of Basic Plan is 500 dollars.",
+   "architecture": "## National Scheme\nThe total claim limit of National Scheme is the sum of the claim limit of Premier Plan, Family Plan, Corporate Plan, Student Plan, Plus Plan and Basic Plan. The total deductible of National Scheme is the sum of the deductible of Premier Plan, Family Plan, Corporate Plan, Student Plan, Plus Plan and Basic Plan.",
+   "operations": "## Premier Plan operations\nThe on-call rotation for Premier Plan changes on Mondays.\n\n## Corporate Plan operations\nThe on-call rotation for Corporate Plan changes on Mondays.\n\n## Student Plan operations\nThe on-call rotation for Student Plan changes on Wednesdays.\n\n## Plus Plan operations\nThe on-call rotation for Plus Plan changes on Fridays.\n\n## Basic Plan operations\nThe on-call rotation for Basic Plan changes on Fridays."
+  },
+  "v2": {
+   "services": "## Premier Plan\nPremier Plan imposes a 30-day waiting period. Premier Plan caps each claim at 44500 dollars. Premier Plan carries a deductible of 650 dollars.\n\n## Family Plan\nThe waiting period of Family Plan is 86 days. Family Plan covers claims up to 45500 dollars. Family Plan carries a deductible of 800 dollars.\n\n## Corporate Plan\nThe waiting period of Corporate Plan is 72 days. Corporate Plan caps each claim at 15500 dollars. The deductible of Corporate Plan is 550 dollars.\n\n## Student Plan\nStudent Plan has a waiting period of 86 days. The claim limit of Student Plan is 40500 dollars. Student Plan carries a deductible of 950 dollars.\n\n## Plus Plan\nThe waiting period of Plus Plan is 19 days. The claim limit of Plus Plan is 28000 dollars. Plus Plan applies a 950-dollar deductible.\n\n## Basic Plan\nBasic Plan has a waiting period of 87 days. Basic Plan covers claims up to 31500 dollars. The deductible of Basic Plan is 500 dollars.",
+   "architecture": "## National Scheme\nThe total claim limit of National Scheme is the sum of the claim limit of Premier Plan, Family Plan, Corporate Plan, Student Plan, Plus Plan and Basic Plan. The total deductible of National Scheme is the sum of the deductible of Premier Plan, Family Plan, Corporate Plan, Student Plan, Plus Plan and Basic Plan.",
+   "operations": "## Premier Plan operations\nThe on-call rotation for Premier Plan changes on Mondays.\n\n## Corporate Plan operations\nThe on-call rotation for Corporate Plan changes on Mondays.\n\n## Student Plan operations\nThe on-call rotation for Student Plan changes on Wednesdays.\n\n## Plus Plan operations\nThe on-call rotation for Plus Plan changes on Fridays.\n\n## Basic Plan operations\nThe on-call rotation for Basic Plan changes on Fridays.",
+   "release_notes": "## Release note 1\nNote: The claim limit of Basic Plan is 15000 dollars."
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 31500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "deductible",
+    "value": 500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "waiting period",
+    "value": 87.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "claim limit",
+    "value": 15500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "deductible",
+    "value": 550.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "waiting period",
+    "value": 72.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "claim limit",
+    "value": 45500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "deductible",
+    "value": 800.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "waiting period",
+    "value": 86.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "claim limit",
+    "value": 28000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "deductible",
+    "value": 950.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "waiting period",
+    "value": 19.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "claim limit",
+    "value": 44500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "deductible",
+    "value": 650.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "claim limit",
+    "value": 40500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "deductible",
+    "value": 950.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "waiting period",
+    "value": 86.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 31500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 15000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "deductible",
+    "value": 500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "waiting period",
+    "value": 87.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "claim limit",
+    "value": 15500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "deductible",
+    "value": 550.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "waiting period",
+    "value": 72.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "claim limit",
+    "value": 45500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "deductible",
+    "value": 800.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "waiting period",
+    "value": 86.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "claim limit",
+    "value": 28000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "deductible",
+    "value": 950.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "waiting period",
+    "value": 19.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "claim limit",
+    "value": 44500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "deductible",
+    "value": 650.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "claim limit",
+    "value": 40500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "deductible",
+    "value": 950.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "waiting period",
+    "value": 86.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "National Scheme",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Premier Plan",
+     "Family Plan",
+     "Corporate Plan",
+     "Student Plan",
+     "Plus Plan",
+     "Basic Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Premier Plan",
+     "Family Plan",
+     "Corporate Plan",
+     "Student Plan",
+     "Plus Plan",
+     "Basic Plan"
+    ],
+    "form": "basic"
+   }
+  ],
+  "v2": [
+   {
+    "target": "National Scheme",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Premier Plan",
+     "Family Plan",
+     "Corporate Plan",
+     "Student Plan",
+     "Plus Plan",
+     "Basic Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Premier Plan",
+     "Family Plan",
+     "Corporate Plan",
+     "Student Plan",
+     "Plus Plan",
+     "Basic Plan"
+    ],
+    "form": "basic"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Premier Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Student Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Plus Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Basic Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Premier Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Student Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Plus Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Basic Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ],
+  "v2": [
+   {
+    "source": "Premier Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Student Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Plus Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Basic Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Premier Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Student Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Plus Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Basic Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of National Scheme?",
+   "key": "National Scheme|claim limit",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 205500.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Basic Plan:conflict"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "release_notes#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the deductible of National Scheme?",
+   "key": "National Scheme|deductible",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 4400.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 4400.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the claim limit of Family Plan?",
+   "key": "Family Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 45500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 45500.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#1"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the claim limit of Student Plan?",
+   "key": "Student Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 40500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 40500.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the claim limit of Basic Plan?",
+   "key": "Basic Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 31500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "conflict"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "release_notes#0",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q6",
+   "text": "What is the claim limit of Premier Plan?",
+   "key": "Premier Plan|claim limit",
+   "category": "unrelated",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 44500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 44500.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#0"
+   ]
+  },
+  {
+   "qid": "q7",
+   "text": "What is the waiting period of National Scheme?",
+   "key": "National Scheme|waiting period",
+   "category": "ambiguous",
+   "depth": 0,
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": []
+  }
+ ],
+ "annotation": {
+  "status": "synthetic_unreviewed",
+  "annotators": [],
+  "adjudicated": false,
+  "notes": "Gold derived by construction from a latent world model; needs human review before it is used for any benchmark claim."
+ }
+}

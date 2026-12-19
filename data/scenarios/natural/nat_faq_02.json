@@ -1,0 +1,258 @@
+{
+ "scenario_id": "nat_faq_02",
+ "domain": "faq",
+ "split": "test",
+ "revision_types": [
+  "unrelated"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "support_faq": "## What does Harbor Desk cost?\nHarbor Desk costs 15 dollars per month. Chat sessions time out after 10 minutes of inactivity.\n\n## What does Harbor Desk Pro cost?\nHarbor Desk Pro costs 40 dollars per month.\n\n## What is Harbor Suite?\nThe total cost of Harbor Suite is the sum of the cost of Harbor Desk and Harbor Desk Pro.\n\n## When is support available?\nSupport is available from 9 to 17 on weekdays.\n\n## How much memory does Harbor Desk use?\nHarbor Desk requires 256 megabytes of memory.\n"
+  },
+  "v2": {
+   "support_faq": "## What does Harbor Desk cost?\nHarbor Desk costs 15 dollars per month. Chat sessions time out after 10 minutes of inactivity.\n\n## What does Harbor Desk Pro cost?\nHarbor Desk Pro costs 40 dollars per month.\n\n## What is Harbor Suite?\nThe total cost of Harbor Suite is the sum of the cost of Harbor Desk and Harbor Desk Pro.\n\n## When is support available?\nSupport is available from 8 to 18 on weekdays and the phone line closes at 16.\n\n## How much memory does Harbor Desk use?\nHarbor Desk requires 256 megabytes of memory.\n\n## Holiday closures\nOffices are closed on public holidays.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Harbor Desk",
+    "relation": "cost",
+    "value": 15.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "support_faq",
+    "chunk_id": "support_faq#0",
+    "span": "Harbor Desk costs 15 dollars per month"
+   },
+   {
+    "entity": "Harbor Desk Pro",
+    "relation": "cost",
+    "value": 40.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "support_faq",
+    "chunk_id": "support_faq#1",
+    "span": "Harbor Desk Pro costs 40 dollars per month"
+   },
+   {
+    "entity": "Harbor Desk",
+    "relation": "memory",
+    "value": 256.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "support_faq",
+    "chunk_id": "support_faq#4",
+    "span": "Harbor Desk requires 256 megabytes of memory"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Harbor Desk",
+    "relation": "cost",
+    "value": 15.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "support_faq",
+    "chunk_id": "support_faq#0",
+    "span": "Harbor Desk costs 15 dollars per month"
+   },
+   {
+    "entity": "Harbor Desk Pro",
+    "relation": "cost",
+    "value": 40.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "support_faq",
+    "chunk_id": "support_faq#1",
+    "span": "Harbor Desk Pro costs 40 dollars per month"
+   },
+   {
+    "entity": "Harbor Desk",
+    "relation": "memory",
+    "value": 256.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "support_faq",
+    "chunk_id": "support_faq#4",
+    "span": "Harbor Desk requires 256 megabytes of memory"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Harbor Suite",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Harbor Desk",
+     "Harbor Desk Pro"
+    ],
+    "form": "natural",
+    "doc": "support_faq",
+    "chunk_id": "support_faq#2",
+    "span": "The total cost of Harbor Suite is the sum of the cost of Harbor Desk and Harbor Desk Pro"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Harbor Suite",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Harbor Desk",
+     "Harbor Desk Pro"
+    ],
+    "form": "natural",
+    "doc": "support_faq",
+    "chunk_id": "support_faq#2",
+    "span": "The total cost of Harbor Suite is the sum of the cost of Harbor Desk and Harbor Desk Pro"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Harbor Desk|cost",
+    "target": "Harbor Suite|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Harbor Desk Pro|cost",
+    "target": "Harbor Suite|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Harbor Desk|cost",
+    "target": "Harbor Suite|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Harbor Desk Pro|cost",
+    "target": "Harbor Suite|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Harbor Desk?",
+   "key": "Harbor Desk|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 15.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 15.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "support_faq#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Harbor Desk Pro?",
+   "key": "Harbor Desk Pro|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 40.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 40.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "support_faq#1"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What does Harbor Suite cost in total each month?",
+   "key": "Harbor Suite|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 55.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 55.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "support_faq#0",
+    "support_faq#1",
+    "support_faq#2"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the memory of Harbor Desk?",
+   "key": "Harbor Desk|memory",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 256.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 256.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "support_faq#4"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

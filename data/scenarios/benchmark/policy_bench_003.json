@@ -1,0 +1,766 @@
+{
+ "scenario_id": "policy_bench_003",
+ "domain": "policy",
+ "split": "dev",
+ "revision_types": [
+  "rule_change"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 4
+ },
+ "documents": {
+  "v1": {
+   "services": "## Plus Plan\nThe waiting period of Plus Plan is 12 days. Plus Plan covers claims up to 15500 dollars. The deductible of Plus Plan is 550 dollars.\n\n## Corporate Plan\nCorporate Plan has a waiting period of 39 days. Corporate Plan covers claims up to 17500 dollars. The deductible of Corporate Plan is 900 dollars.\n\n## Starter Plan\nThe waiting period of Starter Plan is 30 days. The claim limit of Starter Plan is 34000 dollars. The deductible of Starter Plan is 150 dollars.\n\n## Premier Plan\nThe waiting period of Premier Plan is 58 days. The claim limit of Premier Plan is 5000 dollars. Premier Plan carries a deductible of 250 dollars.",
+   "architecture": "## Household Bundle\nThe effective claim limit of Household Bundle is the minimum of the claim limit of Plus Plan and Corporate Plan. The total deductible of Household Bundle is the sum of the deductible of Plus Plan and Corporate Plan.\n\n## Workplace Bundle\nThe total claim limit of Workplace Bundle is the sum of the claim limit of Starter Plan and Premier Plan. The total deductible of Workplace Bundle is the sum of the deductible of Starter Plan and Premier Plan.\n\n## National Scheme\nHousehold Bundle and Workplace Bundle together provide the combined claim limit of National Scheme. The total deductible of National Scheme is the sum of the deductible of Household Bundle and Workplace Bundle.",
+   "operations": "## Plus Plan operations\nThe on-call rotation for Plus Plan changes on Fridays.\n\n## Starter Plan operations\nThe on-call rotation for Starter Plan changes on Mondays.\n\n## Premier Plan operations\nThe on-call rotation for Premier Plan changes on Thursdays."
+  },
+  "v2": {
+   "services": "## Plus Plan\nThe waiting period of Plus Plan is 12 days. Plus Plan covers claims up to 15500 dollars. The deductible of Plus Plan is 550 dollars.\n\n## Corporate Plan\nCorporate Plan has a waiting period of 39 days. Corporate Plan covers claims up to 17500 dollars. The deductible of Corporate Plan is 900 dollars.\n\n## Starter Plan\nThe waiting period of Starter Plan is 30 days. The claim limit of Starter Plan is 34000 dollars. The deductible of Starter Plan is 150 dollars.\n\n## Premier Plan\nThe waiting period of Premier Plan is 58 days. The claim limit of Premier Plan is 5000 dollars. Premier Plan carries a deductible of 250 dollars.",
+   "architecture": "## Household Bundle\nThe total claim limit of Household Bundle is the sum of the claim limit of Plus Plan and Corporate Plan. The total deductible of Household Bundle is the sum of the deductible of Plus Plan and Corporate Plan.\n\n## Workplace Bundle\nThe total claim limit of Workplace Bundle is the sum of the claim limit of Starter Plan and Premier Plan. The total deductible of Workplace Bundle is the sum of the deductible of Starter Plan and Premier Plan.\n\n## National Scheme\nHousehold Bundle and Workplace Bundle together provide the combined claim limit of National Scheme. The total deductible of National Scheme is the sum of the deductible of Household Bundle and Workplace Bundle.",
+   "operations": "## Plus Plan operations\nThe on-call rotation for Plus Plan changes on Fridays.\n\n## Starter Plan operations\nThe on-call rotation for Starter Plan changes on Mondays.\n\n## Premier Plan operations\nThe on-call rotation for Premier Plan changes on Thursdays."
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Corporate Plan",
+    "relation": "claim limit",
+    "value": 17500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "deductible",
+    "value": 900.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "waiting period",
+    "value": 39.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "claim limit",
+    "value": 15500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "deductible",
+    "value": 550.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "waiting period",
+    "value": 12.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "claim limit",
+    "value": 5000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "deductible",
+    "value": 250.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "waiting period",
+    "value": 58.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "claim limit",
+    "value": 34000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "deductible",
+    "value": 150.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Corporate Plan",
+    "relation": "claim limit",
+    "value": 17500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "deductible",
+    "value": 900.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "waiting period",
+    "value": 39.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "claim limit",
+    "value": 15500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "deductible",
+    "value": 550.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "waiting period",
+    "value": 12.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "claim limit",
+    "value": 5000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "deductible",
+    "value": 250.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "waiting period",
+    "value": 58.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "claim limit",
+    "value": 34000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "deductible",
+    "value": 150.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Household Bundle",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Plus Plan",
+     "Corporate Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Household Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Plus Plan",
+     "Corporate Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Household Bundle",
+     "Workplace Bundle"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Household Bundle",
+     "Workplace Bundle"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Workplace Bundle",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Starter Plan",
+     "Premier Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Workplace Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Starter Plan",
+     "Premier Plan"
+    ],
+    "form": "basic"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Household Bundle",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Plus Plan",
+     "Corporate Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Household Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Plus Plan",
+     "Corporate Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Household Bundle",
+     "Workplace Bundle"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Household Bundle",
+     "Workplace Bundle"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Workplace Bundle",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Starter Plan",
+     "Premier Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Workplace Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Starter Plan",
+     "Premier Plan"
+    ],
+    "form": "basic"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Plus Plan|claim limit",
+    "target": "Household Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|claim limit",
+    "target": "Household Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Plus Plan|deductible",
+    "target": "Household Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|deductible",
+    "target": "Household Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Household Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Workplace Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Household Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Workplace Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Starter Plan|claim limit",
+    "target": "Workplace Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Premier Plan|claim limit",
+    "target": "Workplace Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Starter Plan|deductible",
+    "target": "Workplace Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Premier Plan|deductible",
+    "target": "Workplace Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ],
+  "v2": [
+   {
+    "source": "Plus Plan|claim limit",
+    "target": "Household Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|claim limit",
+    "target": "Household Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Plus Plan|deductible",
+    "target": "Household Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|deductible",
+    "target": "Household Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Household Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Workplace Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Household Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Workplace Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Starter Plan|claim limit",
+    "target": "Workplace Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Premier Plan|claim limit",
+    "target": "Workplace Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Starter Plan|deductible",
+    "target": "Workplace Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Premier Plan|deductible",
+    "target": "Workplace Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of National Scheme?",
+   "key": "National Scheme|claim limit",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 54500.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 72000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the deductible of National Scheme?",
+   "key": "National Scheme|deductible",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 1850.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 1850.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the claim limit of Household Bundle?",
+   "key": "Household Bundle|claim limit",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 15500.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 33000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the deductible of Household Bundle?",
+   "key": "Household Bundle|deductible",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 1450.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 1450.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the deductible of Workplace Bundle?",
+   "key": "Workplace Bundle|deductible",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 400.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 400.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#1",
+    "services#2",
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q6",
+   "text": "What is the claim limit of Workplace Bundle?",
+   "key": "Workplace Bundle|claim limit",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 39000.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 39000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#1",
+    "services#2",
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q7",
+   "text": "What is the claim limit of Plus Plan?",
+   "key": "Plus Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 15500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 15500.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#0"
+   ]
+  },
+  {
+   "qid": "q8",
+   "text": "What is the claim limit of Corporate Plan?",
+   "key": "Corporate Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 17500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 17500.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#1"
+   ]
+  },
+  {
+   "qid": "q9",
+   "text": "What is the deductible of Starter Plan?",
+   "key": "Starter Plan|deductible",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 150.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 150.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#2"
+   ]
+  },
+  {
+   "qid": "q10",
+   "text": "What is the deductible of Plus Plan?",
+   "key": "Plus Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 550.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 550.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#0"
+   ]
+  },
+  {
+   "qid": "q11",
+   "text": "What is the waiting period of National Scheme?",
+   "key": "National Scheme|waiting period",
+   "category": "ambiguous",
+   "depth": 0,
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": []
+  }
+ ],
+ "annotation": {
+  "status": "synthetic_unreviewed",
+  "annotators": [],
+  "adjudicated": false,
+  "notes": "Gold derived by construction from a latent world model; needs human review before it is used for any benchmark claim."
+ }
+}

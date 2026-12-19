@@ -1,0 +1,273 @@
+{
+ "scenario_id": "nat_tech_03",
+ "domain": "tech",
+ "split": "val",
+ "revision_types": [
+  "rule_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 3
+ },
+ "documents": {
+  "v1": {
+   "relay_guide": "## Relay Alpha\nRelay Alpha handles 300 requests per second.\n\n## Relay Beta\nRelay Beta can sustain 180 requests per second.\n\n## Relay Gamma\nRelay Gamma comfortably copes with 240 requests per second.\n\n## Relay Pool\nThe total capacity of Relay Pool is the sum of the capacity of Relay Alpha, Relay Beta and Relay Gamma. The pool sits behind the edge load balancer.\n"
+  },
+  "v2": {
+   "relay_guide": "## Relay Alpha\nRelay Alpha handles 300 requests per second.\n\n## Relay Beta\nRelay Beta can sustain 180 requests per second.\n\n## Relay Gamma\nRelay Gamma comfortably copes with 240 requests per second.\n\n## Relay Pool\nBecause traffic is pinned to a single path, Relay Pool can only deliver as much capacity as its weakest member, whichever of Relay Alpha, Relay Beta and Relay Gamma that turns out to be. The pool sits behind the edge load balancer.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Relay Alpha",
+    "relation": "capacity",
+    "value": 300.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "relay_guide",
+    "chunk_id": "relay_guide#0",
+    "span": "Relay Alpha handles 300 requests per second"
+   },
+   {
+    "entity": "Relay Beta",
+    "relation": "capacity",
+    "value": 180.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "relay_guide",
+    "chunk_id": "relay_guide#1",
+    "span": "Relay Beta can sustain 180 requests per second"
+   },
+   {
+    "entity": "Relay Gamma",
+    "relation": "capacity",
+    "value": 240.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "relay_guide",
+    "chunk_id": "relay_guide#2",
+    "span": "Relay Gamma comfortably copes with 240 requests per second"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Relay Alpha",
+    "relation": "capacity",
+    "value": 300.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "relay_guide",
+    "chunk_id": "relay_guide#0",
+    "span": "Relay Alpha handles 300 requests per second"
+   },
+   {
+    "entity": "Relay Beta",
+    "relation": "capacity",
+    "value": 180.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "relay_guide",
+    "chunk_id": "relay_guide#1",
+    "span": "Relay Beta can sustain 180 requests per second"
+   },
+   {
+    "entity": "Relay Gamma",
+    "relation": "capacity",
+    "value": 240.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "relay_guide",
+    "chunk_id": "relay_guide#2",
+    "span": "Relay Gamma comfortably copes with 240 requests per second"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Relay Pool",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Relay Alpha",
+     "Relay Beta",
+     "Relay Gamma"
+    ],
+    "form": "natural",
+    "doc": "relay_guide",
+    "chunk_id": "relay_guide#3",
+    "span": "The total capacity of Relay Pool is the sum of the capacity of Relay Alpha, Relay Beta and Relay Gamma"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Relay Pool",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Relay Alpha",
+     "Relay Beta",
+     "Relay Gamma"
+    ],
+    "form": "natural",
+    "doc": "relay_guide",
+    "chunk_id": "relay_guide#3",
+    "span": "Because traffic is pinned to a single path, Relay Pool can only deliver as much capacity as its weakest member, whichever of Relay Alpha, Relay Beta and Relay Gamma that turns out to be"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Relay Alpha|capacity",
+    "target": "Relay Pool|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Relay Beta|capacity",
+    "target": "Relay Pool|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Relay Gamma|capacity",
+    "target": "Relay Pool|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Relay Alpha|capacity",
+    "target": "Relay Pool|capacity",
+    "type": "min",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Relay Beta|capacity",
+    "target": "Relay Pool|capacity",
+    "type": "min",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Relay Gamma|capacity",
+    "target": "Relay Pool|capacity",
+    "type": "min",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Relay Pool?",
+   "key": "Relay Pool|capacity",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 720.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 180.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "relay_guide#0",
+    "relay_guide#1",
+    "relay_guide#2",
+    "relay_guide#3"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the capacity of Relay Alpha?",
+   "key": "Relay Alpha|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 300.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 300.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "relay_guide#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "How many requests per second can Relay Beta sustain?",
+   "key": "Relay Beta|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 180.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 180.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "relay_guide#1"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the capacity of Relay Gamma?",
+   "key": "Relay Gamma|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 240.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 240.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "relay_guide#2"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

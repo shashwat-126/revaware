@@ -1,0 +1,873 @@
+{
+ "scenario_id": "tech_pilot_001",
+ "domain": "tech",
+ "split": "dev",
+ "revision_types": [
+  "addition"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 5
+ },
+ "documents": {
+  "v1": {
+   "services": "## Inventory Service\nThe capacity of Inventory Service is 290 requests per second. Inventory Service times out after 54 seconds. Inventory Service requires 1344 megabytes of memory. Inventory Service is billed at 400 dollars monthly.\n\n## Search Service\nThe capacity of Search Service is 50 requests per second. Search Service times out after 32 seconds. The memory of Search Service is 3328 megabytes. Search Service costs 1850 dollars per month.\n\n## Auth Service\nThe capacity of Auth Service is 340 requests per second. Auth Service times out after 31 seconds. The memory of Auth Service is 3200 megabytes. The cost of Auth Service is 1150 dollars per month.\n\n## Analytics Service\nThe capacity of Analytics Service is 170 requests per second. The timeout of Analytics Service is 36 seconds. The memory of Analytics Service is 384 megabytes. The cost of Analytics Service is 1350 dollars per month.\n\n## Shipping Service\nThe capacity of Shipping Service is 100 requests per second. Shipping Service times out after 11 seconds. The memory of Shipping Service is 1856 megabytes. Shipping Service is billed at 150 dollars monthly.",
+   "architecture": "## Global Platform\nThe total capacity of Global Platform is the sum of the capacity of Inventory Service, Search Service, Auth Service, Analytics Service and Shipping Service. Inventory Service, Search Service, Auth Service, Analytics Service and Shipping Service together provide the combined memory of Global Platform. Inventory Service, Search Service, Auth Service, Analytics Service and Shipping Service together provide the combined cost of Global Platform.",
+   "operations": "## Inventory Service operations\nThe on-call rotation for Inventory Service changes on Fridays.\n\n## Analytics Service operations\nThe on-call rotation for Analytics Service changes on Wednesdays."
+  },
+  "v2": {
+   "services": "## Inventory Service\nThe capacity of Inventory Service is 290 requests per second. Inventory Service times out after 54 seconds. Inventory Service requires 1344 megabytes of memory. Inventory Service is billed at 400 dollars monthly.\n\n## Search Service\nThe capacity of Search Service is 50 requests per second. Search Service times out after 32 seconds. The memory of Search Service is 3328 megabytes. Search Service costs 1850 dollars per month.\n\n## Auth Service\nThe capacity of Auth Service is 340 requests per second. Auth Service times out after 31 seconds. The memory of Auth Service is 3200 megabytes. The cost of Auth Service is 1150 dollars per month.\n\n## Analytics Service\nThe capacity of Analytics Service is 170 requests per second. The timeout of Analytics Service is 36 seconds. The memory of Analytics Service is 384 megabytes. The cost of Analytics Service is 1350 dollars per month.\n\n## Shipping Service\nThe capacity of Shipping Service is 100 requests per second. Shipping Service times out after 11 seconds. The memory of Shipping Service is 1856 megabytes. Shipping Service is billed at 150 dollars monthly.\n\n## Orders Service\nThe capacity of Orders Service is 420 requests per second. Orders Service times out after 46 seconds. Orders Service requires 896 megabytes of memory. Orders Service costs 100 dollars per month.",
+   "architecture": "## Global Platform\nThe total capacity of Global Platform is the sum of the capacity of Inventory Service, Search Service, Auth Service, Analytics Service, Shipping Service and Orders Service. Inventory Service, Search Service, Auth Service, Analytics Service, Shipping Service and Orders Service together provide the combined memory of Global Platform. Inventory Service, Search Service, Auth Service, Analytics Service, Shipping Service and Orders Service together provide the combined cost of Global Platform.",
+   "operations": "## Inventory Service operations\nThe on-call rotation for Inventory Service changes on Fridays.\n\n## Analytics Service operations\nThe on-call rotation for Analytics Service changes on Wednesdays."
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Analytics Service",
+    "relation": "capacity",
+    "value": 170.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "cost",
+    "value": 1350.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "memory",
+    "value": 384.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "timeout",
+    "value": 36.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Auth Service",
+    "relation": "capacity",
+    "value": 340.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Auth Service",
+    "relation": "cost",
+    "value": 1150.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Auth Service",
+    "relation": "memory",
+    "value": 3200.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Auth Service",
+    "relation": "timeout",
+    "value": 31.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "capacity",
+    "value": 290.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "cost",
+    "value": 400.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "memory",
+    "value": 1344.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "timeout",
+    "value": 54.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "capacity",
+    "value": 50.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "cost",
+    "value": 1850.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "memory",
+    "value": 3328.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "timeout",
+    "value": 32.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "capacity",
+    "value": 100.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "cost",
+    "value": 150.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "memory",
+    "value": 1856.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "timeout",
+    "value": 11.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Analytics Service",
+    "relation": "capacity",
+    "value": 170.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "cost",
+    "value": 1350.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "memory",
+    "value": 384.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "timeout",
+    "value": 36.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Auth Service",
+    "relation": "capacity",
+    "value": 340.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Auth Service",
+    "relation": "cost",
+    "value": 1150.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Auth Service",
+    "relation": "memory",
+    "value": 3200.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Auth Service",
+    "relation": "timeout",
+    "value": 31.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "capacity",
+    "value": 290.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "cost",
+    "value": 400.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "memory",
+    "value": 1344.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "timeout",
+    "value": 54.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "capacity",
+    "value": 420.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "cost",
+    "value": 100.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "memory",
+    "value": 896.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "timeout",
+    "value": 46.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "capacity",
+    "value": 50.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "cost",
+    "value": 1850.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "memory",
+    "value": 3328.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "timeout",
+    "value": 32.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "capacity",
+    "value": 100.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "cost",
+    "value": 150.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "memory",
+    "value": 1856.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "timeout",
+    "value": 11.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Global Platform",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Inventory Service",
+     "Search Service",
+     "Auth Service",
+     "Analytics Service",
+     "Shipping Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Inventory Service",
+     "Search Service",
+     "Auth Service",
+     "Analytics Service",
+     "Shipping Service"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Inventory Service",
+     "Search Service",
+     "Auth Service",
+     "Analytics Service",
+     "Shipping Service"
+    ],
+    "form": "broad"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Global Platform",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Inventory Service",
+     "Search Service",
+     "Auth Service",
+     "Analytics Service",
+     "Shipping Service",
+     "Orders Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Inventory Service",
+     "Search Service",
+     "Auth Service",
+     "Analytics Service",
+     "Shipping Service",
+     "Orders Service"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Inventory Service",
+     "Search Service",
+     "Auth Service",
+     "Analytics Service",
+     "Shipping Service",
+     "Orders Service"
+    ],
+    "form": "broad"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Inventory Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Auth Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Analytics Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Inventory Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Search Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Auth Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Analytics Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Shipping Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Inventory Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Search Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Auth Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Analytics Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Shipping Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   }
+  ],
+  "v2": [
+   {
+    "source": "Inventory Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Auth Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Analytics Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|capacity",
+    "target": "Global Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Inventory Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Search Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Auth Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Analytics Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Shipping Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Orders Service|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Inventory Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Search Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Auth Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Analytics Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Shipping Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Orders Service|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": false
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Global Platform?",
+   "key": "Global Platform|capacity",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 950.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 1370.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Global Platform?",
+   "key": "Global Platform|cost",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 4900.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 5000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the memory of Global Platform?",
+   "key": "Global Platform|memory",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 10112.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 11008.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the memory of Auth Service?",
+   "key": "Auth Service|memory",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 3200.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 3200.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#2"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the cost of Shipping Service?",
+   "key": "Shipping Service|cost",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 150.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 150.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#4"
+   ]
+  },
+  {
+   "qid": "q6",
+   "text": "What is the capacity of Search Service?",
+   "key": "Search Service|capacity",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#1"
+   ]
+  },
+  {
+   "qid": "q7",
+   "text": "What is the capacity of Inventory Service?",
+   "key": "Inventory Service|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 290.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 290.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#0"
+   ]
+  },
+  {
+   "qid": "q8",
+   "text": "What is the timeout of Global Platform?",
+   "key": "Global Platform|timeout",
+   "category": "ambiguous",
+   "depth": 0,
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": []
+  }
+ ],
+ "annotation": {
+  "status": "synthetic_unreviewed",
+  "annotators": [],
+  "adjudicated": false,
+  "notes": "Gold derived by construction from a latent world model; needs human review before it is used for any benchmark claim."
+ }
+}

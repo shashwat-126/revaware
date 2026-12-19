@@ -1,0 +1,214 @@
+{
+ "scenario_id": "ext_clinic_01",
+ "domain": "clinic",
+ "split": "heldout",
+ "revision_types": [
+  "value_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "membership_terms": "## Silver Membership\nThe Silver Membership costs 45 dollars per month. Members may book routine visits immediately.\n\n## Gold Membership\nGold Membership is billed at 80 dollars monthly.\n\n## Household Pack\nThe cost of the Household Pack is Silver Membership and Gold Membership added together. It suits families sharing one account.\n"
+  },
+  "v2": {
+   "membership_terms": "## Silver Membership\nThe Silver Membership costs 55 dollars per month. Members may book routine visits immediately.\n\n## Gold Membership\nGold Membership is billed at 80 dollars monthly.\n\n## Household Pack\nThe cost of the Household Pack is Silver Membership and Gold Membership added together. It suits families sharing one account.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Silver Membership",
+    "relation": "cost",
+    "value": 45.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "membership_terms",
+    "chunk_id": "membership_terms#0",
+    "span": "The Silver Membership costs 45 dollars per month"
+   },
+   {
+    "entity": "Gold Membership",
+    "relation": "cost",
+    "value": 80.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "membership_terms",
+    "chunk_id": "membership_terms#1",
+    "span": "Gold Membership is billed at 80 dollars monthly"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Silver Membership",
+    "relation": "cost",
+    "value": 55.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "membership_terms",
+    "chunk_id": "membership_terms#0",
+    "span": "The Silver Membership costs 55 dollars per month"
+   },
+   {
+    "entity": "Gold Membership",
+    "relation": "cost",
+    "value": 80.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "membership_terms",
+    "chunk_id": "membership_terms#1",
+    "span": "Gold Membership is billed at 80 dollars monthly"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Household Pack",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Silver Membership",
+     "Gold Membership"
+    ],
+    "form": "natural",
+    "doc": "membership_terms",
+    "chunk_id": "membership_terms#2",
+    "span": "The cost of the Household Pack is Silver Membership and Gold Membership added together"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Household Pack",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Silver Membership",
+     "Gold Membership"
+    ],
+    "form": "natural",
+    "doc": "membership_terms",
+    "chunk_id": "membership_terms#2",
+    "span": "The cost of the Household Pack is Silver Membership and Gold Membership added together"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Silver Membership|cost",
+    "target": "Household Pack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Gold Membership|cost",
+    "target": "Household Pack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Silver Membership|cost",
+    "target": "Household Pack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Gold Membership|cost",
+    "target": "Household Pack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Household Pack?",
+   "key": "Household Pack|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 125.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 135.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "membership_terms#0",
+    "membership_terms#1",
+    "membership_terms#2"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "How much is the Silver Membership per month?",
+   "key": "Silver Membership|cost",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 45.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 55.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "membership_terms#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the cost of Gold Membership?",
+   "key": "Gold Membership|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 80.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 80.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "membership_terms#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "External-domain set (clinic admin), written after Phase-3 freeze. Design: representative. Same author as other natural sets, gold unreviewed."
+ },
+ "design": "representative"
+}

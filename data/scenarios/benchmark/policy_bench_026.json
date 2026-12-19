@@ -1,0 +1,1075 @@
+{
+ "scenario_id": "policy_bench_026",
+ "domain": "policy",
+ "split": "calib",
+ "revision_types": [
+  "supersession"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 7
+ },
+ "documents": {
+  "v1": {
+   "services": "## Corporate Plan\nCorporate Plan imposes a 34-day waiting period. The claim limit of Corporate Plan is 15500 dollars. Corporate Plan carries a deductible of 800 dollars.\n\n## Basic Plan\nThe waiting period of Basic Plan is 49 days. The claim limit of Basic Plan is 34000 dollars. The deductible of Basic Plan is 600 dollars.\n\n## Senior Plan\nThe waiting period of Senior Plan is 75 days. The claim limit of Senior Plan is 46000 dollars. The deductible of Senior Plan is 1000 dollars.\n\n## Starter Plan\nStarter Plan has a waiting period of 51 days. The claim limit of Starter Plan is 16500 dollars. Starter Plan applies a 100-dollar deductible.\n\n## Premier Plan\nPremier Plan has a waiting period of 30 days. Premier Plan covers claims up to 19000 dollars. The deductible of Premier Plan is 550 dollars.\n\n## Family Plan\nThe waiting period of Family Plan is 54 days. Family Plan covers claims up to 45000 dollars. Family Plan carries a deductible of 100 dollars.\n\n## Student Plan\nStudent Plan has a waiting period of 83 days. The claim limit of Student Plan is 33000 dollars. The deductible of Student Plan is 900 dollars.",
+   "architecture": "## Group Bundle\nGroup Bundle is limited by the lowest claim limit among Corporate Plan and Basic Plan. The total deductible of Group Bundle is the sum of the deductible of Corporate Plan and Basic Plan.\n\n## Campus Bundle\nCampus Bundle is limited by the lowest claim limit among Senior Plan, Starter Plan and Premier Plan. Senior Plan, Starter Plan and Premier Plan together provide the combined deductible of Campus Bundle.\n\n## Workplace Bundle\nThe effective claim limit of Workplace Bundle is the minimum of the claim limit of Family Plan and Student Plan. Family Plan and Student Plan together provide the combined deductible of Workplace Bundle.\n\n## National Scheme\nGroup Bundle, Campus Bundle and Workplace Bundle together provide the combined claim limit of National Scheme. The total deductible of National Scheme is the sum of the deductible of Group Bundle, Campus Bundle and Workplace Bundle.",
+   "operations": "## Corporate Plan operations\nThe on-call rotation for Corporate Plan changes on Mondays.\n\n## Basic Plan operations\nThe on-call rotation for Basic Plan changes on Wednesdays.\n\n## Family Plan operations\nThe on-call rotation for Family Plan changes on Fridays.\n\n## Student Plan operations\nThe on-call rotation for Student Plan changes on Fridays."
+  },
+  "v2": {
+   "services": "## Corporate Plan\nCorporate Plan imposes a 34-day waiting period. The claim limit of Corporate Plan is 15500 dollars. Corporate Plan carries a deductible of 800 dollars.\n\n## Basic Plan\nThe waiting period of Basic Plan is 49 days. The claim limit of Basic Plan is 34000 dollars. The deductible of Basic Plan is 600 dollars.\n\n## Senior Plan\nThe waiting period of Senior Plan is 75 days. The claim limit of Senior Plan is 46000 dollars. The deductible of Senior Plan is 1000 dollars.\n\n## Starter Plan\nStarter Plan has a waiting period of 51 days. The claim limit of Starter Plan is 16500 dollars. Starter Plan applies a 100-dollar deductible.\n\n## Premier Plan\nPremier Plan has a waiting period of 30 days. Premier Plan covers claims up to 19000 dollars. The deductible of Premier Plan is 550 dollars.\n\n## Family Plan\nThe waiting period of Family Plan is 54 days. Family Plan covers claims up to 45000 dollars. Family Plan carries a deductible of 100 dollars.\n\n## Student Plan\nStudent Plan has a waiting period of 83 days. The claim limit of Student Plan is 33000 dollars. The deductible of Student Plan is 900 dollars.",
+   "architecture": "## Group Bundle\nGroup Bundle is limited by the lowest claim limit among Corporate Plan and Basic Plan. The total deductible of Group Bundle is the sum of the deductible of Corporate Plan and Basic Plan.\n\n## Campus Bundle\nCampus Bundle is limited by the lowest claim limit among Senior Plan, Starter Plan and Premier Plan. Senior Plan, Starter Plan and Premier Plan together provide the combined deductible of Campus Bundle.\n\n## Workplace Bundle\nThe effective claim limit of Workplace Bundle is the minimum of the claim limit of Family Plan and Student Plan. Family Plan and Student Plan together provide the combined deductible of Workplace Bundle.\n\n## National Scheme\nGroup Bundle, Campus Bundle and Workplace Bundle together provide the combined claim limit of National Scheme. The total deductible of National Scheme is the sum of the deductible of Group Bundle, Campus Bundle and Workplace Bundle.",
+   "operations": "## Corporate Plan operations\nThe on-call rotation for Corporate Plan changes on Mondays.\n\n## Basic Plan operations\nThe on-call rotation for Basic Plan changes on Wednesdays.\n\n## Family Plan operations\nThe on-call rotation for Family Plan changes on Fridays.\n\n## Student Plan operations\nThe on-call rotation for Student Plan changes on Fridays.",
+   "release_notes": "## Release note 1\nUpdate: The deductible of Starter Plan is now 150 dollars. This supersedes the earlier figure of 100."
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 34000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "deductible",
+    "value": 600.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "waiting period",
+    "value": 49.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "claim limit",
+    "value": 15500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "deductible",
+    "value": 800.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "waiting period",
+    "value": 34.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "claim limit",
+    "value": 45000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "deductible",
+    "value": 100.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "waiting period",
+    "value": 54.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "claim limit",
+    "value": 19000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "deductible",
+    "value": 550.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "claim limit",
+    "value": 46000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "deductible",
+    "value": 1000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "waiting period",
+    "value": 75.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "claim limit",
+    "value": 16500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "deductible",
+    "value": 100.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "waiting period",
+    "value": 51.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "claim limit",
+    "value": 33000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "deductible",
+    "value": 900.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "waiting period",
+    "value": 83.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 34000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "deductible",
+    "value": 600.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "waiting period",
+    "value": 49.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "claim limit",
+    "value": 15500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "deductible",
+    "value": 800.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "waiting period",
+    "value": 34.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "claim limit",
+    "value": 45000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "deductible",
+    "value": 100.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "waiting period",
+    "value": 54.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "claim limit",
+    "value": 19000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "deductible",
+    "value": 550.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Premier Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "claim limit",
+    "value": 46000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "deductible",
+    "value": 1000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "waiting period",
+    "value": 75.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "claim limit",
+    "value": 16500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "deductible",
+    "value": 100.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "deductible",
+    "value": 150.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": true
+   },
+   {
+    "entity": "Starter Plan",
+    "relation": "waiting period",
+    "value": 51.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "claim limit",
+    "value": 33000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "deductible",
+    "value": 900.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Student Plan",
+    "relation": "waiting period",
+    "value": 83.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Campus Bundle",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Senior Plan",
+     "Starter Plan",
+     "Premier Plan"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Campus Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Senior Plan",
+     "Starter Plan",
+     "Premier Plan"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Group Bundle",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Corporate Plan",
+     "Basic Plan"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Group Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Corporate Plan",
+     "Basic Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Group Bundle",
+     "Campus Bundle",
+     "Workplace Bundle"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Group Bundle",
+     "Campus Bundle",
+     "Workplace Bundle"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Workplace Bundle",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Family Plan",
+     "Student Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Workplace Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Family Plan",
+     "Student Plan"
+    ],
+    "form": "broad"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Campus Bundle",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Senior Plan",
+     "Starter Plan",
+     "Premier Plan"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Campus Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Senior Plan",
+     "Starter Plan",
+     "Premier Plan"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Group Bundle",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Corporate Plan",
+     "Basic Plan"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Group Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Corporate Plan",
+     "Basic Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Group Bundle",
+     "Campus Bundle",
+     "Workplace Bundle"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Group Bundle",
+     "Campus Bundle",
+     "Workplace Bundle"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Workplace Bundle",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Family Plan",
+     "Student Plan"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Workplace Bundle",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Family Plan",
+     "Student Plan"
+    ],
+    "form": "broad"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Senior Plan|claim limit",
+    "target": "Campus Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Starter Plan|claim limit",
+    "target": "Campus Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Premier Plan|claim limit",
+    "target": "Campus Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Senior Plan|deductible",
+    "target": "Campus Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Starter Plan|deductible",
+    "target": "Campus Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Premier Plan|deductible",
+    "target": "Campus Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Corporate Plan|claim limit",
+    "target": "Group Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Basic Plan|claim limit",
+    "target": "Group Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Corporate Plan|deductible",
+    "target": "Group Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Basic Plan|deductible",
+    "target": "Group Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Group Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Campus Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Workplace Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Group Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Campus Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Workplace Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|claim limit",
+    "target": "Workplace Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Student Plan|claim limit",
+    "target": "Workplace Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|deductible",
+    "target": "Workplace Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Student Plan|deductible",
+    "target": "Workplace Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   }
+  ],
+  "v2": [
+   {
+    "source": "Senior Plan|claim limit",
+    "target": "Campus Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Starter Plan|claim limit",
+    "target": "Campus Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Premier Plan|claim limit",
+    "target": "Campus Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Senior Plan|deductible",
+    "target": "Campus Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Starter Plan|deductible",
+    "target": "Campus Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Premier Plan|deductible",
+    "target": "Campus Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Corporate Plan|claim limit",
+    "target": "Group Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Basic Plan|claim limit",
+    "target": "Group Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Corporate Plan|deductible",
+    "target": "Group Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Basic Plan|deductible",
+    "target": "Group Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Group Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Campus Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Workplace Bundle|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Group Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Campus Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Workplace Bundle|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|claim limit",
+    "target": "Workplace Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Student Plan|claim limit",
+    "target": "Workplace Bundle|claim limit",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|deductible",
+    "target": "Workplace Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Student Plan|deductible",
+    "target": "Workplace Bundle|deductible",
+    "type": "sum",
+    "extractable_by_basic": false
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of National Scheme?",
+   "key": "National Scheme|claim limit",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 65000.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 65000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "architecture#3",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5",
+    "services#6"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the deductible of National Scheme?",
+   "key": "National Scheme|deductible",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 4050.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 4100.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "architecture#3",
+    "release_notes#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5",
+    "services#6"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the claim limit of Campus Bundle?",
+   "key": "Campus Bundle|claim limit",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 16500.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 16500.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#1",
+    "services#2",
+    "services#3",
+    "services#4"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the deductible of Campus Bundle?",
+   "key": "Campus Bundle|deductible",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 1650.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 1700.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#1",
+    "release_notes#0",
+    "services#2",
+    "services#3",
+    "services#4"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the claim limit of Workplace Bundle?",
+   "key": "Workplace Bundle|claim limit",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 33000.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 33000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#2",
+    "services#5",
+    "services#6"
+   ]
+  },
+  {
+   "qid": "q6",
+   "text": "What is the deductible of Workplace Bundle?",
+   "key": "Workplace Bundle|deductible",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 1000.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 1000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#2",
+    "services#5",
+    "services#6"
+   ]
+  },
+  {
+   "qid": "q7",
+   "text": "What is the deductible of Student Plan?",
+   "key": "Student Plan|deductible",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 900.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 900.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#6"
+   ]
+  },
+  {
+   "qid": "q8",
+   "text": "What is the claim limit of Starter Plan?",
+   "key": "Starter Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 16500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 16500.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q9",
+   "text": "What is the claim limit of Basic Plan?",
+   "key": "Basic Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 34000.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 34000.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#1"
+   ]
+  },
+  {
+   "qid": "q10",
+   "text": "What is the deductible of Senior Plan?",
+   "key": "Senior Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 1000.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1000.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#2"
+   ]
+  },
+  {
+   "qid": "q11",
+   "text": "What is the waiting period of National Scheme?",
+   "key": "National Scheme|waiting period",
+   "category": "ambiguous",
+   "depth": 0,
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": []
+  }
+ ],
+ "annotation": {
+  "status": "synthetic_unreviewed",
+  "annotators": [],
+  "adjudicated": false,
+  "notes": "Gold derived by construction from a latent world model; needs human review before it is used for any benchmark claim."
+ }
+}

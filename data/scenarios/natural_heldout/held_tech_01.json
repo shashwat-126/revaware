@@ -1,0 +1,258 @@
+{
+ "scenario_id": "held_tech_01",
+ "domain": "tech",
+ "split": "heldout",
+ "revision_types": [
+  "value_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "routing_notes": "## Ingress Router\nIngress Router can push through 640 requests per second during business hours. Ingress Router gives up on a request after 45 seconds.\n\n## Egress Router\nEgress Router: expect up to 300 requests per second.\n\n## Mesh Layer\nMesh Layer's overall capacity is Ingress Router and Egress Router added together. It carries all east-west traffic.\n"
+  },
+  "v2": {
+   "routing_notes": "## Ingress Router\nIngress Router can push through 720 requests per second during business hours. Ingress Router gives up on a request after 45 seconds.\n\n## Egress Router\nEgress Router: expect up to 300 requests per second.\n\n## Mesh Layer\nMesh Layer's overall capacity is Ingress Router and Egress Router added together. It carries all east-west traffic.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Ingress Router",
+    "relation": "capacity",
+    "value": 640.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "routing_notes",
+    "chunk_id": "routing_notes#0",
+    "span": "Ingress Router can push through 640 requests per second during business hours"
+   },
+   {
+    "entity": "Ingress Router",
+    "relation": "timeout",
+    "value": 45.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false,
+    "doc": "routing_notes",
+    "chunk_id": "routing_notes#0",
+    "span": "Ingress Router gives up on a request after 45 seconds"
+   },
+   {
+    "entity": "Egress Router",
+    "relation": "capacity",
+    "value": 300.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "routing_notes",
+    "chunk_id": "routing_notes#1",
+    "span": "Egress Router: expect up to 300 requests per second"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Ingress Router",
+    "relation": "capacity",
+    "value": 720.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "routing_notes",
+    "chunk_id": "routing_notes#0",
+    "span": "Ingress Router can push through 720 requests per second during business hours"
+   },
+   {
+    "entity": "Ingress Router",
+    "relation": "timeout",
+    "value": 45.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false,
+    "doc": "routing_notes",
+    "chunk_id": "routing_notes#0",
+    "span": "Ingress Router gives up on a request after 45 seconds"
+   },
+   {
+    "entity": "Egress Router",
+    "relation": "capacity",
+    "value": 300.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "routing_notes",
+    "chunk_id": "routing_notes#1",
+    "span": "Egress Router: expect up to 300 requests per second"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Mesh Layer",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Ingress Router",
+     "Egress Router"
+    ],
+    "form": "natural",
+    "doc": "routing_notes",
+    "chunk_id": "routing_notes#2",
+    "span": "Mesh Layer's overall capacity is Ingress Router and Egress Router added together"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Mesh Layer",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Ingress Router",
+     "Egress Router"
+    ],
+    "form": "natural",
+    "doc": "routing_notes",
+    "chunk_id": "routing_notes#2",
+    "span": "Mesh Layer's overall capacity is Ingress Router and Egress Router added together"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Ingress Router|capacity",
+    "target": "Mesh Layer|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Egress Router|capacity",
+    "target": "Mesh Layer|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Ingress Router|capacity",
+    "target": "Mesh Layer|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Egress Router|capacity",
+    "target": "Mesh Layer|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Mesh Layer?",
+   "key": "Mesh Layer|capacity",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 940.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 1020.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "routing_notes#0",
+    "routing_notes#1",
+    "routing_notes#2"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What's the throughput limit of Ingress Router?",
+   "key": "Ingress Router|capacity",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 640.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 720.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "routing_notes#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the capacity of Egress Router?",
+   "key": "Egress Router|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 300.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 300.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "routing_notes#1"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "How long, in seconds, until Ingress Router abandons a request?",
+   "key": "Ingress Router|timeout",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 45.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 45.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "routing_notes#0"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

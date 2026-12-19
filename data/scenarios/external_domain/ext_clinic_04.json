@@ -1,0 +1,192 @@
+{
+ "scenario_id": "ext_clinic_04",
+ "domain": "clinic",
+ "split": "heldout",
+ "revision_types": [
+  "conflict"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "plan_terms": "## Orthodontic Plan\nThe Orthodontic Plan covers claims up to 1200 dollars. Its deductible is 150 dollars.\n\n## Cosmetic Plan\nCosmetic Plan covers claims up to 400 dollars.\n"
+  },
+  "v2": {
+   "plan_terms": "## Orthodontic Plan\nThe Orthodontic Plan covers claims up to 1200 dollars. Its deductible is 150 dollars.\n\n## Cosmetic Plan\nCosmetic Plan covers claims up to 400 dollars.\n\n## Front desk note\nReception told several patients that the Orthodontic Plan covers claims up to 1500 dollars.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Orthodontic Plan",
+    "relation": "claim limit",
+    "value": 1200.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "The Orthodontic Plan covers claims up to 1200 dollars"
+   },
+   {
+    "entity": "Orthodontic Plan",
+    "relation": "deductible",
+    "value": 150.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "Its deductible is 150 dollars"
+   },
+   {
+    "entity": "Cosmetic Plan",
+    "relation": "claim limit",
+    "value": 400.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#1",
+    "span": "Cosmetic Plan covers claims up to 400 dollars"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Orthodontic Plan",
+    "relation": "claim limit",
+    "value": 1200.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "The Orthodontic Plan covers claims up to 1200 dollars"
+   },
+   {
+    "entity": "Orthodontic Plan",
+    "relation": "deductible",
+    "value": 150.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "Its deductible is 150 dollars"
+   },
+   {
+    "entity": "Cosmetic Plan",
+    "relation": "claim limit",
+    "value": 400.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#1",
+    "span": "Cosmetic Plan covers claims up to 400 dollars"
+   },
+   {
+    "entity": "Orthodontic Plan",
+    "relation": "claim limit",
+    "value": 1500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#2",
+    "span": "Reception told several patients that the Orthodontic Plan covers claims up to 1500 dollars"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of Orthodontic Plan?",
+   "key": "Orthodontic Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 1200.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "conflict"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "plan_terms#0",
+    "plan_terms#2"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What deductible does the Orthodontic Plan have?",
+   "key": "Orthodontic Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 150.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 150.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "plan_terms#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the claim limit of Cosmetic Plan?",
+   "key": "Cosmetic Plan|claim limit",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 400.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 400.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "plan_terms#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "External-domain set (clinic admin), written after Phase-3 freeze. Design: representative. Same author as other natural sets, gold unreviewed."
+ },
+ "design": "representative"
+}

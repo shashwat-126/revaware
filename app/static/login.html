@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · RevAware</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fbf'/%3E%3Cpath d='M18 44V20h16a9 9 0 0 1 2 17.8L44 44h-8l-6-5h-4v5zm8-12h8a2.8 2.8 0 0 0 0-5.6h-8z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0b1b33;--navy2:#13305a;--blue:#2f7df6;--blue-d:#1f5fbf;--ink:#16202e;--muted:#5a6678;--line:#dfe5ee;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 85% -10%,#1d4a8c 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));padding:22px}
+.card{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:34px 32px 28px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:20px;color:var(--navy)}.logo i{width:34px;height:34px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:-.3px}p.sub{margin:0 0 22px;color:var(--muted);font-size:15px}
+label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;font-size:16px;outline:none;transition:border .12s,box-shadow .12s;font-family:inherit}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,125,246,.15)}
+.keybox{position:relative}.keybox button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--blue-d);font-weight:600;cursor:pointer;font-size:13.5px;padding:6px 8px}
+.btn{width:100%;margin-top:22px;background:var(--blue);color:#fff;border:0;padding:13px;border-radius:11px;font-size:16px;font-weight:650;cursor:pointer;box-shadow:0 8px 20px rgba(47,125,246,.35)}
+.btn:hover{background:#4a8ff8}.btn[disabled]{opacity:.65;cursor:wait}
+.err{display:none;background:#fdecea;color:var(--red);border:1px solid #f4c7c1;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px}
+.info{display:none;background:#e9f2ff;color:#1b4f99;border:1px solid #c6dcfb;border-radius:10px;padding:12px;font-size:14.5px;margin-bottom:6px}
+.foot{margin-top:20px;text-align:center;font-size:14px}.foot a{color:var(--blue-d);text-decoration:none;font-weight:600}
+.small{margin-top:14px;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo"><i>R</i>RevAware</div>
+  <h1>Sign in</h1>
+  <p class="sub">Enter the access key you were given to open the application.</p>
+  <div class="info" id="noauth">Sign-in is not enabled on this server (local mode). <a href="/app">Open the application &rarr;</a></div>
+  <form id="f" autocomplete="off">
+    <label for="name">Your name <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+    <input id="name" name="name" maxlength="40" placeholder="e.g. Asha">
+    <label for="key">Access key</label>
+    <div class="keybox"><input id="key" name="key" type="password" required placeholder="Paste your access key" autocomplete="current-password"><button type="button" id="eye">Show</button></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="go" type="submit">Sign in</button>
+  </form>
+  <div class="foot"><a href="/">&larr; Back to the project page</a></div>
+  <div class="small">A secure session cookie keeps you signed in for 8 hours. Sign out any time from the application.</div>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), next=q.get("next")||"/app";
+  var f=document.getElementById("f"), err=document.getElementById("err"), go=document.getElementById("go"), key=document.getElementById("key");
+  fetch("/auth/status").then(function(r){return r.json()}).then(function(s){
+    if(!s.auth_required){document.getElementById("noauth").style.display="block";}
+    else if(s.authenticated){location.replace(next==="/genai"?"/genai":"/app");}
+  }).catch(function(){});
+  document.getElementById("eye").addEventListener("click",function(){var h=key.type==="password";key.type=h?"text":"password";this.textContent=h?"Hide":"Show";});
+  f.addEventListener("submit",function(e){
+    e.preventDefault(); err.style.display="none"; go.disabled=true; go.textContent="Signing in...";
+    fetch("/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:key.value,name:document.getElementById("name").value,next:next})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+      .then(function(x){ if(x.j.ok){location.href=x.j.next||"/app";} else {err.textContent=x.j.error||"Sign-in failed.";err.style.display="block";go.disabled=false;go.textContent="Sign in";key.select();} })
+      .catch(function(){err.textContent="Could not reach the server. Please try again.";err.style.display="block";go.disabled=false;go.textContent="Sign in";});
+  });
+})();
+</script>
+</body>
+</html>

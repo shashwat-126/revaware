@@ -1,0 +1,135 @@
+{
+ "scenario_id": "ext_clinic_05",
+ "domain": "clinic",
+ "split": "heldout",
+ "revision_types": [
+  "paraphrase"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "waiting_rules": "## Bronze Plan\nBronze Plan has a waiting period of 30 days.\n\n## Platinum Plan\nPlatinum Plan has a waiting period of 10 days.\n"
+  },
+  "v2": {
+   "waiting_rules": "## Bronze Plan\nMembers of the Bronze Plan wait thirty days before their first claim.\n\n## Platinum Plan\nPlatinum Plan has a waiting period of 10 days.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Bronze Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "waiting_rules",
+    "chunk_id": "waiting_rules#0",
+    "span": "Bronze Plan has a waiting period of 30 days"
+   },
+   {
+    "entity": "Platinum Plan",
+    "relation": "waiting period",
+    "value": 10.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "waiting_rules",
+    "chunk_id": "waiting_rules#1",
+    "span": "Platinum Plan has a waiting period of 10 days"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Bronze Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "waiting_rules",
+    "chunk_id": "waiting_rules#0",
+    "span": "Members of the Bronze Plan wait thirty days before their first claim"
+   },
+   {
+    "entity": "Platinum Plan",
+    "relation": "waiting period",
+    "value": 10.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "waiting_rules",
+    "chunk_id": "waiting_rules#1",
+    "span": "Platinum Plan has a waiting period of 10 days"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the waiting period of Bronze Plan?",
+   "key": "Bronze Plan|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "waiting_rules#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the waiting period of Platinum Plan?",
+   "key": "Platinum Plan|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 10.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 10.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "waiting_rules#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "External-domain set (clinic admin), written after Phase-3 freeze. Design: stress: number written as a word. Same author as other natural sets, gold unreviewed."
+ },
+ "design": "stress: number written as a word"
+}

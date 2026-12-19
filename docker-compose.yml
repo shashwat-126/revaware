@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      REVAWARE_DB: /data/sessions.sqlite3
+    volumes:
+      - revaware-data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+  https:                      # optional: automatic HTTPS with Caddy (needs a real domain pointing at this machine)
+    image: caddy:2
+    profiles: ["https"]
+    depends_on: [app]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    ports:
+      - "80:80"
+      - "443:443"
+    restart: unless-stopped
+volumes:
+  revaware-data:
+  caddy-data:

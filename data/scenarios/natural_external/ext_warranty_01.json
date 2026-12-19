@@ -1,0 +1,280 @@
+{
+ "scenario_id": "ext_warranty_01",
+ "domain": "warranty",
+ "split": "heldout",
+ "revision_types": [
+  "value_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "warranty_terms": "## Laptop Care Plan\nLaptop Care Plan will pay out at most 900 dollars on any one repair. Each repair under Laptop Care Plan carries an excess of 75 dollars.\n\n## Phone Care Plan\nPhone Care Plan reimburses up to 400 dollars per claim. Phone Care Plan has a 50-dollar deductible.\n\n## Gadget Bundle\nGadget Bundle gives you the combined claim limit of Laptop Care Plan and Phone Care Plan. It is sold in-store only.\n"
+  },
+  "v2": {
+   "warranty_terms": "## Laptop Care Plan\nFollowing a pricing review, Laptop Care Plan will pay out at most 1200 dollars on any one repair. Each repair under Laptop Care Plan carries an excess of 75 dollars.\n\n## Phone Care Plan\nPhone Care Plan reimburses up to 400 dollars per claim. Phone Care Plan has a 50-dollar deductible.\n\n## Gadget Bundle\nGadget Bundle gives you the combined claim limit of Laptop Care Plan and Phone Care Plan. It is sold in-store only.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Laptop Care Plan",
+    "relation": "claim limit",
+    "value": 900.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "Laptop Care Plan will pay out at most 900 dollars on any one repair"
+   },
+   {
+    "entity": "Laptop Care Plan",
+    "relation": "deductible",
+    "value": 75.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "Each repair under Laptop Care Plan carries an excess of 75 dollars"
+   },
+   {
+    "entity": "Phone Care Plan",
+    "relation": "claim limit",
+    "value": 400.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#1",
+    "span": "Phone Care Plan reimburses up to 400 dollars per claim"
+   },
+   {
+    "entity": "Phone Care Plan",
+    "relation": "deductible",
+    "value": 50.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#1",
+    "span": "Phone Care Plan has a 50-dollar deductible"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Laptop Care Plan",
+    "relation": "claim limit",
+    "value": 1200.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "Following a pricing review, Laptop Care Plan will pay out at most 1200 dollars on any one repair"
+   },
+   {
+    "entity": "Laptop Care Plan",
+    "relation": "deductible",
+    "value": 75.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "Each repair under Laptop Care Plan carries an excess of 75 dollars"
+   },
+   {
+    "entity": "Phone Care Plan",
+    "relation": "claim limit",
+    "value": 400.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#1",
+    "span": "Phone Care Plan reimburses up to 400 dollars per claim"
+   },
+   {
+    "entity": "Phone Care Plan",
+    "relation": "deductible",
+    "value": 50.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#1",
+    "span": "Phone Care Plan has a 50-dollar deductible"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Gadget Bundle",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Laptop Care Plan",
+     "Phone Care Plan"
+    ],
+    "form": "natural",
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#2",
+    "span": "Gadget Bundle gives you the combined claim limit of Laptop Care Plan and Phone Care Plan"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Gadget Bundle",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Laptop Care Plan",
+     "Phone Care Plan"
+    ],
+    "form": "natural",
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#2",
+    "span": "Gadget Bundle gives you the combined claim limit of Laptop Care Plan and Phone Care Plan"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Laptop Care Plan|claim limit",
+    "target": "Gadget Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Phone Care Plan|claim limit",
+    "target": "Gadget Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Laptop Care Plan|claim limit",
+    "target": "Gadget Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Phone Care Plan|claim limit",
+    "target": "Gadget Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of Laptop Care Plan?",
+   "key": "Laptop Care Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 900.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1200.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "warranty_terms#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the most Phone Care Plan reimburses for one claim?",
+   "key": "Phone Care Plan|claim limit",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 400.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 400.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "warranty_terms#1"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the claim limit of Gadget Bundle?",
+   "key": "Gadget Bundle|claim limit",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 1300.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 1600.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "warranty_terms#0",
+    "warranty_terms#1",
+    "warranty_terms#2"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "How much is the excess on Laptop Care Plan?",
+   "key": "Laptop Care Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 75.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 75.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "warranty_terms#0"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

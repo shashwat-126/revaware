@@ -1,0 +1,134 @@
+{
+ "scenario_id": "held_faq_03",
+ "domain": "faq",
+ "split": "heldout",
+ "revision_types": [
+  "value_change"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "plans": "## Zephyr\nZephyr now sets you back 12 dollars per month.\n\n## Boreal Plan\nBoreal Plan costs 20 dollars per month.\n"
+  },
+  "v2": {
+   "plans": "## Zephyr\nZephyr now sets you back 15 dollars per month.\n\n## Boreal Plan\nBoreal Plan costs 20 dollars per month.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Zephyr",
+    "relation": "cost",
+    "value": 12.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plans",
+    "chunk_id": "plans#0",
+    "span": "Zephyr now sets you back 12 dollars per month"
+   },
+   {
+    "entity": "Boreal Plan",
+    "relation": "cost",
+    "value": 20.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plans",
+    "chunk_id": "plans#1",
+    "span": "Boreal Plan costs 20 dollars per month"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Zephyr",
+    "relation": "cost",
+    "value": 15.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plans",
+    "chunk_id": "plans#0",
+    "span": "Zephyr now sets you back 15 dollars per month"
+   },
+   {
+    "entity": "Boreal Plan",
+    "relation": "cost",
+    "value": 20.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plans",
+    "chunk_id": "plans#1",
+    "span": "Boreal Plan costs 20 dollars per month"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Zephyr?",
+   "key": "Zephyr|cost",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 12.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 15.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "plans#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Boreal Plan?",
+   "key": "Boreal Plan|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "plans#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

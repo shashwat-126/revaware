@@ -1,0 +1,1408 @@
+{
+ "scenario_id": "tech_bench_029",
+ "domain": "tech",
+ "split": "test",
+ "revision_types": [
+  "multi_hop"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 8
+ },
+ "documents": {
+  "v1": {
+   "services": "## Analytics Service\nThe capacity of Analytics Service is 240 requests per second. The timeout of Analytics Service is 8 seconds. The memory of Analytics Service is 3712 megabytes. Analytics Service is billed at 1450 dollars monthly.\n\n## Shipping Service\nShipping Service supports 320 requests per second. Shipping Service times out after 14 seconds. Shipping Service requires 1664 megabytes of memory. The cost of Shipping Service is 1550 dollars per month.\n\n## Reporting Service\nReporting Service supports 260 requests per second. Reporting Service times out after 17 seconds. Reporting Service requires 1472 megabytes of memory. The cost of Reporting Service is 1700 dollars per month.\n\n## Gateway Service\nThe capacity of Gateway Service is 90 requests per second. The timeout of Gateway Service is 11 seconds. Gateway Service requires 1472 megabytes of memory. Gateway Service costs 1950 dollars per month.\n\n## Orders Service\nOrders Service is rated for 220 requests per second. The timeout of Orders Service is 38 seconds. Orders Service requires 3712 megabytes of memory. Orders Service costs 1400 dollars per month.\n\n## Catalog Service\nCatalog Service supports 450 requests per second. The timeout of Catalog Service is 34 seconds. Catalog Service requires 2496 megabytes of memory. Catalog Service costs 250 dollars per month.\n\n## Inventory Service\nThe capacity of Inventory Service is 280 requests per second. Inventory Service times out after 37 seconds. The memory of Inventory Service is 2112 megabytes. The cost of Inventory Service is 1000 dollars per month.\n\n## Search Service\nSearch Service supports 50 requests per second. The timeout of Search Service is 33 seconds. The memory of Search Service is 1856 megabytes. Search Service costs 1600 dollars per month.",
+   "architecture": "## North Cluster\nThe effective capacity of North Cluster is the minimum of the capacity of Analytics Service, Shipping Service, Reporting Service and Gateway Service. The total memory of North Cluster is the sum of the memory of Analytics Service, Shipping Service, Reporting Service and Gateway Service. The total cost of North Cluster is the sum of the cost of Analytics Service, Shipping Service, Reporting Service and Gateway Service.\n\n## East Cluster\nThe effective capacity of East Cluster is the minimum of the capacity of Orders Service, Catalog Service, Inventory Service and Search Service. The total memory of East Cluster is the sum of the memory of Orders Service, Catalog Service, Inventory Service and Search Service. The total cost of East Cluster is the sum of the cost of Orders Service, Catalog Service, Inventory Service and Search Service.\n\n## Global Platform\nThe effective capacity of Global Platform is the minimum of the capacity of North Cluster and East Cluster. The total memory of Global Platform is the sum of the memory of North Cluster and East Cluster. North Cluster and East Cluster together provide the combined cost of Global Platform.",
+   "operations": "## Analytics Service operations\nThe on-call rotation for Analytics Service changes on Thursdays.\n\n## Shipping Service operations\nThe on-call rotation for Shipping Service changes on Wednesdays.\n\n## Gateway Service operations\nThe on-call rotation for Gateway Service changes on Fridays.\n\n## Catalog Service operations\nThe on-call rotation for Catalog Service changes on Wednesdays.\n\n## Inventory Service operations\nThe on-call rotation for Inventory Service changes on Fridays.\n\n## Search Service operations\nThe on-call rotation for Search Service changes on Tuesdays."
+  },
+  "v2": {
+   "services": "## Analytics Service\nThe capacity of Analytics Service is 240 requests per second. The timeout of Analytics Service is 8 seconds. The memory of Analytics Service is 3712 megabytes. Analytics Service is billed at 1450 dollars monthly.\n\n## Shipping Service\nShipping Service supports 320 requests per second. Shipping Service times out after 14 seconds. Shipping Service requires 1664 megabytes of memory. The cost of Shipping Service is 1550 dollars per month.\n\n## Reporting Service\nReporting Service supports 260 requests per second. Reporting Service times out after 17 seconds. Reporting Service requires 1472 megabytes of memory. The cost of Reporting Service is 1700 dollars per month.\n\n## Gateway Service\nThe capacity of Gateway Service is 90 requests per second. The timeout of Gateway Service is 11 seconds. Gateway Service requires 1472 megabytes of memory. Gateway Service costs 500 dollars per month.\n\n## Orders Service\nOrders Service is rated for 220 requests per second. The timeout of Orders Service is 38 seconds. Orders Service requires 3712 megabytes of memory. Orders Service costs 1400 dollars per month.\n\n## Catalog Service\nCatalog Service supports 450 requests per second. The timeout of Catalog Service is 34 seconds. Catalog Service requires 2496 megabytes of memory. Catalog Service costs 250 dollars per month.\n\n## Inventory Service\nThe capacity of Inventory Service is 280 requests per second. Inventory Service times out after 37 seconds. The memory of Inventory Service is 2112 megabytes. The cost of Inventory Service is 1000 dollars per month.\n\n## Search Service\nSearch Service supports 50 requests per second. The timeout of Search Service is 33 seconds. The memory of Search Service is 1856 megabytes. Search Service costs 1600 dollars per month.",
+   "architecture": "## North Cluster\nThe effective capacity of North Cluster is the minimum of the capacity of Analytics Service, Shipping Service, Reporting Service and Gateway Service. The total memory of North Cluster is the sum of the memory of Analytics Service, Shipping Service, Reporting Service and Gateway Service. The total cost of North Cluster is the sum of the cost of Analytics Service, Shipping Service, Reporting Service and Gateway Service.\n\n## East Cluster\nThe effective capacity of East Cluster is the minimum of the capacity of Orders Service, Catalog Service, Inventory Service and Search Service. The total memory of East Cluster is the sum of the memory of Orders Service, Catalog Service, Inventory Service and Search Service. The total cost of East Cluster is the sum of the cost of Orders Service, Catalog Service, Inventory Service and Search Service.\n\n## Global Platform\nThe effective capacity of Global Platform is the minimum of the capacity of North Cluster and East Cluster. The total memory of Global Platform is the sum of the memory of North Cluster and East Cluster. North Cluster and East Cluster together provide the combined cost of Global Platform.",
+   "operations": "## Analytics Service operations\nThe on-call rotation for Analytics Service changes on Thursdays.\n\n## Shipping Service operations\nThe on-call rotation for Shipping Service changes on Wednesdays.\n\n## Gateway Service operations\nThe on-call rotation for Gateway Service changes on Fridays.\n\n## Catalog Service operations\nThe on-call rotation for Catalog Service changes on Wednesdays.\n\n## Inventory Service operations\nThe on-call rotation for Inventory Service changes on Fridays.\n\n## Search Service operations\nThe on-call rotation for Search Service changes on Tuesdays."
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Analytics Service",
+    "relation": "capacity",
+    "value": 240.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "cost",
+    "value": 1450.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "memory",
+    "value": 3712.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "timeout",
+    "value": 8.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "capacity",
+    "value": 450.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "cost",
+    "value": 250.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "memory",
+    "value": 2496.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "timeout",
+    "value": 34.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Gateway Service",
+    "relation": "capacity",
+    "value": 90.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Gateway Service",
+    "relation": "cost",
+    "value": 1950.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Gateway Service",
+    "relation": "memory",
+    "value": 1472.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Gateway Service",
+    "relation": "timeout",
+    "value": 11.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "capacity",
+    "value": 280.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "cost",
+    "value": 1000.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "memory",
+    "value": 2112.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "timeout",
+    "value": 37.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "capacity",
+    "value": 220.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "cost",
+    "value": 1400.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "memory",
+    "value": 3712.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "timeout",
+    "value": 38.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Reporting Service",
+    "relation": "capacity",
+    "value": 260.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Reporting Service",
+    "relation": "cost",
+    "value": 1700.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Reporting Service",
+    "relation": "memory",
+    "value": 1472.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Reporting Service",
+    "relation": "timeout",
+    "value": 17.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "capacity",
+    "value": 50.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "cost",
+    "value": 1600.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "memory",
+    "value": 1856.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "timeout",
+    "value": 33.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "capacity",
+    "value": 320.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "cost",
+    "value": 1550.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "memory",
+    "value": 1664.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "timeout",
+    "value": 14.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Analytics Service",
+    "relation": "capacity",
+    "value": 240.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "cost",
+    "value": 1450.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "memory",
+    "value": 3712.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Analytics Service",
+    "relation": "timeout",
+    "value": 8.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "capacity",
+    "value": 450.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "cost",
+    "value": 250.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "memory",
+    "value": 2496.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Catalog Service",
+    "relation": "timeout",
+    "value": 34.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Gateway Service",
+    "relation": "capacity",
+    "value": 90.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Gateway Service",
+    "relation": "cost",
+    "value": 500.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Gateway Service",
+    "relation": "memory",
+    "value": 1472.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Gateway Service",
+    "relation": "timeout",
+    "value": 11.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "capacity",
+    "value": 280.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "cost",
+    "value": 1000.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "memory",
+    "value": 2112.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Inventory Service",
+    "relation": "timeout",
+    "value": 37.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "capacity",
+    "value": 220.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "cost",
+    "value": 1400.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "memory",
+    "value": 3712.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Orders Service",
+    "relation": "timeout",
+    "value": 38.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Reporting Service",
+    "relation": "capacity",
+    "value": 260.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Reporting Service",
+    "relation": "cost",
+    "value": 1700.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Reporting Service",
+    "relation": "memory",
+    "value": 1472.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Reporting Service",
+    "relation": "timeout",
+    "value": 17.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "capacity",
+    "value": 50.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "cost",
+    "value": 1600.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "memory",
+    "value": 1856.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Search Service",
+    "relation": "timeout",
+    "value": 33.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "capacity",
+    "value": 320.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "cost",
+    "value": 1550.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "memory",
+    "value": 1664.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Shipping Service",
+    "relation": "timeout",
+    "value": 14.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "East Cluster",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Orders Service",
+     "Catalog Service",
+     "Inventory Service",
+     "Search Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "East Cluster",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Orders Service",
+     "Catalog Service",
+     "Inventory Service",
+     "Search Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "East Cluster",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Orders Service",
+     "Catalog Service",
+     "Inventory Service",
+     "Search Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "North Cluster",
+     "East Cluster"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "North Cluster",
+     "East Cluster"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "North Cluster",
+     "East Cluster"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "North Cluster",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Analytics Service",
+     "Shipping Service",
+     "Reporting Service",
+     "Gateway Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "North Cluster",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Analytics Service",
+     "Shipping Service",
+     "Reporting Service",
+     "Gateway Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "North Cluster",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Analytics Service",
+     "Shipping Service",
+     "Reporting Service",
+     "Gateway Service"
+    ],
+    "form": "basic"
+   }
+  ],
+  "v2": [
+   {
+    "target": "East Cluster",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Orders Service",
+     "Catalog Service",
+     "Inventory Service",
+     "Search Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "East Cluster",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Orders Service",
+     "Catalog Service",
+     "Inventory Service",
+     "Search Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "East Cluster",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Orders Service",
+     "Catalog Service",
+     "Inventory Service",
+     "Search Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "North Cluster",
+     "East Cluster"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "North Cluster",
+     "East Cluster"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "Global Platform",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "North Cluster",
+     "East Cluster"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "North Cluster",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Analytics Service",
+     "Shipping Service",
+     "Reporting Service",
+     "Gateway Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "North Cluster",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Analytics Service",
+     "Shipping Service",
+     "Reporting Service",
+     "Gateway Service"
+    ],
+    "form": "basic"
+   },
+   {
+    "target": "North Cluster",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Analytics Service",
+     "Shipping Service",
+     "Reporting Service",
+     "Gateway Service"
+    ],
+    "form": "basic"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Orders Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Inventory Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Inventory Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Inventory Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "North Cluster|capacity",
+    "target": "Global Platform|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "East Cluster|capacity",
+    "target": "Global Platform|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "North Cluster|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "East Cluster|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "North Cluster|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "East Cluster|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Analytics Service|capacity",
+    "target": "North Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|capacity",
+    "target": "North Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Reporting Service|capacity",
+    "target": "North Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Gateway Service|capacity",
+    "target": "North Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Analytics Service|cost",
+    "target": "North Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|cost",
+    "target": "North Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Reporting Service|cost",
+    "target": "North Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Gateway Service|cost",
+    "target": "North Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Analytics Service|memory",
+    "target": "North Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|memory",
+    "target": "North Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Reporting Service|memory",
+    "target": "North Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Gateway Service|memory",
+    "target": "North Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ],
+  "v2": [
+   {
+    "source": "Orders Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Inventory Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|capacity",
+    "target": "East Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Inventory Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|cost",
+    "target": "East Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Orders Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Catalog Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Inventory Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Search Service|memory",
+    "target": "East Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "North Cluster|capacity",
+    "target": "Global Platform|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "East Cluster|capacity",
+    "target": "Global Platform|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "North Cluster|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "East Cluster|cost",
+    "target": "Global Platform|cost",
+    "type": "sum",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "North Cluster|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "East Cluster|memory",
+    "target": "Global Platform|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Analytics Service|capacity",
+    "target": "North Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|capacity",
+    "target": "North Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Reporting Service|capacity",
+    "target": "North Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Gateway Service|capacity",
+    "target": "North Cluster|capacity",
+    "type": "min",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Analytics Service|cost",
+    "target": "North Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|cost",
+    "target": "North Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Reporting Service|cost",
+    "target": "North Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Gateway Service|cost",
+    "target": "North Cluster|cost",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Analytics Service|memory",
+    "target": "North Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Shipping Service|memory",
+    "target": "North Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Reporting Service|memory",
+    "target": "North Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Gateway Service|memory",
+    "target": "North Cluster|memory",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Global Platform?",
+   "key": "Global Platform|capacity",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5",
+    "services#6",
+    "services#7"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Global Platform?",
+   "key": "Global Platform|cost",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 10900.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 9450.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5",
+    "services#6",
+    "services#7"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the memory of Global Platform?",
+   "key": "Global Platform|memory",
+   "category": "multi_hop",
+   "depth": 2,
+   "old": {
+    "state": "value",
+    "value": 18496.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 18496.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "architecture#1",
+    "architecture#2",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3",
+    "services#4",
+    "services#5",
+    "services#6",
+    "services#7"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the capacity of East Cluster?",
+   "key": "East Cluster|capacity",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#1",
+    "services#4",
+    "services#5",
+    "services#6",
+    "services#7"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the memory of North Cluster?",
+   "key": "North Cluster|memory",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 8320.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 8320.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q6",
+   "text": "What is the capacity of North Cluster?",
+   "key": "North Cluster|capacity",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 90.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 90.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q7",
+   "text": "What is the capacity of Gateway Service?",
+   "key": "Gateway Service|capacity",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 90.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 90.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q8",
+   "text": "What is the capacity of Analytics Service?",
+   "key": "Analytics Service|capacity",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 240.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 240.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#0"
+   ]
+  },
+  {
+   "qid": "q9",
+   "text": "What is the memory of Reporting Service?",
+   "key": "Reporting Service|memory",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 1472.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1472.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#2"
+   ]
+  },
+  {
+   "qid": "q10",
+   "text": "What is the capacity of Search Service?",
+   "key": "Search Service|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#7"
+   ]
+  },
+  {
+   "qid": "q11",
+   "text": "What is the timeout of Global Platform?",
+   "key": "Global Platform|timeout",
+   "category": "ambiguous",
+   "depth": 0,
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": []
+  }
+ ],
+ "annotation": {
+  "status": "synthetic_unreviewed",
+  "annotators": [],
+  "adjudicated": false,
+  "notes": "Gold derived by construction from a latent world model; needs human review before it is used for any benchmark claim."
+ }
+}

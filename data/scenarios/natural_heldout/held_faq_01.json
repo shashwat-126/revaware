@@ -1,0 +1,125 @@
+{
+ "scenario_id": "held_faq_01",
+ "domain": "faq",
+ "split": "heldout",
+ "revision_types": [
+  "supersession"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 1
+ },
+ "documents": {
+  "v1": {
+   "cache_faq": "## How much memory does Atlas Cache use?\nAtlas Cache uses 800 megabytes of memory.\n\n## What is Atlas Cache?\nAtlas Cache keeps hot data close to the application.\n"
+  },
+  "v2": {
+   "cache_faq": "## How much memory does Atlas Cache use?\nAtlas Cache uses 800 megabytes of memory.\n\n## What is Atlas Cache?\nAtlas Cache keeps hot data close to the application.\n\n## Errata\nCorrection: Atlas Cache actually uses 1200 megabytes of memory, replacing the figure above.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Atlas Cache",
+    "relation": "memory",
+    "value": 800.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "cache_faq",
+    "chunk_id": "cache_faq#0",
+    "span": "Atlas Cache uses 800 megabytes of memory"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Atlas Cache",
+    "relation": "memory",
+    "value": 800.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "cache_faq",
+    "chunk_id": "cache_faq#0",
+    "span": "Atlas Cache uses 800 megabytes of memory"
+   },
+   {
+    "entity": "Atlas Cache",
+    "relation": "memory",
+    "value": 1200.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": true,
+    "doc": "cache_faq",
+    "chunk_id": "cache_faq#2",
+    "span": "Correction: Atlas Cache actually uses 1200 megabytes of memory, replacing the figure above"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the memory of Atlas Cache?",
+   "key": "Atlas Cache|memory",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 800.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1200.0,
+    "reason": "direct_superseded"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "cache_faq#0",
+    "cache_faq#2"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "How much RAM should I give Atlas Cache?",
+   "key": "Atlas Cache|memory",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 800.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1200.0,
+    "reason": "direct_superseded"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "cache_faq#0",
+    "cache_faq#2"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

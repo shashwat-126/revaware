@@ -1,0 +1,122 @@
+{
+ "scenario_id": "ext_clinic_03",
+ "domain": "clinic",
+ "split": "heldout",
+ "revision_types": [
+  "deletion"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "addons": "## Dental Add-on\nThe Dental Add-on costs 12 dollars per month. It can be attached to any membership.\n\n## Vision Care Plan\nVision Care Plan costs 9 dollars per month.\n"
+  },
+  "v2": {
+   "addons": "## Dental Add-on\nThe Dental Add-on is being retired and has no published price.\n\n## Vision Care Plan\nVision Care Plan costs 9 dollars per month.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Dental Add-on",
+    "relation": "cost",
+    "value": 12.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "addons",
+    "chunk_id": "addons#0",
+    "span": "The Dental Add-on costs 12 dollars per month"
+   },
+   {
+    "entity": "Vision Care Plan",
+    "relation": "cost",
+    "value": 9.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "addons",
+    "chunk_id": "addons#1",
+    "span": "Vision Care Plan costs 9 dollars per month"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Vision Care Plan",
+    "relation": "cost",
+    "value": 9.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "addons",
+    "chunk_id": "addons#1",
+    "span": "Vision Care Plan costs 9 dollars per month"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Dental Add-on?",
+   "key": "Dental Add-on|cost",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 12.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": []
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Vision Care Plan?",
+   "key": "Vision Care Plan|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 9.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 9.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "addons#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "External-domain set (clinic admin), written after Phase-3 freeze. Design: stress: hyphenated entity name. Same author as other natural sets, gold unreviewed."
+ },
+ "design": "stress: hyphenated entity name"
+}

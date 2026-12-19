@@ -1,0 +1,258 @@
+{
+ "scenario_id": "ext_telecom_01",
+ "domain": "telecom",
+ "split": "heldout",
+ "revision_types": [
+  "rule_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "mobile_terms": "## Mobile Basic Plan\nMobile Basic Plan has a 30-day waiting period. Mobile Basic Plan costs 20 dollars per month.\n\n## Mobile Plus Plan\nCancelling Mobile Plus Plan requires waiting 60 days.\n\n## Family Mobile Bundle\nFamily Mobile Bundle's waiting period adds up Mobile Basic Plan and Mobile Plus Plan.\n"
+  },
+  "v2": {
+   "mobile_terms": "## Mobile Basic Plan\nMobile Basic Plan has a 30-day waiting period. Mobile Basic Plan costs 20 dollars per month.\n\n## Mobile Plus Plan\nCancelling Mobile Plus Plan requires waiting 60 days.\n\n## Family Mobile Bundle\nFamily Mobile Bundle's waiting period is whichever is shorter, Mobile Basic Plan or Mobile Plus Plan.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Mobile Basic Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mobile_terms",
+    "chunk_id": "mobile_terms#0",
+    "span": "Mobile Basic Plan has a 30-day waiting period"
+   },
+   {
+    "entity": "Mobile Plus Plan",
+    "relation": "waiting period",
+    "value": 60.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mobile_terms",
+    "chunk_id": "mobile_terms#1",
+    "span": "Cancelling Mobile Plus Plan requires waiting 60 days"
+   },
+   {
+    "entity": "Mobile Basic Plan",
+    "relation": "cost",
+    "value": 20.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mobile_terms",
+    "chunk_id": "mobile_terms#0",
+    "span": "Mobile Basic Plan costs 20 dollars per month"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Mobile Basic Plan",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mobile_terms",
+    "chunk_id": "mobile_terms#0",
+    "span": "Mobile Basic Plan has a 30-day waiting period"
+   },
+   {
+    "entity": "Mobile Plus Plan",
+    "relation": "waiting period",
+    "value": 60.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mobile_terms",
+    "chunk_id": "mobile_terms#1",
+    "span": "Cancelling Mobile Plus Plan requires waiting 60 days"
+   },
+   {
+    "entity": "Mobile Basic Plan",
+    "relation": "cost",
+    "value": 20.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "mobile_terms",
+    "chunk_id": "mobile_terms#0",
+    "span": "Mobile Basic Plan costs 20 dollars per month"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Family Mobile Bundle",
+    "relation": "waiting period",
+    "op": "sum",
+    "operands": [
+     "Mobile Basic Plan",
+     "Mobile Plus Plan"
+    ],
+    "form": "natural",
+    "doc": "mobile_terms",
+    "chunk_id": "mobile_terms#2",
+    "span": "Family Mobile Bundle's waiting period adds up Mobile Basic Plan and Mobile Plus Plan"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Family Mobile Bundle",
+    "relation": "waiting period",
+    "op": "min",
+    "operands": [
+     "Mobile Basic Plan",
+     "Mobile Plus Plan"
+    ],
+    "form": "natural",
+    "doc": "mobile_terms",
+    "chunk_id": "mobile_terms#2",
+    "span": "Family Mobile Bundle's waiting period is whichever is shorter, Mobile Basic Plan or Mobile Plus Plan"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Mobile Basic Plan|waiting period",
+    "target": "Family Mobile Bundle|waiting period",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Mobile Plus Plan|waiting period",
+    "target": "Family Mobile Bundle|waiting period",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Mobile Basic Plan|waiting period",
+    "target": "Family Mobile Bundle|waiting period",
+    "type": "min",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Mobile Plus Plan|waiting period",
+    "target": "Family Mobile Bundle|waiting period",
+    "type": "min",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the waiting period of Family Mobile Bundle?",
+   "key": "Family Mobile Bundle|waiting period",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 90.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "mobile_terms#0",
+    "mobile_terms#1",
+    "mobile_terms#2"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the waiting period of Mobile Basic Plan?",
+   "key": "Mobile Basic Plan|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "mobile_terms#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "How long must a Mobile Plus Plan customer wait in days?",
+   "key": "Mobile Plus Plan|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 60.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 60.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "mobile_terms#1"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the cost of Mobile Basic Plan?",
+   "key": "Mobile Basic Plan|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "mobile_terms#0"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

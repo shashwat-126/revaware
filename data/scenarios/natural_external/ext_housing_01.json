@@ -1,0 +1,259 @@
+{
+ "scenario_id": "ext_housing_01",
+ "domain": "housing",
+ "split": "heldout",
+ "revision_types": [
+  "addition"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "rooms": "## Hall East Room\nHall East Room costs 650 dollars per month.\n\n## Hall West Room\nHall West Room is rented at 700 dollars per month.\n",
+   "packages": "## Student Housing Package\nStudent Housing Package is priced as the combined cost of Hall East Room and Hall West Room. Meals are not included.\n"
+  },
+  "v2": {
+   "rooms": "## Hall East Room\nHall East Room costs 650 dollars per month.\n\n## Hall West Room\nHall West Room is rented at 700 dollars per month.\n\n## Annex Room\nAnnex Room costs 500 dollars per month.\n",
+   "packages": "## Student Housing Package\nStudent Housing Package is priced as the combined cost of Hall East Room and Hall West Room. Meals are not included.\n",
+   "notices": "## Notice 4\nAnnex Room has joined Student Housing Package from September.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Hall East Room",
+    "relation": "cost",
+    "value": 650.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "rooms",
+    "chunk_id": "rooms#0",
+    "span": "Hall East Room costs 650 dollars per month"
+   },
+   {
+    "entity": "Hall West Room",
+    "relation": "cost",
+    "value": 700.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "rooms",
+    "chunk_id": "rooms#1",
+    "span": "Hall West Room is rented at 700 dollars per month"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Hall East Room",
+    "relation": "cost",
+    "value": 650.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "rooms",
+    "chunk_id": "rooms#0",
+    "span": "Hall East Room costs 650 dollars per month"
+   },
+   {
+    "entity": "Hall West Room",
+    "relation": "cost",
+    "value": 700.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "rooms",
+    "chunk_id": "rooms#1",
+    "span": "Hall West Room is rented at 700 dollars per month"
+   },
+   {
+    "entity": "Annex Room",
+    "relation": "cost",
+    "value": 500.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "rooms",
+    "chunk_id": "rooms#2",
+    "span": "Annex Room costs 500 dollars per month"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Student Housing Package",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Hall East Room",
+     "Hall West Room"
+    ],
+    "form": "natural",
+    "doc": "packages",
+    "chunk_id": "packages#0",
+    "span": "Student Housing Package is priced as the combined cost of Hall East Room and Hall West Room"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Student Housing Package",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Hall East Room",
+     "Hall West Room",
+     "Annex Room"
+    ],
+    "form": "natural",
+    "doc": "packages",
+    "chunk_id": "packages#0",
+    "span": "Student Housing Package is priced as the combined cost of Hall East Room and Hall West Room"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Hall East Room|cost",
+    "target": "Student Housing Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Hall West Room|cost",
+    "target": "Student Housing Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Hall East Room|cost",
+    "target": "Student Housing Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Hall West Room|cost",
+    "target": "Student Housing Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Annex Room|cost",
+    "target": "Student Housing Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Student Housing Package?",
+   "key": "Student Housing Package|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 1350.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 1850.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "notices#0",
+    "packages#0",
+    "rooms#0",
+    "rooms#1",
+    "rooms#2"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Hall East Room?",
+   "key": "Hall East Room|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 650.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 650.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "rooms#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the cost of Annex Room?",
+   "key": "Annex Room|cost",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "value",
+    "value": 500.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "rooms#2"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the monthly rent of Hall West Room?",
+   "key": "Hall West Room|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 700.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 700.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "rooms#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

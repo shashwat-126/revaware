@@ -1,0 +1,297 @@
+{
+ "scenario_id": "ext_housing_02",
+ "domain": "housing",
+ "split": "heldout",
+ "revision_types": [
+  "conflict"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "flats": "## Garden Flat\nGarden Flat costs 900 dollars per month. Garden Flat requires a notice period of 30 days.\n\n## Loft Flat\nLoft Flat costs 1100 dollars per month.\n\n## Duo Flats Package\nGarden Flat and Loft Flat together make up the cost of Duo Flats Package.\n"
+  },
+  "v2": {
+   "flats": "## Garden Flat\nGarden Flat costs 900 dollars per month. Garden Flat requires a notice period of 30 days.\n\n## Loft Flat\nLoft Flat costs 1100 dollars per month.\n\n## Duo Flats Package\nGarden Flat and Loft Flat together make up the cost of Duo Flats Package.\n\n## Forum digest\nA tenant forum post says Garden Flat costs 950 dollars per month.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Garden Flat",
+    "relation": "cost",
+    "value": 900.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "flats",
+    "chunk_id": "flats#0",
+    "span": "Garden Flat costs 900 dollars per month"
+   },
+   {
+    "entity": "Garden Flat",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "flats",
+    "chunk_id": "flats#0",
+    "span": "Garden Flat requires a notice period of 30 days"
+   },
+   {
+    "entity": "Loft Flat",
+    "relation": "cost",
+    "value": 1100.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "flats",
+    "chunk_id": "flats#1",
+    "span": "Loft Flat costs 1100 dollars per month"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Garden Flat",
+    "relation": "cost",
+    "value": 900.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "flats",
+    "chunk_id": "flats#0",
+    "span": "Garden Flat costs 900 dollars per month"
+   },
+   {
+    "entity": "Garden Flat",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "flats",
+    "chunk_id": "flats#0",
+    "span": "Garden Flat requires a notice period of 30 days"
+   },
+   {
+    "entity": "Loft Flat",
+    "relation": "cost",
+    "value": 1100.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "flats",
+    "chunk_id": "flats#1",
+    "span": "Loft Flat costs 1100 dollars per month"
+   },
+   {
+    "entity": "Garden Flat",
+    "relation": "cost",
+    "value": 950.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "flats",
+    "chunk_id": "flats#3",
+    "span": "A tenant forum post says Garden Flat costs 950 dollars per month"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Duo Flats Package",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Garden Flat",
+     "Loft Flat"
+    ],
+    "form": "natural",
+    "doc": "flats",
+    "chunk_id": "flats#2",
+    "span": "Garden Flat and Loft Flat together make up the cost of Duo Flats Package"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Duo Flats Package",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Garden Flat",
+     "Loft Flat"
+    ],
+    "form": "natural",
+    "doc": "flats",
+    "chunk_id": "flats#2",
+    "span": "Garden Flat and Loft Flat together make up the cost of Duo Flats Package"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Garden Flat|cost",
+    "target": "Duo Flats Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Loft Flat|cost",
+    "target": "Duo Flats Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Garden Flat|cost",
+    "target": "Duo Flats Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Loft Flat|cost",
+    "target": "Duo Flats Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Garden Flat?",
+   "key": "Garden Flat|cost",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 900.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "conflict"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "flats#0",
+    "flats#3"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "How many days notice must a Garden Flat tenant give?",
+   "key": "Garden Flat|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "flats#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the cost of Loft Flat?",
+   "key": "Loft Flat|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 1100.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1100.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "flats#1"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the cost of Duo Flats Package?",
+   "key": "Duo Flats Package|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 2000.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Garden Flat:conflict"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "flats#0",
+    "flats#1",
+    "flats#2",
+    "flats#3"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What do both flats cost per month in the Duo Flats Package?",
+   "key": "Duo Flats Package|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 2000.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Garden Flat:conflict"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "flats#0",
+    "flats#1",
+    "flats#2",
+    "flats#3"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

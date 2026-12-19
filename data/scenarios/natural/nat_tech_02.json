@@ -1,0 +1,289 @@
+{
+ "scenario_id": "nat_tech_02",
+ "domain": "tech",
+ "split": "dev",
+ "revision_types": [
+  "deletion"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "service_catalog": "## Orion Service\nOrion Service requires 2048 megabytes of memory. Orion Service costs 900 dollars per month.\n\n## Pulse Service\nPulse Service needs about 1024 megabytes of memory to run comfortably. The cost of Pulse Service is 450 dollars per month.\n\n## Starter Stack\nThe total cost of Starter Stack is the sum of the cost of Orion Service and Pulse Service. It is the recommended entry configuration.\n"
+  },
+  "v2": {
+   "service_catalog": "## Orion Service\nOrion Service requires 2048 megabytes of memory. Orion Service costs 900 dollars per month.\n\n## Pulse Service\nPulse Service needs about 1024 megabytes of memory to run comfortably. Pricing for Pulse Service is under review and will be published later.\n\n## Starter Stack\nThe total cost of Starter Stack is the sum of the cost of Orion Service and Pulse Service. It is the recommended entry configuration.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Orion Service",
+    "relation": "memory",
+    "value": 2048.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#0",
+    "span": "Orion Service requires 2048 megabytes of memory"
+   },
+   {
+    "entity": "Orion Service",
+    "relation": "cost",
+    "value": 900.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#0",
+    "span": "Orion Service costs 900 dollars per month"
+   },
+   {
+    "entity": "Pulse Service",
+    "relation": "memory",
+    "value": 1024.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#1",
+    "span": "Pulse Service needs about 1024 megabytes of memory to run comfortably"
+   },
+   {
+    "entity": "Pulse Service",
+    "relation": "cost",
+    "value": 450.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#1",
+    "span": "The cost of Pulse Service is 450 dollars per month"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Orion Service",
+    "relation": "memory",
+    "value": 2048.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#0",
+    "span": "Orion Service requires 2048 megabytes of memory"
+   },
+   {
+    "entity": "Orion Service",
+    "relation": "cost",
+    "value": 900.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#0",
+    "span": "Orion Service costs 900 dollars per month"
+   },
+   {
+    "entity": "Pulse Service",
+    "relation": "memory",
+    "value": 1024.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#1",
+    "span": "Pulse Service needs about 1024 megabytes of memory to run comfortably"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Starter Stack",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Orion Service",
+     "Pulse Service"
+    ],
+    "form": "natural",
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#2",
+    "span": "The total cost of Starter Stack is the sum of the cost of Orion Service and Pulse Service"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Starter Stack",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Orion Service",
+     "Pulse Service"
+    ],
+    "form": "natural",
+    "doc": "service_catalog",
+    "chunk_id": "service_catalog#2",
+    "span": "The total cost of Starter Stack is the sum of the cost of Orion Service and Pulse Service"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Orion Service|cost",
+    "target": "Starter Stack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Pulse Service|cost",
+    "target": "Starter Stack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Orion Service|cost",
+    "target": "Starter Stack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Pulse Service|cost",
+    "target": "Starter Stack|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Pulse Service?",
+   "key": "Pulse Service|cost",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 450.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": []
+  },
+  {
+   "qid": "q2",
+   "text": "What does the Starter Stack cost per month in total?",
+   "key": "Starter Stack|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 1350.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Pulse Service:insufficient_evidence"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "service_catalog#0",
+    "service_catalog#2"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the cost of Orion Service?",
+   "key": "Orion Service|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 900.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 900.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "service_catalog#0"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "How much memory does Pulse Service need?",
+   "key": "Pulse Service|memory",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 1024.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1024.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "service_catalog#1"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the memory of Orion Service?",
+   "key": "Orion Service|memory",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 2048.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 2048.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "service_catalog#0"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

@@ -1,0 +1,413 @@
+{
+ "scenario_id": "nat_tech_04",
+ "domain": "tech",
+ "split": "test",
+ "revision_types": [
+  "multi_hop"
+ ],
+ "difficulty": {
+  "depth": 2,
+  "n_leaf": 4
+ },
+ "documents": {
+  "v1": {
+   "topology": "## Overview\nCore Platform is organised into two hubs, Hub East and Hub West. Each hub aggregates a pair of message queues.\n\n## Core Platform\nThe total capacity of Core Platform is the sum of the capacity of Hub East and Hub West.\n\n## Hub East\nThe total capacity of Hub East is the sum of the capacity of Queue Alpha and Queue Beta.\n\n## Hub West\nHub West gets its capacity by adding up Queue Gamma and Queue Delta.\n",
+   "queues": "## Queue Alpha\nQueue Alpha supports 100 requests per second.\n\n## Queue Beta\nQueue Beta supports 150 requests per second.\n\n## Queue Gamma\nQueue Gamma is rated for 200 requests per second.\n\n## Queue Delta\nQueue Delta can sustain 120 requests per second.\n"
+  },
+  "v2": {
+   "topology": "## Overview\nCore Platform is organised into two hubs, Hub East and Hub West. Each hub aggregates a pair of message queues.\n\n## Core Platform\nThe total capacity of Core Platform is the sum of the capacity of Hub East and Hub West.\n\n## Hub East\nThe total capacity of Hub East is the sum of the capacity of Queue Alpha and Queue Beta.\n\n## Hub West\nHub West gets its capacity by adding up Queue Gamma and Queue Delta.\n",
+   "queues": "## Queue Alpha\nQueue Alpha supports 100 requests per second.\n\n## Queue Beta\nAfter the broker upgrade, Queue Beta supports 260 requests per second.\n\n## Queue Gamma\nQueue Gamma is rated for 200 requests per second.\n\n## Queue Delta\nQueue Delta can sustain 120 requests per second.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Queue Alpha",
+    "relation": "capacity",
+    "value": 100.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "queues",
+    "chunk_id": "queues#0",
+    "span": "Queue Alpha supports 100 requests per second"
+   },
+   {
+    "entity": "Queue Beta",
+    "relation": "capacity",
+    "value": 150.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "queues",
+    "chunk_id": "queues#1",
+    "span": "Queue Beta supports 150 requests per second"
+   },
+   {
+    "entity": "Queue Gamma",
+    "relation": "capacity",
+    "value": 200.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "queues",
+    "chunk_id": "queues#2",
+    "span": "Queue Gamma is rated for 200 requests per second"
+   },
+   {
+    "entity": "Queue Delta",
+    "relation": "capacity",
+    "value": 120.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "queues",
+    "chunk_id": "queues#3",
+    "span": "Queue Delta can sustain 120 requests per second"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Queue Alpha",
+    "relation": "capacity",
+    "value": 100.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "queues",
+    "chunk_id": "queues#0",
+    "span": "Queue Alpha supports 100 requests per second"
+   },
+   {
+    "entity": "Queue Beta",
+    "relation": "capacity",
+    "value": 260.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "queues",
+    "chunk_id": "queues#1",
+    "span": "After the broker upgrade, Queue Beta supports 260 requests per second"
+   },
+   {
+    "entity": "Queue Gamma",
+    "relation": "capacity",
+    "value": 200.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "queues",
+    "chunk_id": "queues#2",
+    "span": "Queue Gamma is rated for 200 requests per second"
+   },
+   {
+    "entity": "Queue Delta",
+    "relation": "capacity",
+    "value": 120.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "queues",
+    "chunk_id": "queues#3",
+    "span": "Queue Delta can sustain 120 requests per second"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Core Platform",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Hub East",
+     "Hub West"
+    ],
+    "form": "natural",
+    "doc": "topology",
+    "chunk_id": "topology#1",
+    "span": "The total capacity of Core Platform is the sum of the capacity of Hub East and Hub West"
+   },
+   {
+    "target": "Hub East",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Queue Alpha",
+     "Queue Beta"
+    ],
+    "form": "natural",
+    "doc": "topology",
+    "chunk_id": "topology#2",
+    "span": "The total capacity of Hub East is the sum of the capacity of Queue Alpha and Queue Beta"
+   },
+   {
+    "target": "Hub West",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Queue Gamma",
+     "Queue Delta"
+    ],
+    "form": "natural",
+    "doc": "topology",
+    "chunk_id": "topology#3",
+    "span": "Hub West gets its capacity by adding up Queue Gamma and Queue Delta"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Core Platform",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Hub East",
+     "Hub West"
+    ],
+    "form": "natural",
+    "doc": "topology",
+    "chunk_id": "topology#1",
+    "span": "The total capacity of Core Platform is the sum of the capacity of Hub East and Hub West"
+   },
+   {
+    "target": "Hub East",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Queue Alpha",
+     "Queue Beta"
+    ],
+    "form": "natural",
+    "doc": "topology",
+    "chunk_id": "topology#2",
+    "span": "The total capacity of Hub East is the sum of the capacity of Queue Alpha and Queue Beta"
+   },
+   {
+    "target": "Hub West",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Queue Gamma",
+     "Queue Delta"
+    ],
+    "form": "natural",
+    "doc": "topology",
+    "chunk_id": "topology#3",
+    "span": "Hub West gets its capacity by adding up Queue Gamma and Queue Delta"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Hub East|capacity",
+    "target": "Core Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Hub West|capacity",
+    "target": "Core Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Queue Alpha|capacity",
+    "target": "Hub East|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Queue Beta|capacity",
+    "target": "Hub East|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Queue Gamma|capacity",
+    "target": "Hub West|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Queue Delta|capacity",
+    "target": "Hub West|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Hub East|capacity",
+    "target": "Core Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Hub West|capacity",
+    "target": "Core Platform|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Queue Alpha|capacity",
+    "target": "Hub East|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Queue Beta|capacity",
+    "target": "Hub East|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Queue Gamma|capacity",
+    "target": "Hub West|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Queue Delta|capacity",
+    "target": "Hub West|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Core Platform?",
+   "key": "Core Platform|capacity",
+   "category": "multi_hop",
+   "depth": 2,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 570.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 680.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "queues#0",
+    "queues#1",
+    "queues#2",
+    "queues#3",
+    "topology#1",
+    "topology#2",
+    "topology#3"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the capacity of Hub East?",
+   "key": "Hub East|capacity",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 250.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 360.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "queues#0",
+    "queues#1",
+    "topology#2"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What capacity does Hub West have in total?",
+   "key": "Hub West|capacity",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 320.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 320.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "queues#2",
+    "queues#3",
+    "topology#3"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the capacity of Queue Beta?",
+   "key": "Queue Beta|capacity",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 150.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 260.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "queues#1"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "How many requests per second does Queue Alpha support?",
+   "key": "Queue Alpha|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 100.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 100.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "queues#0"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

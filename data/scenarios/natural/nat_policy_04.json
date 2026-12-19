@@ -1,0 +1,269 @@
+{
+ "scenario_id": "nat_policy_04",
+ "domain": "policy",
+ "split": "test",
+ "revision_types": [
+  "paraphrase"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "plan_terms": "## Basic Plan\nBasic Plan covers claims up to 3000 dollars. The deductible of Basic Plan is 100 dollars. Basic Plan has a waiting period of 20 days.\n\n## Plus Plan\nPlus Plan covers claims up to 6000 dollars. The deductible of Plus Plan is 80 dollars.\n"
+  },
+  "v2": {
+   "plan_terms": "## Basic Plan\nClaims under Basic Plan are paid up to a ceiling of 3000 dollars. Basic Plan has a 100-dollar deductible. Basic Plan imposes a 20-day waiting period.\n\n## Plus Plan\nPlus Plan covers claims up to 6000 dollars. The deductible of Plus Plan is 80 dollars.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 3000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "Basic Plan covers claims up to 3000 dollars"
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "deductible",
+    "value": 100.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "The deductible of Basic Plan is 100 dollars"
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "waiting period",
+    "value": 20.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "Basic Plan has a waiting period of 20 days"
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "claim limit",
+    "value": 6000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#1",
+    "span": "Plus Plan covers claims up to 6000 dollars"
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "deductible",
+    "value": 80.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#1",
+    "span": "The deductible of Plus Plan is 80 dollars"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 3000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "Claims under Basic Plan are paid up to a ceiling of 3000 dollars"
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "deductible",
+    "value": 100.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "Basic Plan has a 100-dollar deductible"
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "waiting period",
+    "value": 20.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#0",
+    "span": "Basic Plan imposes a 20-day waiting period"
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "claim limit",
+    "value": 6000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#1",
+    "span": "Plus Plan covers claims up to 6000 dollars"
+   },
+   {
+    "entity": "Plus Plan",
+    "relation": "deductible",
+    "value": 80.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "plan_terms",
+    "chunk_id": "plan_terms#1",
+    "span": "The deductible of Plus Plan is 80 dollars"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of Basic Plan?",
+   "key": "Basic Plan|claim limit",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 3000.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 3000.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "plan_terms#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What deductible applies under Basic Plan?",
+   "key": "Basic Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 100.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 100.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "plan_terms#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the waiting period of Basic Plan?",
+   "key": "Basic Plan|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "plan_terms#0"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the claim limit of Plus Plan?",
+   "key": "Plus Plan|claim limit",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 6000.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 6000.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "plan_terms#1"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the deductible of Plus Plan?",
+   "key": "Plus Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 80.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 80.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "plan_terms#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

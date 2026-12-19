@@ -1,0 +1,536 @@
+{
+ "scenario_id": "policy_bench_012",
+ "domain": "policy",
+ "split": "dev",
+ "revision_types": [
+  "deletion",
+  "unrelated"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 4
+ },
+ "documents": {
+  "v1": {
+   "services": "## Basic Plan\nBasic Plan has a waiting period of 78 days. Basic Plan covers claims up to 29000 dollars. Basic Plan carries a deductible of 900 dollars.\n\n## Family Plan\nFamily Plan imposes a 33-day waiting period. Family Plan covers claims up to 47000 dollars. Family Plan carries a deductible of 150 dollars.\n\n## Corporate Plan\nCorporate Plan has a waiting period of 18 days. Corporate Plan covers claims up to 27000 dollars. Corporate Plan carries a deductible of 550 dollars.\n\n## Senior Plan\nThe waiting period of Senior Plan is 67 days. The claim limit of Senior Plan is 41500 dollars. The deductible of Senior Plan is 300 dollars.",
+   "architecture": "## National Scheme\nNational Scheme is limited by the lowest claim limit among Basic Plan, Family Plan, Corporate Plan and Senior Plan. The total deductible of National Scheme is the sum of the deductible of Basic Plan, Family Plan, Corporate Plan and Senior Plan.",
+   "operations": "## Basic Plan operations\nThe on-call rotation for Basic Plan changes on Fridays.\n\n## Corporate Plan operations\nThe on-call rotation for Corporate Plan changes on Thursdays.\n\n## Senior Plan operations\nThe on-call rotation for Senior Plan changes on Wednesdays."
+  },
+  "v2": {
+   "services": "## Basic Plan\nBasic Plan has a waiting period of 78 days. Basic Plan covers claims up to 29000 dollars. Basic Plan carries a deductible of 900 dollars.\n\n## Family Plan\nFamily Plan imposes a 33-day waiting period. Family Plan covers claims up to 47000 dollars.\n\n## Corporate Plan\nCorporate Plan has a waiting period of 18 days. Corporate Plan covers claims up to 27000 dollars. Corporate Plan carries a deductible of 550 dollars.\n\n## Senior Plan\nThe waiting period of Senior Plan is 67 days. The claim limit of Senior Plan is 41500 dollars. The deductible of Senior Plan is 300 dollars.",
+   "architecture": "## National Scheme\nNational Scheme is limited by the lowest claim limit among Basic Plan, Family Plan, Corporate Plan and Senior Plan. The total deductible of National Scheme is the sum of the deductible of Basic Plan, Family Plan, Corporate Plan and Senior Plan.",
+   "operations": "## Basic Plan operations\nThe on-call rotation for Basic Plan changes on Mondays.\n\n## Corporate Plan operations\nThe on-call rotation for Corporate Plan changes on Thursdays.\n\n## Senior Plan operations\nThe on-call rotation for Senior Plan changes on Wednesdays."
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 29000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "deductible",
+    "value": 900.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "waiting period",
+    "value": 78.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "claim limit",
+    "value": 27000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "deductible",
+    "value": 550.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "waiting period",
+    "value": 18.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "claim limit",
+    "value": 47000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "deductible",
+    "value": 150.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "waiting period",
+    "value": 33.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "claim limit",
+    "value": 41500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "deductible",
+    "value": 300.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "waiting period",
+    "value": 67.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Basic Plan",
+    "relation": "claim limit",
+    "value": 29000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "deductible",
+    "value": 900.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Basic Plan",
+    "relation": "waiting period",
+    "value": 78.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "claim limit",
+    "value": 27000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "deductible",
+    "value": 550.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Corporate Plan",
+    "relation": "waiting period",
+    "value": 18.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "claim limit",
+    "value": 47000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Family Plan",
+    "relation": "waiting period",
+    "value": 33.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "claim limit",
+    "value": 41500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "deductible",
+    "value": 300.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false
+   },
+   {
+    "entity": "Senior Plan",
+    "relation": "waiting period",
+    "value": 67.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "National Scheme",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Basic Plan",
+     "Family Plan",
+     "Corporate Plan",
+     "Senior Plan"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Basic Plan",
+     "Family Plan",
+     "Corporate Plan",
+     "Senior Plan"
+    ],
+    "form": "basic"
+   }
+  ],
+  "v2": [
+   {
+    "target": "National Scheme",
+    "relation": "claim limit",
+    "op": "min",
+    "operands": [
+     "Basic Plan",
+     "Family Plan",
+     "Corporate Plan",
+     "Senior Plan"
+    ],
+    "form": "broad"
+   },
+   {
+    "target": "National Scheme",
+    "relation": "deductible",
+    "op": "sum",
+    "operands": [
+     "Basic Plan",
+     "Family Plan",
+     "Corporate Plan",
+     "Senior Plan"
+    ],
+    "form": "basic"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Basic Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Family Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Corporate Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Senior Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Basic Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Senior Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ],
+  "v2": [
+   {
+    "source": "Basic Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Family Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Corporate Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Senior Plan|claim limit",
+    "target": "National Scheme|claim limit",
+    "type": "min",
+    "extractable_by_basic": false
+   },
+   {
+    "source": "Basic Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Family Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Corporate Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   },
+   {
+    "source": "Senior Plan|deductible",
+    "target": "National Scheme|deductible",
+    "type": "sum",
+    "extractable_by_basic": true
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of National Scheme?",
+   "key": "National Scheme|claim limit",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 27000.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 27000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#1",
+    "services#2",
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the deductible of National Scheme?",
+   "key": "National Scheme|deductible",
+   "category": "derived",
+   "depth": 1,
+   "old": {
+    "state": "value",
+    "value": 1900.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Family Plan:insufficient_evidence"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "architecture#0",
+    "services#0",
+    "services#2",
+    "services#3"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the claim limit of Family Plan?",
+   "key": "Family Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 47000.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 47000.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#1"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the claim limit of Corporate Plan?",
+   "key": "Corporate Plan|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 27000.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 27000.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#2"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the deductible of Basic Plan?",
+   "key": "Basic Plan|deductible",
+   "category": "direct",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 900.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 900.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "services#0"
+   ]
+  },
+  {
+   "qid": "q6",
+   "text": "What is the deductible of Family Plan?",
+   "key": "Family Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "old": {
+    "state": "value",
+    "value": 150.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": []
+  },
+  {
+   "qid": "q7",
+   "text": "What is the waiting period of National Scheme?",
+   "key": "National Scheme|waiting period",
+   "category": "ambiguous",
+   "depth": 0,
+   "old": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": []
+  }
+ ],
+ "annotation": {
+  "status": "synthetic_unreviewed",
+  "annotators": [],
+  "adjudicated": false,
+  "notes": "Gold derived by construction from a latent world model; needs human review before it is used for any benchmark claim."
+ }
+}

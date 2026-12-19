@@ -1,0 +1,312 @@
+{
+ "scenario_id": "held_policy_01",
+ "domain": "policy",
+ "split": "heldout",
+ "revision_types": [
+  "multi_hop"
+ ],
+ "difficulty": {
+  "depth": 2,
+  "n_leaf": 3
+ },
+ "documents": {
+  "v1": {
+   "packs": "## Team Basic\nTeam Basic pays out at most 2000 dollars per claim.\n\n## Team Plus\nTeam Plus pays out at most 4500 dollars per claim.\n\n## Solo Plan\nSolo Plan: claims are reimbursed up to 1500 dollars.\n\n## Team Bundle\nTeam Bundle's claim limit is the combined claim limit of Team Basic and Team Plus.\n\n## Corporate Pack\nCorporate Pack: the total claim limit is whatever Team Bundle and Solo Plan provide together.\n"
+  },
+  "v2": {
+   "packs": "## Team Basic\nTeam Basic pays out at most 2000 dollars per claim.\n\n## Team Plus\nTeam Plus pays out at most 5000 dollars per claim.\n\n## Solo Plan\nSolo Plan: claims are reimbursed up to 1500 dollars.\n\n## Team Bundle\nTeam Bundle's claim limit is the combined claim limit of Team Basic and Team Plus.\n\n## Corporate Pack\nCorporate Pack: the total claim limit is whatever Team Bundle and Solo Plan provide together.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Team Basic",
+    "relation": "claim limit",
+    "value": 2000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "packs",
+    "chunk_id": "packs#0",
+    "span": "Team Basic pays out at most 2000 dollars per claim"
+   },
+   {
+    "entity": "Team Plus",
+    "relation": "claim limit",
+    "value": 4500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "packs",
+    "chunk_id": "packs#1",
+    "span": "Team Plus pays out at most 4500 dollars per claim"
+   },
+   {
+    "entity": "Solo Plan",
+    "relation": "claim limit",
+    "value": 1500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "packs",
+    "chunk_id": "packs#2",
+    "span": "Solo Plan: claims are reimbursed up to 1500 dollars"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Team Basic",
+    "relation": "claim limit",
+    "value": 2000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "packs",
+    "chunk_id": "packs#0",
+    "span": "Team Basic pays out at most 2000 dollars per claim"
+   },
+   {
+    "entity": "Team Plus",
+    "relation": "claim limit",
+    "value": 5000.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "packs",
+    "chunk_id": "packs#1",
+    "span": "Team Plus pays out at most 5000 dollars per claim"
+   },
+   {
+    "entity": "Solo Plan",
+    "relation": "claim limit",
+    "value": 1500.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "packs",
+    "chunk_id": "packs#2",
+    "span": "Solo Plan: claims are reimbursed up to 1500 dollars"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Team Bundle",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Team Basic",
+     "Team Plus"
+    ],
+    "form": "natural",
+    "doc": "packs",
+    "chunk_id": "packs#3",
+    "span": "Team Bundle's claim limit is the combined claim limit of Team Basic and Team Plus"
+   },
+   {
+    "target": "Corporate Pack",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Team Bundle",
+     "Solo Plan"
+    ],
+    "form": "natural",
+    "doc": "packs",
+    "chunk_id": "packs#4",
+    "span": "Corporate Pack: the total claim limit is whatever Team Bundle and Solo Plan provide together"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Team Bundle",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Team Basic",
+     "Team Plus"
+    ],
+    "form": "natural",
+    "doc": "packs",
+    "chunk_id": "packs#3",
+    "span": "Team Bundle's claim limit is the combined claim limit of Team Basic and Team Plus"
+   },
+   {
+    "target": "Corporate Pack",
+    "relation": "claim limit",
+    "op": "sum",
+    "operands": [
+     "Team Bundle",
+     "Solo Plan"
+    ],
+    "form": "natural",
+    "doc": "packs",
+    "chunk_id": "packs#4",
+    "span": "Corporate Pack: the total claim limit is whatever Team Bundle and Solo Plan provide together"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Team Basic|claim limit",
+    "target": "Team Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Team Plus|claim limit",
+    "target": "Team Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Team Bundle|claim limit",
+    "target": "Corporate Pack|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Solo Plan|claim limit",
+    "target": "Corporate Pack|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Team Basic|claim limit",
+    "target": "Team Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Team Plus|claim limit",
+    "target": "Team Bundle|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Team Bundle|claim limit",
+    "target": "Corporate Pack|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Solo Plan|claim limit",
+    "target": "Corporate Pack|claim limit",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of Corporate Pack?",
+   "key": "Corporate Pack|claim limit",
+   "category": "multi_hop",
+   "depth": 2,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 8000.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 8500.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "packs#0",
+    "packs#1",
+    "packs#2",
+    "packs#3",
+    "packs#4"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the claim cap for Team Bundle?",
+   "key": "Team Bundle|claim limit",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 6500.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 7000.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "packs#0",
+    "packs#1",
+    "packs#3"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the claim limit of Solo Plan?",
+   "key": "Solo Plan|claim limit",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 1500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 1500.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "packs#2"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the claim limit of Team Plus?",
+   "key": "Team Plus|claim limit",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 4500.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 5000.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "packs#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

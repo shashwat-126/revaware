@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevAware – Revision-Aware RAG demo</title>
+<style>
+:root{
+  --bg:#0f1319; --panel:#171c24; --panel2:#1d232d; --line:#2a323f; --text:#e6e9ef; --muted:#9aa4b2;
+  --blue:#5aa2ff; --green:#43c984; --amber:#f0b429; --red:#ff6b6b; --violet:#a78bfa;
+  --add:#16341f; --del:#3b1d21; --chg:#3a3216;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f4f6f9; --panel:#ffffff; --panel2:#f0f3f7; --line:#d9dee6; --text:#18202b; --muted:#5b6675;
+    --add:#dff5e6; --del:#fde2e4; --chg:#fff3cc; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header h1{font-size:16px;margin:0 12px 0 0}
+header h1 small{color:var(--muted);font-weight:400;margin-left:6px}
+select,button,input,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+button{cursor:pointer}
+button:hover{border-color:var(--blue)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#06101f;font-weight:600}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent}
+.spacer{flex:1}
+.steps{display:flex;gap:6px;padding:10px 16px 0}
+.step{flex:1;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.step b{display:block;color:var(--text);font-size:13px}
+.step.done{border-color:var(--green)} .step.done b{color:var(--green)}
+.step.now{border-color:var(--blue);color:var(--text)}
+main{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.1fr);gap:12px;padding:12px 16px}
+@media (max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{font-size:13px;margin:0 0 8px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted)} .small{font-size:12px}
+.doc-tabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.doc-tabs button{padding:3px 10px;font-size:12px}
+.doc-tabs button.on{border-color:var(--blue);color:var(--blue)}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:1300px){.docs{grid-template-columns:1fr}}
+.docbox h3{font-size:12px;margin:0 0 4px;color:var(--muted)}
+.doctext,.docedit{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:230px;max-height:420px;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.docedit{width:100%;resize:vertical;display:block}
+.ln{display:block;padding:0 4px;border-radius:3px}
+.ln.add{background:var(--add)} .ln.del{background:var(--del)} .ln.chg{background:var(--chg)}
+mark{background:#fde047;color:#111;border-radius:3px;padding:0 1px}
+.ans{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--panel2);cursor:pointer}
+.ans:hover{border-color:var(--blue)}
+.ans.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.ans .q{font-weight:600}
+.big{font-size:20px;font-weight:700}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid}
+.b-affected{color:var(--red);border-color:var(--red)} .b-uncertain{color:var(--amber);border-color:var(--amber)} .b-unaffected{color:var(--green);border-color:var(--green)}
+.b-valid{color:var(--green);border-color:var(--green)} .b-needs_review{color:var(--amber);border-color:var(--amber)} .b-abstained{color:var(--muted);border-color:var(--muted)} .b-unverified{color:var(--red);border-color:var(--red)}
+.chip{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11px;background:var(--panel);border:1px solid var(--line);color:var(--muted);margin:1px 3px 1px 0}
+.act-recompute{color:var(--red)} .act-revalidate_recomputed{color:var(--red)} .act-revalidate,.act-revalidate_retained{color:var(--amber)} .act-retain{color:var(--green)}
+.arrow{color:var(--muted);margin:0 6px}
+.strike{text-decoration:line-through;color:var(--muted)}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.cmp div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px}
+.cmp .ok{border-color:var(--green)} .cmp .bad{border-color:var(--red)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:7px 12px;color:var(--muted)}
+.tabs button.on{color:var(--text);border-bottom-color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi b{display:block;font-size:20px}
+.kpi span{font-size:12px;color:var(--muted)}
+.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.full{grid-column:1/-1}
+details{margin-top:6px} summary{cursor:pointer;color:var(--muted);font-size:12px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;overflow:auto;font-size:11.5px;max-height:260px}
+svg text{fill:var(--text);font-size:11px}
+.note{border-left:3px solid var(--amber);background:var(--panel2);padding:6px 10px;border-radius:4px;font-size:12px;margin:6px 0}
+.err{border-left:3px solid var(--red);background:var(--panel2);padding:8px 10px;border-radius:4px;margin:8px 0}
+.hidden{display:none}
+.legend span{margin-right:12px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+  <h1>RevAware <small>revision-aware RAG · live demo</small></h1>
+  <select id="setSel" title="scenario set"></select>
+  <select id="scSel" title="scenario"></select>
+  <button id="loadBtn" class="primary">Load scenario</button>
+  <button id="customBtn">Custom text…</button>
+  <span class="spacer"></span>
+  <a href="/genai" style="color:var(--blue);text-decoration:none;font-weight:600">GenAI mode &rarr;</a>
+  <a href="/" style="color:var(--muted);text-decoration:none;margin-left:14px">Home</a>
+  <a href="#" id="signOut" style="color:var(--muted);text-decoration:none;margin-left:14px">Sign out</a>
+  <script>document.getElementById("signOut").addEventListener("click",function(e){e.preventDefault();fetch("/auth/logout",{method:"POST"}).finally(function(){location.href="/login";});});</script>
+  <span id="modeTag" class="chip" title="answer generation mode"></span>
+  <button id="replayBtn" class="ghost hidden" title="Start again from v1 (keeps your edited v2 text and questions)">↺ Replay</button>
+</header>
+
+<div class="steps" id="steps">
+  <div class="step" data-s="1"><b>1 · Corpus v1</b>documents loaded and indexed</div>
+  <div class="step" data-s="2"><b>2 · Questions</b>answers stored with evidence</div>
+  <div class="step" data-s="3"><b>3 · Revision</b>edit v2, then apply it</div>
+  <div class="step" data-s="4"><b>4 · Impact &amp; actions</b>what the engine decided and why</div>
+</div>
+
+<div id="customPanel" class="card hidden" style="margin:12px 16px 0">
+  <h2>Custom input</h2>
+  <div class="note">The extractor is lexicon-bound (a known limitation of this prototype). Supported statement forms: “<i>X</i> costs <i>N</i> dollars per month.”, “<i>X</i> requires <i>N</i> megabytes of memory.”, “<i>X</i> supports <i>N</i> requests per second.”, “<i>X</i> times out after <i>N</i> seconds.”, “<i>X</i> has a waiting period of <i>N</i> days.”, “<i>X</i> covers claims up to <i>N</i> dollars.”, “<i>X</i> carries a deductible of <i>N</i> dollars.”; derived: “The total cost of <i>Z</i> is the sum of the cost of <i>A</i> and <i>B</i>.” / “…is the minimum of…”. Entity names are Capitalised words. Questions: “What is the cost of <i>X</i>?”, or free wording naming one entity.</div>
+  <div class="docs">
+    <div><h3>Document v1</h3><textarea id="cV1" class="docedit" placeholder="v1 text"></textarea></div>
+    <div><h3>Document v2 (the revision)</h3><textarea id="cV2" class="docedit" placeholder="v2 text"></textarea></div>
+  </div>
+  <h3 style="margin:8px 0 4px" class="muted small">Questions (one per line)</h3>
+  <textarea id="cQ" class="docedit" style="min-height:70px" placeholder="What is the cost of Bundle Pack?"></textarea>
+  <div class="row" style="margin-top:8px"><button id="cExample">Fill example</button><button id="cGo" class="primary">Start session</button></div>
+</div>
+
+<main>
+  <section class="card" id="docsCard">
+    <h2>Documents</h2>
+    <div id="docTabs" class="doc-tabs"></div>
+    <div class="docs">
+      <div class="docbox"><h3>v1 (indexed)</h3><div id="v1box" class="doctext muted">Load a scenario to begin.</div></div>
+      <div class="docbox"><h3 id="v2title">v2 (revision – editable)</h3>
+        <textarea id="v2edit" class="docedit hidden"></textarea>
+        <div id="v2box" class="doctext hidden"></div></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="reviseBtn" class="primary" disabled>Apply revision v1 → v2</button>
+      <span id="editHint" class="muted small"></span>
+    </div>
+    <div id="msg"></div>
+    <div id="cov"></div>
+    <details id="understood"><summary>What the system understood from the text (facts, rules, sentences it could not read)</summary><div id="understoodBody"></div></details>
+  </section>
+
+  <section class="card" id="ansCard">
+    <h2 id="ansTitle">Stored answers</h2>
+    <div id="askRow" class="row hidden" style="margin-bottom:8px">
+      <input id="askIn" style="flex:1;min-width:200px" placeholder="Ask your own question, e.g. What is the cost of Nimbus Storage?">
+      <button id="askBtn">Ask</button>
+    </div>
+    <div id="answers"><span class="muted">No session yet.</span></div>
+  </section>
+
+  <section class="card full hidden" id="resCard">
+    <div class="tabs" id="tabs">
+      <button data-t="impact" class="on">Impact &amp; cost</button>
+      <button data-t="graph">Dependency graph</button>
+      <button data-t="review">Review queue</button>
+      <button data-t="audit">Audit log</button>
+      <button data-t="evalset">Whole-set evaluation</button>
+      <button data-t="claims">Evidence &amp; limits</button>
+    </div>
+    <div id="tab-impact"></div>
+    <div id="tab-graph" class="hidden"></div>
+    <div id="tab-review" class="hidden"></div>
+    <div id="tab-audit" class="hidden"></div>
+    <div id="tab-evalset" class="hidden"></div>
+    <div id="tab-claims" class="hidden"></div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REASONS = {
+  changed_fact_in_dependency_closure: "A fact in this answer's dependency chain changed",
+  all_dependencies_checked_unchanged: "Every dependency checked – nothing it relies on changed",
+  unexplained_change_touches_dependency_topic: "A change appeared near this topic that the graph can't explain → verify before trusting",
+  dependency_coverage_gap: "The graph has a coverage gap for this answer → verify",
+  rule_changed: "A rule (how the value is derived) changed",
+  evidence_deleted: "Cited evidence was deleted",
+  cited_modified: "Cited evidence was edited",
+  previously_unverified: "Earlier verification failed → recompute",
+  uncertain_edge: "A possible (unconfirmed) dependency is involved",
+};
+const ACTIONS = {retain:"retained", revalidate_retained:"re-checked → kept", revalidate_recomputed:"re-checked → recomputed", recompute:"recomputed", failed:"failed", none:"none"};
+const STATUS_TXT = {valid:"valid", needs_review:"needs review", abstained:"abstained", unverified:"unverified"};
+const SET_NOTE = {
+  natural: "This set contains the dev/val scenarios the extractor and question normaliser were developed on, so treat it as a demonstration, not an unbiased result.",
+  natural_heldout: "Written after the Phase-3 freeze; the system was not tuned on it.",
+  natural_external: "Separate-domain prose; the system was not tuned on it.",
+  external_domain: "Clinic-administration domain written after the Phase-3 freeze (representative and stress cases).",
+  pilot: "Synthetic template text generated from a latent world model; gold is by construction and the text is easy by design."
+};
+let S = null;            // session state
+let MODE = "offline";
+const tokNote = () => MODE==="llm" ? "Token counts: generation tokens are as reported by the model API; extraction/validation tokens are word-count estimates (same estimator as the paper). Not a bill." : "Token counts are word-based estimates (same estimator as the paper), not billed tokens.";
+let curDoc = null, selQ = null, lastTab = "impact";
+
+async function api(path, body, method){
+  const k = sessionStorage.getItem("revaware_key"); const H = k ? {"X-API-Key":k} : {};
+  let r = await fetch(path, body!==undefined ? {method:method||"POST", headers:{"content-type":"application/json", ...H}, body:JSON.stringify(body)} : {headers:H});
+  if (r.status===401){ location.href = "/login?next=/app"; return new Promise(function(){}); }
+  let j = {}; try{ j = await r.json(); }catch(e){ j = {error:"Bad response from server"}; }
+  if(!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function showMsg(t, kind){ $("#msg").innerHTML = t ? `<div class="${kind==="err"?"err":"note"}">${t}</div>` : ""; }
+function fmtVal(a){
+  if(!a) return "";
+  if(a.state === "abstain") return `<span class="muted">abstain</span>${a.reason?` <span class="chip">${esc(a.reason)}</span>`:""}`;
+  const v = Number.isInteger(a.value) ? a.value : +(+a.value).toFixed(4);
+  return `${esc(v)} <span class="muted small">${esc(a.unit||"")}</span>`;
+}
+function fmtRaw(state,value,unit){ return fmtVal({state,value,unit,reason:""}); }
+function setStep(n){
+  document.querySelectorAll(".step").forEach(e=>{ const s=+e.dataset.s; e.className="step"+(s<n?" done":s===n?" now":""); });
+}
+
+/* ------------------------------------------------------------ scenario menus */
+let CATALOG = [];
+async function init(){
+  CATALOG = await api("/api/scenarios");
+  $("#setSel").innerHTML = CATALOG.map(c=>`<option value="${c.set}">${esc(c.label)}</option>`).join("");
+  fillScen();
+  $("#setSel").onchange = fillScen;
+}
+function fillScen(){
+  const c = CATALOG.find(x=>x.set===$("#setSel").value);
+  $("#scSel").innerHTML = c.scenarios.map(s=>`<option value="${s.id}">${esc(s.id)} · ${esc((s.types||[]).join("+")||s.domain)} · ${s.n_queries}q</option>`).join("");
+}
+
+/* ------------------------------------------------------------ session lifecycle */
+async function startScenario(){
+  showMsg(""); $("#customPanel").classList.add("hidden");
+  try{ S = await api("/api/session",{set:$("#setSel").value, scenario_id:$("#scSel").value}); onLoaded(); }
+  catch(e){ showMsg(esc(e.message),"err"); }
+}
+function onLoaded(){
+  curDoc = Object.keys(S.docs)[0]; selQ = null;
+  $("#resCard").classList.add("hidden");
+  $("#replayBtn").classList.remove("hidden");
+  $("#askRow").classList.remove("hidden");
+  $("#reviseBtn").disabled = false;
+  $("#v2edit").classList.remove("hidden"); $("#v2box").classList.add("hidden");
+  $("#v2title").textContent = "v2 (revision – editable)";
+  $("#ansTitle").textContent = "Stored answers at v1";
+  window._v2 = {}; for(const k in S.docs) window._v2[k] = S.docs[k].v2;
+  $("#editHint").textContent = S.meta.id==="custom" ? "" : "Tip: edit the v2 text yourself (e.g. change a number) – gold labels are then switched off because they no longer apply.";
+  renderDocs(); renderAnswers(); renderUnderstood(); setStep(2);
+  if(S.meta.id!=="custom"){ const a = S.meta.annotation||{}; showMsg(`<b>${esc(S.meta.id)}</b> · domain: ${esc(S.meta.domain)} · revision types: ${esc((S.meta.types||[]).join(", "))}<br><span class="small">Gold labels drafted by: ${esc((a.annotators||[]).join(", ")||"construction (synthetic generator)")} · independently adjudicated: ${a.adjudicated?"yes":"no"}</span>`); }
+}
+function renderDocs(highlight){
+  const names = Object.keys(S.docs);
+  $("#docTabs").innerHTML = names.map(n=>`<button class="${n===curDoc?"on":""}" data-d="${esc(n)}">${esc(n)}</button>`).join("");
+  $("#docTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ saveEdit(); curDoc=b.dataset.d; renderDocs(highlight); });
+  const d = S.docs[curDoc];
+  const spans = highlight || [];
+  if(S.revised && S.result && S.result.diff[curDoc]){
+    const df = S.result.diff[curDoc];
+    $("#v1box").innerHTML = df.v1.map(l=>`<span class="ln ${l.tag}">${hl(l.t,spans)||"&nbsp;"}</span>`).join("");
+    $("#v2box").innerHTML = df.v2.map(l=>`<span class="ln ${l.tag}">${hl(l.t,spans)||"&nbsp;"}</span>`).join("");
+  } else {
+    $("#v1box").innerHTML = hl(d.v1, spans);
+    $("#v2edit").value = (window._v2||{})[curDoc] ?? d.v2;
+  }
+}
+function saveEdit(){ if(S && !S.revised && !$("#v2edit").classList.contains("hidden")) window._v2[curDoc] = $("#v2edit").value; }
+function hl(text, spans){
+  let t = esc(text);
+  for(const sp of spans){ if(!sp) continue; const e = esc(sp); const i = t.indexOf(e); if(i>=0) t = t.slice(0,i)+"<mark>"+e+"</mark>"+t.slice(i+e.length); }
+  return t;
+}
+function renderAnswers(){
+  const A = S.answers;
+  if(!S.revised){
+    $("#answers").innerHTML = A.map(a=>`
+      <div class="ans ${selQ===a.qid?"sel":""}" data-q="${a.qid}">
+        <div class="q">${esc(a.query)} <span class="badge b-${a.validity}">${STATUS_TXT[a.validity]||a.validity}</span></div>
+        <div class="big">${fmtVal(a)}</div>
+        ${a.claims.length?`<div class="small muted">${esc(a.claims.join(" · "))}</div>`:""}
+        <div class="small muted">evidence: ${a.citations.map(c=>`<span class="chip">${esc(c.chunk_id)}</span>`).join("")||"—"}${a.trace.length>1?` <span class="muted">derived via</span> ${a.trace.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}`:""}</div>
+      </div>`).join("");
+  } else {
+    $("#answers").innerHTML = S.result.rows.map(r=>{
+      const n = r.new, o = r.old, g = r.gold;
+      const changed = (o.state!==n.state) || (o.value!==n.value);
+      return `<div class="ans ${selQ===r.qid?"sel":""}" data-q="${r.qid}">
+        <div class="q">${esc(r.query)}</div>
+        <div class="row" style="margin:4px 0">
+          <span class="badge b-${r.impact}">impact: ${r.impact}</span>
+          <span class="chip act-${r.action_taken}">${ACTIONS[r.action_taken]||r.action_taken}</span>
+          <span class="badge b-${r.final_status}">${STATUS_TXT[r.final_status]||r.final_status}</span>
+        </div>
+        <div class="big">${changed?`<span class="strike">${fmtVal(o)}</span><span class="arrow">→</span>`:""}${fmtVal(n)}</div>
+        <div class="small muted">${(r.reasons||[]).map(x=>esc(REASONS[x]||x)).join("; ")}</div>
+        ${g?`<div class="cmp">
+          <div class="${r.ok_no_update?"ok":"bad"}"><b>No update</b><br>${fmtVal(o)} ${r.ok_no_update?"✓":"✗ stale"}</div>
+          <div class="${r.ok_engine?"ok":"bad"}"><b>This system</b><br>${fmtVal(n)} ${r.ok_engine?"✓":"✗"}</div>
+          <div class="${r.ok_full?"ok":"bad"}"><b>Full refresh</b><br>${fmtRaw(r.full_refresh.state,r.full_refresh.value,r.full_refresh.unit)} ${r.ok_full?"✓":"✗"}</div>
+        </div><div class="small muted">gold: ${fmtRaw(g.state,g.value,g.unit)}${g.reason?` <span class="chip">${esc(g.reason)}</span>`:""}</div>`:""}
+        <details><summary>why / dependency path / evidence</summary>
+          ${r.dependency_paths && r.dependency_paths.length ? r.dependency_paths.filter(p=>p.graph==="new").map(p=>`<div class="small">changed fact → answer: ${p.path.map(x=>`<span class="chip">${esc(x)}</span>`).join("→")}${(p.non_confirmed_edges||[]).length?` <span class="badge b-uncertain">unconfirmed edge</span>`:""}</div>`).join("") : `<div class="small muted">no changed fact in this answer's dependency closure</div>`}
+          <div class="small">validation: ${esc((r.validation&&r.validation.why)||(r.validation&&r.validation.ok?"evidence verified":"—"))}</div>
+          <div class="small">signals: ${Object.entries(r.signals||{}).filter(([k,v])=>v===true).map(([k])=>`<span class="chip">${esc(k)}</span>`).join("")||"none raised"}</div>
+          <div class="small">evidence now: ${n.citations.map(c=>`<span class="chip">${esc(c.chunk_id)}</span>`).join("")||"—"}</div>
+        </details>
+      </div>`;
+    }).join("");
+  }
+  document.querySelectorAll(".ans").forEach(el=>el.onclick=()=>{
+    selQ = el.dataset.q; const a = S.revised ? S.result.rows.find(r=>r.qid===selQ).new : S.answers.find(x=>x.qid===selQ);
+    const spans = a.citations.map(c=>c.span);
+    document.querySelectorAll(".ans").forEach(x=>x.classList.toggle("sel",x.dataset.q===selQ));
+    renderDocs(spans);
+  });
+}
+
+/* ------------------------------------------------------------ transparency: what was understood */
+function factsTable(x){
+  if(!x) return "";
+  const f = x.facts.map(a=>`<tr><td>${esc(a.entity)}</td><td>${esc(a.relation)}</td><td>${esc(a.value)} <span class="muted">${esc(a.unit)}</span>${a.scope?` <span class="chip">${esc(a.scope)}</span>`:""}</td><td class="small muted">${esc(a.span)}</td></tr>`).join("");
+  const r = x.rules.map(a=>`<tr><td>${esc(a.target)}</td><td>${esc(a.relation)}</td><td>${esc(a.op)} of ${esc(a.operands.join(", "))}</td><td class="small muted">${esc(a.span)}</td></tr>`).join("");
+  const u = x.unparsed.length ? `<div class="note"><b>${x.unparsed.length} sentence(s) contain a number but were not understood</b> – questions about them abstain, and if such a sentence appears or disappears between versions it can look like a fact being added or deleted:<ul>${x.unparsed.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>` : `<p class="small muted">Every sentence containing a number was understood.</p>`;
+  return `<table><tr><th>Entity</th><th>Relation</th><th>Value</th><th>Evidence sentence</th></tr>${f||`<tr><td colspan=4 class="muted">no facts extracted</td></tr>`}${r?`<tr><th colspan=4>Derivation rules</th></tr>${r}`:""}</table>${u}`;
+}
+function renderUnderstood(){
+  const e = (S.revised && S.result && S.result.extraction) ? S.result.extraction : S.extraction;
+  if(!e) return;
+  const n1 = e.v1.unparsed.length, n2 = e.v2 ? e.v2.unparsed.length : 0;
+  $("#cov").innerHTML = (n1||n2) ? `<div class="note">⚠ Coverage: ${n1} sentence(s) in v1${e.v2?` and ${n2} in v2`:""} contain numbers the system did not understand. Open “What the system understood” below.</div>` : "";
+  $("#understoodBody").innerHTML = `<p class="small muted">Shown by the offline extractor. In live-LLM mode the model reads the text itself, but the dependency graph and evidence checks still use these facts.</p><h3 class="small">v1</h3>${factsTable(e.v1)}${e.v2?`<h3 class="small">v2</h3>${factsTable(e.v2)}`:""}`;
+}
+
+/* ------------------------------------------------------------ ask + revise */
+async function ask(){
+  const t = $("#askIn").value.trim(); if(!t) return;
+  try{
+    const r = await api(`/api/session/${S.sid}/ask`,{text:t});
+    S.answers.push(r.answer); $("#askIn").value=""; renderAnswers(); showMsg("");
+  }catch(e){ showMsg(esc(e.message),"err"); }
+}
+async function revise(){
+  saveEdit(); showMsg("");
+  $("#reviseBtn").disabled = true;
+  try{
+    const r = await api(`/api/session/${S.sid}/revise`,{v2:window._v2});
+    S.revised = true; S.result = r;
+    S.docs = {}; for(const k in r.diff){ S.docs[k] = {v1:r.diff[k].v1.map(l=>l.t).join("\n"), v2:r.diff[k].v2.map(l=>l.t).join("\n")}; }
+    $("#v2edit").classList.add("hidden"); $("#v2box").classList.remove("hidden");
+    $("#v2title").textContent = "v2 (applied – changes highlighted)";
+    $("#ansTitle").textContent = "Answers after revision";
+    $("#askRow").classList.add("hidden");
+    // refresh answers from rows
+    S.answers = r.rows.map(x=>x.new);
+    renderDocs(); renderAnswers(); renderResults(); renderUnderstood(); setStep(4);
+    $("#resCard").classList.remove("hidden");
+    $("#resCard").scrollIntoView({behavior:"smooth",block:"start"});
+    if(r.edited) showMsg("You edited the v2 text, so the scenario's gold labels are not used for this run.","note");
+    else if(r.status==="partial") showMsg("Partial: some answers failed and were isolated: "+esc(r.errors.join("; ")),"err");
+  }catch(e){ showMsg(esc(e.message),"err"); $("#reviseBtn").disabled = false; }
+}
+async function replay(){
+  if(!S) return;
+  saveEdit();
+  const v2 = window._v2, qs = S.answers.map(a=>a.query);
+  const orig = S.meta.id==="custom" ? null : {set:S.meta.set, scenario_id:S.meta.id};
+  try{
+    if(orig){
+      const base = await api("/api/session",orig);
+      // re-ask any extra questions the user typed (ids u*)
+      const extras = S.answers.filter(a=>/^u\d+$/.test(a.qid)).map(a=>a.query);
+      S = base;
+      for(const q of extras){ try{ const r = await api(`/api/session/${S.sid}/ask`,{text:q}); S.answers.push(r.answer);}catch(e){} }
+      onLoaded(); 
+      window._v2 = {...window._v2, ...v2}; renderDocs();
+    } else {
+      const c = {v1:Object.values(S.docs)[0].v1, v2:v2[Object.keys(v2)[0]], questions:S.answers.map(a=>a.query)};
+      S = await api("/api/session",{custom:c}); onLoaded();
+    }
+  }catch(e){ showMsg(esc(e.message),"err"); }
+}
+
+/* ------------------------------------------------------------ results tabs */
+function pct(a,b){ return b? Math.round(100*a/b):0; }
+function renderResults(){
+  const r = S.result, m = r.metrics, rows = r.rows;
+  const saved = (m.tokens_full && m.tokens_engine!=null) ? Math.round(100*(1-m.tokens_engine/m.tokens_full)) : null;
+  let h = `<div class="kpis">
+    <div class="kpi"><b>${m.recomputed} / ${m.n}</b><span>answers recomputed (full refresh: ${m.n} / ${m.n})</span><div class="bar"><i style="width:${pct(m.recomputed,m.n)}%;background:var(--red)"></i></div></div>
+    <div class="kpi"><b>${m.revalidated}</b><span>re-checked and kept (verifier here = deterministic stand-in for an LLM judge)</span><div class="bar"><i style="width:${pct(m.revalidated,m.n)}%;background:var(--amber)"></i></div></div>
+    <div class="kpi"><b>${m.retained}</b><span>retained with evidence re-validated, zero model calls</span><div class="bar"><i style="width:${pct(m.retained,m.n)}%;background:var(--green)"></i></div></div>
+    <div class="kpi"><b>${m.tokens_engine ?? "–"} <span style="font-size:12px">vs ${m.tokens_full ?? "–"}</span></b><span>est. tokens: this system vs full refresh${saved!=null?` (${saved>=0?"−":"+"}${Math.abs(saved)}%)`:""}</span></div>
+    <div class="kpi"><b>${m.needs_review||0}</b><span>not marked valid: a person must decide (conflict / cannot verify)</span></div>
+  </div>`;
+  if(r.gold_applicable){
+    h += `<div class="kpis">
+      <div class="kpi"><b>${m.correct_no_update} / ${m.n_gold}</b><span>correct with <u>no update</u> (stale answers kept)</span><div class="bar"><i style="width:${pct(m.correct_no_update,m.n_gold)}%;background:var(--red)"></i></div></div>
+      <div class="kpi"><b>${m.correct_engine} / ${m.n_gold}</b><span>correct with <u>this system</u></span><div class="bar"><i style="width:${pct(m.correct_engine,m.n_gold)}%;background:var(--green)"></i></div></div>
+      <div class="kpi"><b>${m.correct_full} / ${m.n_gold}</b><span>correct with <u>full refresh</u></span><div class="bar"><i style="width:${pct(m.correct_full,m.n_gold)}%;background:var(--blue)"></i></div></div>
+    </div>
+    <div class="note">Gold = the scenario's drafted labels (annotator and adjudication status are in the banner above the documents). “Correct” compares value, or abstention when the revision creates a conflict. ${tokNote()}</div>`;
+  } else {
+    h += `<div class="note">No gold labels for this run (${r.edited?"v2 text was edited":"custom input"}). Correctness columns are hidden; the decisions, evidence and costs above are still real engine output.</div>`;
+  }
+  if(r.chunk_summary){ const c=r.chunk_summary; h += `<p class="small muted">Chunk-level diff: ${c.added} added · ${c.deleted} deleted · ${c.modified} modified · ${c.unchanged} unchanged. Select an answer on the right to highlight its evidence in the documents.</p>`; }
+  h += `<table><tr><th>Question</th><th>Impact</th><th>Planned</th><th>Taken</th><th>Old → new</th><th>Status</th></tr>${rows.map(x=>`<tr>
+    <td>${esc(x.query)}</td><td><span class="badge b-${x.impact}">${x.impact}</span></td><td>${esc(x.action_planned)}</td>
+    <td class="act-${x.action_taken}">${esc(ACTIONS[x.action_taken]||x.action_taken)}</td>
+    <td>${fmtVal(x.old)} <span class="arrow">→</span> ${fmtVal(x.new)}</td><td><span class="badge b-${x.final_status}">${STATUS_TXT[x.final_status]||x.final_status}</span></td></tr>`).join("")}</table>`;
+  $("#tab-impact").innerHTML = h;
+  renderGraph(); renderReview();
+}
+
+function renderGraph(){
+  const g = S.result.graph; const el = $("#tab-graph");
+  if(!g || !g.nodes.length){ el.innerHTML = `<p class="muted">No dependency edges were extracted (all answers are direct facts).</p>`; return; }
+  const byDepth = {}; g.nodes.forEach(n=>{ (byDepth[n.depth] ||= []).push(n); });
+  const depths = Object.keys(byDepth).map(Number).sort((a,b)=>a-b);
+  const W = 190, H = 62, gx = 90, gy = 28, pos = {};
+  let maxRows = 0;
+  depths.forEach(d=>{ byDepth[d].forEach((n,i)=>{ pos[n.id] = {x:20 + d*(W+gx), y:20 + i*(H+gy)}; }); maxRows = Math.max(maxRows, byDepth[d].length); });
+  const width = 40 + depths.length*(W+gx), height = 40 + maxRows*(H+gy);
+  const col = n => n.changed ? "var(--red)" : n.downstream ? "var(--amber)" : "var(--green)";
+  let svg = `<svg viewBox="0 0 ${width} ${height}" style="width:${width}px;max-width:100%;max-height:520px;display:block"><defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/></marker></defs>`;
+  g.edges.forEach(e=>{
+    const a = pos[e.s], b = pos[e.t]; if(!a||!b) return;
+    const st = e.new || e.old; const dash = (!e.new) ? "5,4" : (st==="uncertain" ? "2,3" : "");
+    const c = !e.old ? "var(--blue)" : !e.new ? "var(--violet)" : (st==="uncertain" ? "var(--amber)" : "#8a94a3");
+    svg += `<path d="M${a.x+W},${a.y+H/2} C${a.x+W+gx/2},${a.y+H/2} ${b.x-gx/2},${b.y+H/2} ${b.x},${b.y+H/2}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="${dash}" marker-end="url(#ah)"><title>${esc(e.s)} → ${esc(e.t)} (${esc(e.kind)}; v1: ${e.old||"absent"}, v2: ${e.new||"absent"})</title></path>`;
+  });
+  g.nodes.forEach(n=>{
+    const p = pos[n.id]; const fmt = v=>v.map(x=>Number.isInteger(x)?x:+x.toFixed(3)).join(" | ")||"–";
+    const vals = (n.old_values.join()===n.new_values.join()) ? fmt(n.new_values) : `${fmt(n.old_values)} → ${fmt(n.new_values)}`;
+    svg += `<g><rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="9" fill="var(--panel2)" stroke="${col(n)}" stroke-width="2"/>
+      <text x="${p.x+10}" y="${p.y+19}" style="font-weight:700;font-size:12px">${esc(n.entity)}</text>
+      <text x="${p.x+10}" y="${p.y+35}" style="fill:var(--muted)">${esc(n.relation)}${n.derived?" (derived)":""}</text>
+      <text x="${p.x+10}" y="${p.y+52}">${esc(vals)}${n.queries.length?"  · "+n.queries.join(","):""}</text></g>`;
+  });
+  svg += "</svg>";
+  el.innerHTML = `<div class="legend"><span><i class="dot" style="background:var(--red)"></i>fact/rule changed</span><span><i class="dot" style="background:var(--amber)"></i>downstream of a change</span><span><i class="dot" style="background:var(--green)"></i>unaffected</span>
+    <span>── dependency</span><span style="color:var(--blue)">── new in v2</span><span style="color:var(--violet)">- - removed in v2</span><span style="color:var(--amber)">··· possible (unconfirmed)</span></div>${svg}
+    <p class="small muted">Nodes are <i>entity | relation</i> facts; an arrow means “is an operand of”. Labels after “·” are the question ids answered by that node.</p>`;
+}
+
+function renderReview(){
+  const q = S.result.review||[]; const el = $("#tab-review");
+  if(!q.length){ el.innerHTML = `<p class="muted">Nothing needs review: every answer is verified against the current corpus.</p>`; return; }
+  el.innerHTML = `<p class="small muted">These answers are <b>not</b> marked valid: the engine could not verify them against the new version (e.g. a conflict, or a change it could not explain). A person decides.</p>
+  <table><tr><th>Question</th><th>Current answer</th><th>Why</th><th>Decision</th></tr>${q.map(x=>`<tr data-q="${x.qid}">
+    <td>${esc(x.query)}</td><td>${fmtRaw(x.state,x.value,"")}</td><td>${esc(x.why||"")}<br><span class="muted small">${esc((x.reasons||[]).map(r=>REASONS[r]||r).join("; "))}</span></td>
+    <td><div class="row"><input placeholder="override value" size="10" class="ov"><button class="acc">Accept</button></div></td></tr>`).join("")}</table>`;
+  el.querySelectorAll("tr[data-q]").forEach(tr=>{
+    tr.querySelector(".acc").onclick = async ()=>{
+      try{
+        const v = tr.querySelector(".ov").value;
+        const r = await api(`/api/session/${S.sid}/resolve`,{qid:tr.dataset.q, accept:true, value:v, note:"resolved in demo UI"});
+        S.result.review = r.review; const row = S.result.rows.find(x=>x.qid===tr.dataset.q); row.final_status="valid"; row.new = r.answer;
+        renderAnswers(); renderResults(); activate("review");
+      }catch(e){ showMsg(esc(e.message),"err"); }
+    };
+  });
+}
+async function loadAudit(){
+  const el = $("#tab-audit"); el.innerHTML = "Loading…";
+  try{ const a = await api(`/api/session/${S.sid}/audit`);
+    el.innerHTML = `<p class="small muted">One record per answer per revision (plus human resolutions). Hashes/ids only; this is the engine's real audit trail.</p><pre>${esc(JSON.stringify(a,null,1))}</pre>`;
+  }catch(e){ el.innerHTML = esc(e.message); }
+}
+async function loadEvalset(){
+  const el = $("#tab-evalset"); const set = $("#setSel").value; el.innerHTML = "Running the full set…";
+  try{
+    const r = await api("/api/evalset?set="+encodeURIComponent(set));
+    const t = r.totals;
+    el.innerHTML = `<p><b>${esc(r.label)}</b> — every scenario run live through the same engine, always in the offline deterministic mode${r.capped?" (first 40 shown)":""}.</p>
+    <div class="note">Gold labels drafted by: ${esc((r.provenance.annotators||[]).join(", ")||"construction (synthetic generator)")}; independently adjudicated: ${r.provenance.any_adjudicated?"yes":"no"}. Splits: ${esc(Object.entries(r.provenance.splits).map(([k,v])=>k+" "+v).join(", "))}. ${esc(SET_NOTE[set]||"")}</div>
+    <div class="kpis"><div class="kpi"><b>${t.no} / ${t.n}</b><span>No update</span></div><div class="kpi"><b>${t.us} / ${t.n}</b><span>This system</span></div><div class="kpi"><b>${t.full} / ${t.n}</b><span>Full refresh</span></div>
+    <div class="kpi"><b>${t.tok_us} vs ${t.tok_full}</b><span>est. tokens: system vs full refresh</span></div></div>
+    <table><tr><th>Scenario</th><th>Types</th><th>Queries</th><th>No update</th><th>System</th><th>Full</th><th>Recomp./Reval./Kept</th><th>Review</th></tr>${r.rows.map(x=>x.error?`<tr><td>${esc(x.id)}</td><td colspan=7 class="act-recompute">${esc(x.error)}</td></tr>`:`<tr><td>${esc(x.id)}</td><td>${esc((x.types||[]).join("+"))}</td><td>${x.n}</td><td>${x.no_update}</td><td>${x.engine}</td><td>${x.full}</td><td>${x.recomputed}/${x.revalidated}/${x.retained}</td><td>${x.needs_review}</td></tr>`).join("")}</table>`;
+  }catch(e){ el.innerHTML = esc(e.message); }
+}
+async function loadClaims(){
+  const el = $("#tab-claims"); el.innerHTML = "Loading…";
+  try{
+    const r = await api("/api/claims");
+    const rows = r.text.split("\n").filter(l=>/^\|\s*\d+\s*\|/.test(l)).map(l=>l.split("|").slice(1,-1).map(s=>s.trim().replace(/\*\*/g,"")));
+    el.innerHTML = `<div class="note"><b>Behaviour you can verify yourself (each item below is covered by a test or was checked directly):</b><ul>
+      <li>Default mode is a deterministic pipeline (pattern-based extraction, BM25 retrieval by default (the optional “dense” retriever is LSA, not neural)), not a generative model. A live LLM is used only when started with a provider key.</li>
+      <li>It understands 7 relations (cost, memory, capacity, timeout, waiting period, claim limit, deductible) in the sentence forms listed under “Custom text”, plus sum / minimum rules.</li>
+      <li>Entity names must be Capitalised words. Number words (“ten”), “$10”, lowercase or hyphenated names are not understood: the system abstains instead of guessing. Questions naming two entities, or none, abstain.</li>
+      <li>A change it cannot verify is never presented as valid: it goes to the review queue.</li>
+      <li>Token counts are word-count estimates offline (they under-count reasoning-model output ~4x); in live-LLM mode generation tokens come from the model API. Gold labels are AI-drafted by one annotator and not independently adjudicated. The “re-check” verifier is a deterministic stand-in for an LLM judge. The whole-set evaluation always runs the offline pipeline.</li></ul></div>
+    <p class="small muted">Read at request time from <code>CLAIMS.md</code> (version <code>${esc(r.sha256||"")}</code>): what the evidence does and does not support.</p>
+      <table><tr><th>#</th><th>Claim</th><th>Status</th><th>Caveat</th></tr>${rows.map(c=>{
+        const s=c[2].toLowerCase(); const k = s.startsWith("supported")?"valid":s.startsWith("provisional")?"needs_review":"unverified";
+        return `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td><span class="badge b-${k}">${esc(c[2].split(" ").slice(0, s.startsWith("not")?2:1).join(" "))}</span></td><td class="small muted">${esc(c[4]||"")}</td></tr>`;}).join("")}</table>`;
+  }catch(e){ el.innerHTML = esc(e.message); }
+}
+function activate(t){
+  lastTab = t;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  ["impact","graph","review","audit","evalset","claims"].forEach(x=>$("#tab-"+x).classList.toggle("hidden",x!==t));
+  if(t==="audit" && S) loadAudit();
+  if(t==="evalset") loadEvalset();
+  if(t==="claims") loadClaims();
+}
+
+/* ------------------------------------------------------------ wiring */
+$("#loadBtn").onclick = startScenario;
+$("#customBtn").onclick = ()=>$("#customPanel").classList.toggle("hidden");
+$("#reviseBtn").onclick = revise;
+$("#askBtn").onclick = ask;
+$("#askIn").addEventListener("keydown",e=>{ if(e.key==="Enter") ask(); });
+$("#replayBtn").onclick = replay;
+$("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>activate(b.dataset.t));
+$("#cExample").onclick = ()=>{
+  $("#cV1").value = "Alpha Service costs 10 dollars per month.\n\nBeta Service costs 5 dollars per month.\n\nThe total cost of Bundle Pack is the sum of the cost of Alpha Service and Beta Service.\n\nAlpha Service requires 256 megabytes of memory.";
+  $("#cV2").value = "Alpha Service costs 12 dollars per month.\n\nBeta Service costs 5 dollars per month.\n\nThe total cost of Bundle Pack is the sum of the cost of Alpha Service and Beta Service.\n\nAlpha Service requires 256 megabytes of memory.";
+  $("#cQ").value = "What is the cost of Bundle Pack?\nWhat is the cost of Beta Service?\nHow much memory does Alpha Service need?";
+};
+$("#cGo").onclick = async ()=>{
+  try{ S = await api("/api/session",{custom:{v1:$("#cV1").value, v2:$("#cV2").value, questions:$("#cQ").value.split("\n")}}); $("#customPanel").classList.add("hidden"); onLoaded(); }
+  catch(e){ showMsg(esc(e.message),"err"); }
+};
+api("/api/mode").then(m=>{ MODE=m.mode; $("#modeTag").textContent = m.mode==="llm" ? "LIVE LLM: "+m.model : "offline pipeline"+(m.error?" (LLM unavailable: "+m.error.slice(0,60)+")":""); }).catch(()=>{});
+init(); setStep(1);
+</script>
+</body>
+</html>

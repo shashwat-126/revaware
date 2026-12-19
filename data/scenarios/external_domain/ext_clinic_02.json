@@ -1,0 +1,214 @@
+{
+ "scenario_id": "ext_clinic_02",
+ "domain": "clinic",
+ "split": "heldout",
+ "revision_types": [
+  "rule_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "bundle_terms": "## Lab Testing Plan\nLab Testing Plan costs 30 dollars per month.\n\n## Imaging Plan\nImaging Plan is billed at 70 dollars monthly.\n\n## Starter Bundle\nThe cost of the Starter Bundle is Lab Testing Plan and Imaging Plan added together. Pricing is reviewed each year.\n"
+  },
+  "v2": {
+   "bundle_terms": "## Lab Testing Plan\nLab Testing Plan costs 30 dollars per month.\n\n## Imaging Plan\nImaging Plan is billed at 70 dollars monthly.\n\n## Starter Bundle\nThe Starter Bundle is billed at whichever of Lab Testing Plan and Imaging Plan costs less. Pricing is reviewed each year.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Lab Testing Plan",
+    "relation": "cost",
+    "value": 30.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "bundle_terms",
+    "chunk_id": "bundle_terms#0",
+    "span": "Lab Testing Plan costs 30 dollars per month"
+   },
+   {
+    "entity": "Imaging Plan",
+    "relation": "cost",
+    "value": 70.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "bundle_terms",
+    "chunk_id": "bundle_terms#1",
+    "span": "Imaging Plan is billed at 70 dollars monthly"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Lab Testing Plan",
+    "relation": "cost",
+    "value": 30.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "bundle_terms",
+    "chunk_id": "bundle_terms#0",
+    "span": "Lab Testing Plan costs 30 dollars per month"
+   },
+   {
+    "entity": "Imaging Plan",
+    "relation": "cost",
+    "value": 70.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "bundle_terms",
+    "chunk_id": "bundle_terms#1",
+    "span": "Imaging Plan is billed at 70 dollars monthly"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Starter Bundle",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Lab Testing Plan",
+     "Imaging Plan"
+    ],
+    "form": "natural",
+    "doc": "bundle_terms",
+    "chunk_id": "bundle_terms#2",
+    "span": "The cost of the Starter Bundle is Lab Testing Plan and Imaging Plan added together"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Starter Bundle",
+    "relation": "cost",
+    "op": "min",
+    "operands": [
+     "Lab Testing Plan",
+     "Imaging Plan"
+    ],
+    "form": "natural",
+    "doc": "bundle_terms",
+    "chunk_id": "bundle_terms#2",
+    "span": "The Starter Bundle is billed at whichever of Lab Testing Plan and Imaging Plan costs less"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Lab Testing Plan|cost",
+    "target": "Starter Bundle|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Imaging Plan|cost",
+    "target": "Starter Bundle|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Lab Testing Plan|cost",
+    "target": "Starter Bundle|cost",
+    "type": "min",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Imaging Plan|cost",
+    "target": "Starter Bundle|cost",
+    "type": "min",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Starter Bundle?",
+   "key": "Starter Bundle|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 100.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "bundle_terms#0",
+    "bundle_terms#1",
+    "bundle_terms#2"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Lab Testing Plan?",
+   "key": "Lab Testing Plan|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "bundle_terms#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What does the Imaging Plan cost each month?",
+   "key": "Imaging Plan|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 70.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 70.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "bundle_terms#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "External-domain set (clinic admin), written after Phase-3 freeze. Design: stress: rule wording without recognised cue. Same author as other natural sets, gold unreviewed."
+ },
+ "design": "stress: rule wording without recognised cue"
+}

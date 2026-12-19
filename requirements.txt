@@ -1,0 +1,6 @@
+# development and tests (the runtime needs only requirements-prod.txt)
+numpy>=1.26
+flask>=3.0
+gunicorn>=22.0
+pytest>=8.0
+hypothesis

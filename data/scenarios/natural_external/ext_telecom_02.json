@@ -1,0 +1,213 @@
+{
+ "scenario_id": "ext_telecom_02",
+ "domain": "telecom",
+ "split": "heldout",
+ "revision_types": [
+  "scope_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "fibre_terms": "## Fibre Home Plan\nFibre Home Plan costs 45 dollars per month.\n\n## Fibre Mobile Plan\nFibre Mobile Plan costs 30 dollars per month.\n\n## Fibre Duo Package\nFibre Duo Package is priced as the combined cost of Fibre Home Plan and Fibre Mobile Plan. Installation is free.\n"
+  },
+  "v2": {
+   "fibre_terms": "## Fibre Home Plan\nFibre Home Plan costs 45 dollars per month, but only for new customers.\n\n## Fibre Mobile Plan\nFibre Mobile Plan costs 30 dollars per month.\n\n## Fibre Duo Package\nFibre Duo Package is priced as the combined cost of Fibre Home Plan and Fibre Mobile Plan. Installation is free.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Fibre Home Plan",
+    "relation": "cost",
+    "value": 45.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "fibre_terms",
+    "chunk_id": "fibre_terms#0",
+    "span": "Fibre Home Plan costs 45 dollars per month"
+   },
+   {
+    "entity": "Fibre Mobile Plan",
+    "relation": "cost",
+    "value": 30.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "fibre_terms",
+    "chunk_id": "fibre_terms#1",
+    "span": "Fibre Mobile Plan costs 30 dollars per month"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Fibre Home Plan",
+    "relation": "cost",
+    "value": 45.0,
+    "unit": "dollars per month",
+    "scope": "new customers",
+    "supersedes": false,
+    "doc": "fibre_terms",
+    "chunk_id": "fibre_terms#0",
+    "span": "Fibre Home Plan costs 45 dollars per month, but only for new customers"
+   },
+   {
+    "entity": "Fibre Mobile Plan",
+    "relation": "cost",
+    "value": 30.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "fibre_terms",
+    "chunk_id": "fibre_terms#1",
+    "span": "Fibre Mobile Plan costs 30 dollars per month"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Fibre Duo Package",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Fibre Home Plan",
+     "Fibre Mobile Plan"
+    ],
+    "form": "natural",
+    "doc": "fibre_terms",
+    "chunk_id": "fibre_terms#2",
+    "span": "Fibre Duo Package is priced as the combined cost of Fibre Home Plan and Fibre Mobile Plan"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Fibre Duo Package",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Fibre Home Plan",
+     "Fibre Mobile Plan"
+    ],
+    "form": "natural",
+    "doc": "fibre_terms",
+    "chunk_id": "fibre_terms#2",
+    "span": "Fibre Duo Package is priced as the combined cost of Fibre Home Plan and Fibre Mobile Plan"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Fibre Home Plan|cost",
+    "target": "Fibre Duo Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Fibre Mobile Plan|cost",
+    "target": "Fibre Duo Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Fibre Home Plan|cost",
+    "target": "Fibre Duo Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Fibre Mobile Plan|cost",
+    "target": "Fibre Duo Package|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Fibre Home Plan?",
+   "key": "Fibre Home Plan|cost",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 45.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "scope"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "fibre_terms#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What does the Fibre Duo Package cost each month?",
+   "key": "Fibre Duo Package|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 75.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Fibre Home Plan:scope"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "fibre_terms#0",
+    "fibre_terms#1",
+    "fibre_terms#2"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the cost of Fibre Mobile Plan?",
+   "key": "Fibre Mobile Plan|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "fibre_terms#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

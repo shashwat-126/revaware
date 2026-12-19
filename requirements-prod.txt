@@ -1,0 +1,4 @@
+# Runtime only (the research/evaluation tools need requirements.txt instead)
+numpy>=1.26
+flask>=3.0
+gunicorn>=22.0

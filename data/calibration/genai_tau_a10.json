@@ -1,0 +1,14 @@
+{
+ "tau": 0.04,
+ "alpha": 0.1,
+ "feasible": true,
+ "n_calibration_scenarios": 30,
+ "emp_risk": 0.02462121212121212,
+ "bound": 0.056085043988269793,
+ "label_source": "ai_drafted (not independent)",
+ "date": "2026-11-01",
+ "source": "p_scores.json",
+ "test_risk": 0.03027859237536657,
+ "n_test_scenarios": 31,
+ "test_work_rate": 0.655
+}

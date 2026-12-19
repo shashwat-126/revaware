@@ -1,0 +1,141 @@
+from __future__ import annotations
+import time
+from dataclasses import dataclass
+from typing import Dict, Optional
+from ..cost import CostMeter, approx_tokens
+from ..extraction.fact_index import FactIndex
+from ..extraction.pipeline import Extractor
+from ..generation.answer_generator import Reader, LLMReader
+from ..graph.dependency_graph import DependencyGraph
+from ..graph.graph_diff import diff_graphs
+from ..graph.graph_validation import corrupt_graphs, verify_edges
+from ..extraction.candidate_edges import candidate_edges
+from ..ingestion.version_store import Corpus
+from ..retrieval import build_retriever
+from ..revisions.change_detection import diff_corpora
+from ..schemas import AnswerRecord, split_key
+from ..validation.dependency_validator import revalidate_against_index
+from ..validation.evidence_validator import remap_citations, validate_citations
+
+
+@dataclass
+class RunConfig:
+    retrieval: str = "bm25"        # Phase 1.1: was "hybrid" (0.646 correctness at 500-800 leaves on identifier-heavy corpora; bm25 1.000)
+    k: int = 5
+    reader_level: str = "broad"
+    graph_level: str = "basic"
+    reader_mode: str = "iterative"
+    edge_drop: float = 0.0
+    false_edge: float = 0.0
+    seed: int = 0
+    rerank: bool = False
+    normalize_queries: bool = False
+    uncertain_edges: bool = False      # add membership-cue 'possible dependency' edges (Phase 4)
+    verify_edges: bool = False         # reject edges whose evidence span is not in the corpus (Phase 4)
+    distrust_added_chunks: bool = False  # H8: facts from chunks that exist only in v2 rank below facts from retained/modified chunks when sources conflict
+
+    def tag(self) -> str:
+        return f"{self.retrieval}-{self.reader_mode}-drop{self.edge_drop}-false{self.false_edge}-s{self.seed}"
+
+
+class Context:
+    """Everything a maintenance method may use for one scenario. Gold labels are never visible here."""
+    def __init__(self, scenario, cfg: RunConfig, llm_client=None, extract_llm=None):
+        # llm_client switches ANSWERING to an LLM reader; extract_llm only feeds the (code-verified) extractor levels 'llm'/'hybrid' (Phase 2, O1/O3).
+        self.sc, self.cfg, self.llm, self.extract_llm = scenario, cfg, llm_client, extract_llm
+        self.old = Corpus.from_docs("v1", scenario.documents["v1"])
+        self.new = Corpus.from_docs("v2", scenario.documents["v2"])
+        self.diff = diff_corpora(self.old, self.new)
+        self.ret_old = build_retriever(cfg.retrieval, self.old, cfg.rerank)
+        self.ret_new = build_retriever(cfg.retrieval, self.new, cfg.rerank)
+        xl = extract_llm or llm_client
+        self.ex_read = Extractor(cfg.reader_level, xl if cfg.reader_level in ("llm", "hybrid") else None)
+        self.ex_graph = Extractor(cfg.graph_level, xl if cfg.graph_level in ("llm", "hybrid") else None)
+        self.old_ext, self.new_ext = self.ex_graph.corpus(self.old), self.ex_graph.corpus(self.new)
+        og = DependencyGraph.from_extraction("v1", self.old_ext.facts, self.old_ext.rules)
+        ng = DependencyGraph.from_extraction("v2", self.new_ext.facts, self.new_ext.rules)
+        if cfg.uncertain_edges:
+            allr = self.old_ext.rules + self.new_ext.rules
+            for g_, corp_, v_ in ((og, self.old, "v1"), (ng, self.new, "v2")):
+                for e in candidate_edges(corp_.chunk_list(), allr, v_): g_.add_edge(e)
+        self.raw_old_graph, self.raw_new_graph = og, ng
+        if cfg.edge_drop or cfg.false_edge:
+            og, ng = corrupt_graphs(og, ng, cfg.edge_drop, cfg.false_edge, cfg.seed)
+        if cfg.verify_edges:
+            og, ng = og.copy(), ng.copy()
+            verify_edges(og, self.old); verify_edges(ng, self.new)
+        self.old_graph, self.new_graph = og, ng
+        self.gdiff = diff_graphs(og, ng, self.old_ext, self.new_ext)
+        self.old_fact_keys = {f.key for f in self.old_ext.facts}
+        self.new_fact_keys = {f.key for f in self.new_ext.facts}
+        self.old_index = FactIndex.build(self.old, self.ex_read)
+        self._new_index: Optional[FactIndex] = None
+        self._index_charged = False
+        self.cost = CostMeter()
+        self._init_answers: Optional[Dict[str, AnswerRecord]] = None
+
+    # ------------------------------------------------------------ cost
+    def reset_cost(self) -> CostMeter:
+        self.cost = CostMeter(); self._index_charged = False
+        return self.cost
+
+    # --------------------------------------------------------- reading
+    def _reader(self, corpus, retriever, mode=None, cost=None):
+        cost = cost or self.cost
+        if self.llm is not None:
+            return LLMReader(corpus, retriever, cost, self.llm, self.cfg.k)
+        return Reader(corpus, retriever, cost, self.ex_read, self.cfg.k, mode or self.cfg.reader_mode, self.cfg.normalize_queries)
+
+    def initial_answers(self) -> Dict[str, AnswerRecord]:
+        """Answers stored at v1 (generated by the system itself; cost not charged to maintenance)."""
+        if self._init_answers is None:
+            rd = self._reader(self.old, self.ret_old, cost=CostMeter())
+            self._init_answers = {q["qid"]: rd.answer(q["qid"], q["text"]) for q in self.sc.queries}
+        return {k: _copy(v) for k, v in self._init_answers.items()}
+
+    def recompute(self, a: AnswerRecord, mode: Optional[str] = None) -> AnswerRecord:
+        t0 = time.perf_counter()
+        new = self._reader(self.new, self.ret_new, mode).answer(a.qid, a.query)
+        new.history = a.history + [{"version": a.version_id, "state": a.state, "value": a.value}]
+        self.cost.answers_recomputed += 1
+        self.cost.wall_s += time.perf_counter() - t0
+        return new
+
+    def retain(self, a: AnswerRecord) -> AnswerRecord:
+        b = _copy(a)
+        b.citations = remap_citations(a.citations, self.diff.id_map, "v2")
+        b.last_validated = "v2"
+        self.cost.validation_checks += 1; self.cost.answers_retained += 1
+        return b
+
+    def new_index(self) -> FactIndex:
+        if self._new_index is None:
+            self._new_index = self.old_index.updated(self.new, self.ex_read, self.diff, count_cost=False)
+        if not self._index_charged:   # charge incremental re-extraction once per method run
+            for cid in self.diff.added + [n for _, n in self.diff.modified]:
+                if self.ex_read.level in ("broad", "robust", "llm", "hybrid"):
+                    self.cost.add_extraction(approx_tokens(self.new.chunks[cid].text) + 60)
+            self._index_charged = True
+        return self._new_index
+
+    def revalidate(self, a: AnswerRecord):
+        """LLM-style verification call: reads cited chunks + changed chunks. Decision uses the exact
+        incrementally-maintained fact index (idealised judge; see README limitations)."""
+        idx = self.new_index()
+        tok = sum(approx_tokens(self.new.chunks[c].text) for c in
+                  {self.diff.id_map.get(c.chunk_id, c.chunk_id) for c in a.citations} if c in self.new.chunks)
+        tok += sum(approx_tokens(self.new.chunks[n].text) for n in self.diff.added + [n for _, n in self.diff.modified])
+        self.cost.add_validation(tok + approx_tokens(a.query) + 40, 20)
+        self.cost.answers_revalidated += 1
+        ok, res = revalidate_against_index(a, idx)
+        if ok:
+            b = _copy(a); b.citations = list(res.citations); b.last_validated = "v2"
+            for c in b.citations: c.version_id = "v2"
+            self.cost.answers_retained += 1
+            return True, b
+        return False, None
+
+
+def _copy(a: AnswerRecord) -> AnswerRecord:
+    import copy
+    return copy.deepcopy(a)

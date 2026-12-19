@@ -1,0 +1,16 @@
+# Render blueprint: New + > Blueprint, pick this repository. Render builds the Dockerfile and asks you for the access key.
+services:
+  - type: web
+    name: revaware
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: REVAWARE_API_KEYS      # the access key people type on the sign-in page (you choose it when the blueprint is created)
+        sync: false
+      - key: REVAWARE_SECRET        # signs the session cookie; generated for you
+        generateValue: true
+      - key: REVAWARE_COOKIE_SECURE
+        value: "1"
+      - key: WEB_CONCURRENCY
+        value: "1"

@@ -1,0 +1,213 @@
+{
+ "scenario_id": "nat_policy_02",
+ "domain": "policy",
+ "split": "val",
+ "revision_types": [
+  "scope_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "waiting_periods": "## Standard Cover\nStandard Cover has a waiting period of 30 days.\n\n## Premium Cover\nPremium Cover imposes a 14-day waiting period.\n\n## Combined Cover\nCombined Cover applies whichever waiting period is shorter, Standard Cover or Premium Cover.\n"
+  },
+  "v2": {
+   "waiting_periods": "## Standard Cover\nStandard Cover has a waiting period of 30 days, but only for members who joined after January. Earlier members are exempt.\n\n## Premium Cover\nPremium Cover imposes a 14-day waiting period.\n\n## Combined Cover\nCombined Cover applies whichever waiting period is shorter, Standard Cover or Premium Cover.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Standard Cover",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "waiting_periods",
+    "chunk_id": "waiting_periods#0",
+    "span": "Standard Cover has a waiting period of 30 days"
+   },
+   {
+    "entity": "Premium Cover",
+    "relation": "waiting period",
+    "value": 14.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "waiting_periods",
+    "chunk_id": "waiting_periods#1",
+    "span": "Premium Cover imposes a 14-day waiting period"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Standard Cover",
+    "relation": "waiting period",
+    "value": 30.0,
+    "unit": "days",
+    "scope": "members who joined after January",
+    "supersedes": false,
+    "doc": "waiting_periods",
+    "chunk_id": "waiting_periods#0",
+    "span": "Standard Cover has a waiting period of 30 days, but only for members who joined after January"
+   },
+   {
+    "entity": "Premium Cover",
+    "relation": "waiting period",
+    "value": 14.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "waiting_periods",
+    "chunk_id": "waiting_periods#1",
+    "span": "Premium Cover imposes a 14-day waiting period"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Combined Cover",
+    "relation": "waiting period",
+    "op": "min",
+    "operands": [
+     "Standard Cover",
+     "Premium Cover"
+    ],
+    "form": "natural",
+    "doc": "waiting_periods",
+    "chunk_id": "waiting_periods#2",
+    "span": "Combined Cover applies whichever waiting period is shorter, Standard Cover or Premium Cover"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Combined Cover",
+    "relation": "waiting period",
+    "op": "min",
+    "operands": [
+     "Standard Cover",
+     "Premium Cover"
+    ],
+    "form": "natural",
+    "doc": "waiting_periods",
+    "chunk_id": "waiting_periods#2",
+    "span": "Combined Cover applies whichever waiting period is shorter, Standard Cover or Premium Cover"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Standard Cover|waiting period",
+    "target": "Combined Cover|waiting period",
+    "type": "min",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Premium Cover|waiting period",
+    "target": "Combined Cover|waiting period",
+    "type": "min",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Standard Cover|waiting period",
+    "target": "Combined Cover|waiting period",
+    "type": "min",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Premium Cover|waiting period",
+    "target": "Combined Cover|waiting period",
+    "type": "min",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the waiting period of Standard Cover?",
+   "key": "Standard Cover|waiting period",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "scope"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "waiting_periods#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "How many days must a new Premium Cover member wait?",
+   "key": "Premium Cover|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 14.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 14.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "waiting_periods#1"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the waiting period of Combined Cover?",
+   "key": "Combined Cover|waiting period",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 14.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Standard Cover:scope"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "waiting_periods#0",
+    "waiting_periods#1",
+    "waiting_periods#2"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

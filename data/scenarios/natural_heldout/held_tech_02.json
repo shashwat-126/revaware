@@ -1,0 +1,199 @@
+{
+ "scenario_id": "held_tech_02",
+ "domain": "tech",
+ "split": "heldout",
+ "revision_types": [
+  "deletion"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "security": "## Vault Service\nVault Service has 4096 megabytes of RAM.\n\n## Audit Service\nAudit Service uses 512 megabytes of memory.\n\n## Security Stack\nThe total memory of Security Stack adds up Vault Service and Audit Service.\n"
+  },
+  "v2": {
+   "security": "## Vault Service\nThe memory footprint of Vault Service is being re-measured.\n\n## Audit Service\nAudit Service uses 512 megabytes of memory.\n\n## Security Stack\nThe total memory of Security Stack adds up Vault Service and Audit Service.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Vault Service",
+    "relation": "memory",
+    "value": 4096.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "security",
+    "chunk_id": "security#0",
+    "span": "Vault Service has 4096 megabytes of RAM"
+   },
+   {
+    "entity": "Audit Service",
+    "relation": "memory",
+    "value": 512.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "security",
+    "chunk_id": "security#1",
+    "span": "Audit Service uses 512 megabytes of memory"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Audit Service",
+    "relation": "memory",
+    "value": 512.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "security",
+    "chunk_id": "security#1",
+    "span": "Audit Service uses 512 megabytes of memory"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Security Stack",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Vault Service",
+     "Audit Service"
+    ],
+    "form": "natural",
+    "doc": "security",
+    "chunk_id": "security#2",
+    "span": "The total memory of Security Stack adds up Vault Service and Audit Service"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Security Stack",
+    "relation": "memory",
+    "op": "sum",
+    "operands": [
+     "Vault Service",
+     "Audit Service"
+    ],
+    "form": "natural",
+    "doc": "security",
+    "chunk_id": "security#2",
+    "span": "The total memory of Security Stack adds up Vault Service and Audit Service"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Vault Service|memory",
+    "target": "Security Stack|memory",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Audit Service|memory",
+    "target": "Security Stack|memory",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Vault Service|memory",
+    "target": "Security Stack|memory",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Audit Service|memory",
+    "target": "Security Stack|memory",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the memory of Vault Service?",
+   "key": "Vault Service|memory",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 4096.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "insufficient_evidence"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": []
+  },
+  {
+   "qid": "q2",
+   "text": "How much memory does Security Stack need overall?",
+   "key": "Security Stack|memory",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 4608.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Vault Service:insufficient_evidence"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "security#1",
+    "security#2"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the memory of Audit Service?",
+   "key": "Audit Service|memory",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 512.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 512.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "security#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

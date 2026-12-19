@@ -1,0 +1,271 @@
+{
+ "scenario_id": "nat_faq_01",
+ "domain": "faq",
+ "split": "test",
+ "revision_types": [
+  "conflict"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "faq": "## How much does Nimbus Storage cost?\nNimbus Storage costs 20 dollars per month. It includes 100 gigabytes of space.\n\n## What does Nimbus Backup cost?\nNimbus Backup costs 8 dollars per month.\n\n## What is Nimbus Suite?\nNimbus Suite is priced as the combined cost of Nimbus Storage and Nimbus Backup.\n\n## How much memory does Nimbus Storage need?\nNimbus Storage requires 512 megabytes of memory.\n"
+  },
+  "v2": {
+   "faq": "## How much does Nimbus Storage cost?\nNimbus Storage costs 20 dollars per month. It includes 100 gigabytes of space.\n\n## What does Nimbus Backup cost?\nNimbus Backup costs 8 dollars per month.\n\n## What is Nimbus Suite?\nNimbus Suite is priced as the combined cost of Nimbus Storage and Nimbus Backup.\n\n## How much memory does Nimbus Storage need?\nNimbus Storage requires 512 megabytes of memory.\n\n## Community answer: pricing\nSeveral users report that Nimbus Storage costs 25 dollars per month.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Nimbus Storage",
+    "relation": "cost",
+    "value": 20.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "faq",
+    "chunk_id": "faq#0",
+    "span": "Nimbus Storage costs 20 dollars per month"
+   },
+   {
+    "entity": "Nimbus Backup",
+    "relation": "cost",
+    "value": 8.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "faq",
+    "chunk_id": "faq#1",
+    "span": "Nimbus Backup costs 8 dollars per month"
+   },
+   {
+    "entity": "Nimbus Storage",
+    "relation": "memory",
+    "value": 512.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "faq",
+    "chunk_id": "faq#3",
+    "span": "Nimbus Storage requires 512 megabytes of memory"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Nimbus Storage",
+    "relation": "cost",
+    "value": 20.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "faq",
+    "chunk_id": "faq#0",
+    "span": "Nimbus Storage costs 20 dollars per month"
+   },
+   {
+    "entity": "Nimbus Backup",
+    "relation": "cost",
+    "value": 8.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "faq",
+    "chunk_id": "faq#1",
+    "span": "Nimbus Backup costs 8 dollars per month"
+   },
+   {
+    "entity": "Nimbus Storage",
+    "relation": "memory",
+    "value": 512.0,
+    "unit": "megabytes",
+    "scope": null,
+    "supersedes": false,
+    "doc": "faq",
+    "chunk_id": "faq#3",
+    "span": "Nimbus Storage requires 512 megabytes of memory"
+   },
+   {
+    "entity": "Nimbus Storage",
+    "relation": "cost",
+    "value": 25.0,
+    "unit": "dollars per month",
+    "scope": null,
+    "supersedes": false,
+    "doc": "faq",
+    "chunk_id": "faq#4",
+    "span": "Several users report that Nimbus Storage costs 25 dollars per month"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Nimbus Suite",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Nimbus Storage",
+     "Nimbus Backup"
+    ],
+    "form": "natural",
+    "doc": "faq",
+    "chunk_id": "faq#2",
+    "span": "Nimbus Suite is priced as the combined cost of Nimbus Storage and Nimbus Backup"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Nimbus Suite",
+    "relation": "cost",
+    "op": "sum",
+    "operands": [
+     "Nimbus Storage",
+     "Nimbus Backup"
+    ],
+    "form": "natural",
+    "doc": "faq",
+    "chunk_id": "faq#2",
+    "span": "Nimbus Suite is priced as the combined cost of Nimbus Storage and Nimbus Backup"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Nimbus Storage|cost",
+    "target": "Nimbus Suite|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Nimbus Backup|cost",
+    "target": "Nimbus Suite|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Nimbus Storage|cost",
+    "target": "Nimbus Suite|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Nimbus Backup|cost",
+    "target": "Nimbus Suite|cost",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the cost of Nimbus Storage?",
+   "key": "Nimbus Storage|cost",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "conflict"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "faq#0",
+    "faq#4"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the cost of Nimbus Backup?",
+   "key": "Nimbus Backup|cost",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 8.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 8.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "faq#1"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the monthly price of Nimbus Suite?",
+   "key": "Nimbus Suite|cost",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 28.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "dependency:Nimbus Storage:conflict"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "faq#0",
+    "faq#1",
+    "faq#2",
+    "faq#4"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "How much memory does Nimbus Storage need?",
+   "key": "Nimbus Storage|memory",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 512.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 512.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "faq#3"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

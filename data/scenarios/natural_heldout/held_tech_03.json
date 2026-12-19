@@ -1,0 +1,250 @@
+{
+ "scenario_id": "held_tech_03",
+ "domain": "tech",
+ "split": "heldout",
+ "revision_types": [
+  "rule_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 3
+ },
+ "documents": {
+  "v1": {
+   "shards": "## Shard One\nShard One handles 120 requests per second.\n\n## Shard Two\nShard Two handles 90 requests per second.\n\n## Shard Three\nShard Three handles 150 requests per second.\n\n## Shard Group\nThe capacity of Shard Group is the sum of Shard One, Shard Two and Shard Three.\n"
+  },
+  "v2": {
+   "shards": "## Shard One\nShard One handles 120 requests per second.\n\n## Shard Two\nShard Two handles 90 requests per second.\n\n## Shard Three\nShard Three handles 150 requests per second.\n\n## Shard Group\nShard Group is limited by the smallest capacity among Shard One, Shard Two and Shard Three.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Shard One",
+    "relation": "capacity",
+    "value": 120.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "shards",
+    "chunk_id": "shards#0",
+    "span": "Shard One handles 120 requests per second"
+   },
+   {
+    "entity": "Shard Two",
+    "relation": "capacity",
+    "value": 90.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "shards",
+    "chunk_id": "shards#1",
+    "span": "Shard Two handles 90 requests per second"
+   },
+   {
+    "entity": "Shard Three",
+    "relation": "capacity",
+    "value": 150.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "shards",
+    "chunk_id": "shards#2",
+    "span": "Shard Three handles 150 requests per second"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Shard One",
+    "relation": "capacity",
+    "value": 120.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "shards",
+    "chunk_id": "shards#0",
+    "span": "Shard One handles 120 requests per second"
+   },
+   {
+    "entity": "Shard Two",
+    "relation": "capacity",
+    "value": 90.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "shards",
+    "chunk_id": "shards#1",
+    "span": "Shard Two handles 90 requests per second"
+   },
+   {
+    "entity": "Shard Three",
+    "relation": "capacity",
+    "value": 150.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "shards",
+    "chunk_id": "shards#2",
+    "span": "Shard Three handles 150 requests per second"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Shard Group",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Shard One",
+     "Shard Two",
+     "Shard Three"
+    ],
+    "form": "natural",
+    "doc": "shards",
+    "chunk_id": "shards#3",
+    "span": "The capacity of Shard Group is the sum of Shard One, Shard Two and Shard Three"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Shard Group",
+    "relation": "capacity",
+    "op": "min",
+    "operands": [
+     "Shard One",
+     "Shard Two",
+     "Shard Three"
+    ],
+    "form": "natural",
+    "doc": "shards",
+    "chunk_id": "shards#3",
+    "span": "Shard Group is limited by the smallest capacity among Shard One, Shard Two and Shard Three"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Shard One|capacity",
+    "target": "Shard Group|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Shard Two|capacity",
+    "target": "Shard Group|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Shard Three|capacity",
+    "target": "Shard Group|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Shard One|capacity",
+    "target": "Shard Group|capacity",
+    "type": "min",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Shard Two|capacity",
+    "target": "Shard Group|capacity",
+    "type": "min",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Shard Three|capacity",
+    "target": "Shard Group|capacity",
+    "type": "min",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Shard Group?",
+   "key": "Shard Group|capacity",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 360.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 90.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "shards#0",
+    "shards#1",
+    "shards#2",
+    "shards#3"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the capacity of Shard Two?",
+   "key": "Shard Two|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 90.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 90.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "shards#1"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "Roughly how many requests per second does Shard One serve?",
+   "key": "Shard One|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 120.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 120.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "shards#0"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "scenario_id": "ext_warranty_02",
+ "domain": "warranty",
+ "split": "heldout",
+ "revision_types": [
+  "paraphrase"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "warranty_terms": "## Tablet Care Plan\nTablet Care Plan covers claims up to 600 dollars. The deductible of Tablet Care Plan is 40 dollars. Tablet Care Plan has a waiting period of 10 days.\n\n## Watch Care Plan\nWatch Care Plan covers claims up to 250 dollars. The deductible of Watch Care Plan is 20 dollars.\n"
+  },
+  "v2": {
+   "warranty_terms": "## Tablet Care Plan\nClaims on Tablet Care Plan are capped at 600 dollars. Tablet Care Plan applies a 40-dollar deductible. You must wait 10 days after purchase before Tablet Care Plan applies.\n\n## Watch Care Plan\nWatch Care Plan covers claims up to 250 dollars. The deductible of Watch Care Plan is 20 dollars.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Tablet Care Plan",
+    "relation": "claim limit",
+    "value": 600.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "Tablet Care Plan covers claims up to 600 dollars"
+   },
+   {
+    "entity": "Tablet Care Plan",
+    "relation": "deductible",
+    "value": 40.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "The deductible of Tablet Care Plan is 40 dollars"
+   },
+   {
+    "entity": "Tablet Care Plan",
+    "relation": "waiting period",
+    "value": 10.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "Tablet Care Plan has a waiting period of 10 days"
+   },
+   {
+    "entity": "Watch Care Plan",
+    "relation": "claim limit",
+    "value": 250.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#1",
+    "span": "Watch Care Plan covers claims up to 250 dollars"
+   },
+   {
+    "entity": "Watch Care Plan",
+    "relation": "deductible",
+    "value": 20.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#1",
+    "span": "The deductible of Watch Care Plan is 20 dollars"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Tablet Care Plan",
+    "relation": "claim limit",
+    "value": 600.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "Claims on Tablet Care Plan are capped at 600 dollars"
+   },
+   {
+    "entity": "Tablet Care Plan",
+    "relation": "deductible",
+    "value": 40.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "Tablet Care Plan applies a 40-dollar deductible"
+   },
+   {
+    "entity": "Tablet Care Plan",
+    "relation": "waiting period",
+    "value": 10.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#0",
+    "span": "You must wait 10 days after purchase before Tablet Care Plan applies"
+   },
+   {
+    "entity": "Watch Care Plan",
+    "relation": "claim limit",
+    "value": 250.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#1",
+    "span": "Watch Care Plan covers claims up to 250 dollars"
+   },
+   {
+    "entity": "Watch Care Plan",
+    "relation": "deductible",
+    "value": 20.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "warranty_terms",
+    "chunk_id": "warranty_terms#1",
+    "span": "The deductible of Watch Care Plan is 20 dollars"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the claim limit of Tablet Care Plan?",
+   "key": "Tablet Care Plan|claim limit",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 600.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 600.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "warranty_terms#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What deductible applies to Tablet Care Plan?",
+   "key": "Tablet Care Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 40.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 40.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "warranty_terms#0"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the waiting period of Tablet Care Plan?",
+   "key": "Tablet Care Plan|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 10.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 10.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "warranty_terms#0"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the claim limit of Watch Care Plan?",
+   "key": "Watch Care Plan|claim limit",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 250.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 250.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "warranty_terms#1"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "What is the deductible of Watch Care Plan?",
+   "key": "Watch Care Plan|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "warranty_terms#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

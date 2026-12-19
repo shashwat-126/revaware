@@ -1,0 +1,305 @@
+{
+ "scenario_id": "nat_tech_01",
+ "domain": "tech",
+ "split": "dev",
+ "revision_types": [
+  "value_change"
+ ],
+ "difficulty": {
+  "depth": 1,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "gateway_guide": "## Overview\nThe Edge Tier fronts all public traffic. It is built from two gateways, Atlas Gateway and Beacon Gateway, and has been in service since the spring release.\n\n## Atlas Gateway\nAtlas Gateway handles 400 requests per second at peak. Requests that wait longer than that are dropped, so Atlas Gateway times out after 30 seconds.\n\n## Beacon Gateway\nBeacon Gateway is rated for 250 requests per second under normal load. Its timeout is 20 seconds.\n\n## Capacity planning\nTaken together, Atlas Gateway and Beacon Gateway give the Edge Tier a total capacity equal to the sum of their individual capacities. Plan upgrades with this combined figure in mind.\n",
+   "ops_runbook": "## Maintenance\nThe Edge Tier is patched on the first Tuesday of every month. Patching usually takes about 2 hours.\n"
+  },
+  "v2": {
+   "gateway_guide": "## Overview\nThe Edge Tier fronts all public traffic. It is built from two gateways, Atlas Gateway and Beacon Gateway, and has been in service since the spring release.\n\n## Atlas Gateway\nFollowing the hardware refresh, Atlas Gateway handles 520 requests per second at peak. Requests that wait longer than that are dropped, so Atlas Gateway times out after 30 seconds.\n\n## Beacon Gateway\nBeacon Gateway is rated for 250 requests per second under normal load. Its timeout is 20 seconds.\n\n## Capacity planning\nTaken together, Atlas Gateway and Beacon Gateway give the Edge Tier a total capacity equal to the sum of their individual capacities. Plan upgrades with this combined figure in mind.\n",
+   "ops_runbook": "## Maintenance\nThe Edge Tier is patched on the first Tuesday of every month. Patching usually takes about 2 hours.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Atlas Gateway",
+    "relation": "capacity",
+    "value": 400.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#1",
+    "span": "Atlas Gateway handles 400 requests per second"
+   },
+   {
+    "entity": "Atlas Gateway",
+    "relation": "timeout",
+    "value": 30.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false,
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#1",
+    "span": "Atlas Gateway times out after 30 seconds"
+   },
+   {
+    "entity": "Beacon Gateway",
+    "relation": "capacity",
+    "value": 250.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#2",
+    "span": "Beacon Gateway is rated for 250 requests per second"
+   },
+   {
+    "entity": "Beacon Gateway",
+    "relation": "timeout",
+    "value": 20.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false,
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#2",
+    "span": "Its timeout is 20 seconds"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Atlas Gateway",
+    "relation": "capacity",
+    "value": 520.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#1",
+    "span": "Atlas Gateway handles 520 requests per second"
+   },
+   {
+    "entity": "Atlas Gateway",
+    "relation": "timeout",
+    "value": 30.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false,
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#1",
+    "span": "Atlas Gateway times out after 30 seconds"
+   },
+   {
+    "entity": "Beacon Gateway",
+    "relation": "capacity",
+    "value": 250.0,
+    "unit": "requests per second",
+    "scope": null,
+    "supersedes": false,
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#2",
+    "span": "Beacon Gateway is rated for 250 requests per second"
+   },
+   {
+    "entity": "Beacon Gateway",
+    "relation": "timeout",
+    "value": 20.0,
+    "unit": "seconds",
+    "scope": null,
+    "supersedes": false,
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#2",
+    "span": "Its timeout is 20 seconds"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [
+   {
+    "target": "Edge Tier",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Atlas Gateway",
+     "Beacon Gateway"
+    ],
+    "form": "natural",
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#3",
+    "span": "Taken together, Atlas Gateway and Beacon Gateway give the Edge Tier a total capacity equal to the sum of their individual capacities"
+   }
+  ],
+  "v2": [
+   {
+    "target": "Edge Tier",
+    "relation": "capacity",
+    "op": "sum",
+    "operands": [
+     "Atlas Gateway",
+     "Beacon Gateway"
+    ],
+    "form": "natural",
+    "doc": "gateway_guide",
+    "chunk_id": "gateway_guide#3",
+    "span": "Taken together, Atlas Gateway and Beacon Gateway give the Edge Tier a total capacity equal to the sum of their individual capacities"
+   }
+  ]
+ },
+ "gold_edges": {
+  "v1": [
+   {
+    "source": "Atlas Gateway|capacity",
+    "target": "Edge Tier|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Beacon Gateway|capacity",
+    "target": "Edge Tier|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ],
+  "v2": [
+   {
+    "source": "Atlas Gateway|capacity",
+    "target": "Edge Tier|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   },
+   {
+    "source": "Beacon Gateway|capacity",
+    "target": "Edge Tier|capacity",
+    "type": "sum",
+    "extractable_by_basic": null
+   }
+  ]
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the capacity of Edge Tier?",
+   "key": "Edge Tier|capacity",
+   "category": "derived",
+   "depth": 1,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 650.0,
+    "reason": "derived"
+   },
+   "new": {
+    "state": "value",
+    "value": 770.0,
+    "reason": "derived"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "gateway_guide#1",
+    "gateway_guide#2",
+    "gateway_guide#3"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "How many requests per second can Atlas Gateway handle?",
+   "key": "Atlas Gateway|capacity",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 400.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 520.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "gateway_guide#1"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "What is the capacity of Beacon Gateway?",
+   "key": "Beacon Gateway|capacity",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 250.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 250.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "gateway_guide#2"
+   ]
+  },
+  {
+   "qid": "q4",
+   "text": "What is the timeout of Atlas Gateway?",
+   "key": "Atlas Gateway|timeout",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 30.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "gateway_guide#1"
+   ]
+  },
+  {
+   "qid": "q5",
+   "text": "After how many seconds does Beacon Gateway time out?",
+   "key": "Beacon Gateway|timeout",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 20.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "gateway_guide#2"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Natural prose written by the drafter, not by the system under test and not tuned against it. Gold labels need independent human review (see docs/ANNOTATION_GUIDE.md)."
+ }
+}

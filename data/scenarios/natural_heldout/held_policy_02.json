@@ -1,0 +1,157 @@
+{
+ "scenario_id": "held_policy_02",
+ "domain": "policy",
+ "split": "heldout",
+ "revision_types": [
+  "scope_change"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "permits": "## Resident Permit\nResident Permit takes 21 days to process.\n\n## Visitor Permit\nVisitor Permit takes 5 days to process.\n"
+  },
+  "v2": {
+   "permits": "## Resident Permit\nResident Permit takes 21 days to process for applicants outside the capital region.\n\n## Visitor Permit\nVisitor Permit takes 5 days to process.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Resident Permit",
+    "relation": "waiting period",
+    "value": 21.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "permits",
+    "chunk_id": "permits#0",
+    "span": "Resident Permit takes 21 days to process"
+   },
+   {
+    "entity": "Visitor Permit",
+    "relation": "waiting period",
+    "value": 5.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "permits",
+    "chunk_id": "permits#1",
+    "span": "Visitor Permit takes 5 days to process"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Resident Permit",
+    "relation": "waiting period",
+    "value": 21.0,
+    "unit": "days",
+    "scope": "applicants outside the capital region",
+    "supersedes": false,
+    "doc": "permits",
+    "chunk_id": "permits#0",
+    "span": "Resident Permit takes 21 days to process for applicants outside the capital region"
+   },
+   {
+    "entity": "Visitor Permit",
+    "relation": "waiting period",
+    "value": 5.0,
+    "unit": "days",
+    "scope": null,
+    "supersedes": false,
+    "doc": "permits",
+    "chunk_id": "permits#1",
+    "span": "Visitor Permit takes 5 days to process"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the waiting period of Resident Permit?",
+   "key": "Resident Permit|waiting period",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 21.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "scope"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "permits#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the waiting period of Visitor Permit?",
+   "key": "Visitor Permit|waiting period",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 5.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 5.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "permits#1"
+   ]
+  },
+  {
+   "qid": "q3",
+   "text": "How many days does a Resident Permit take?",
+   "key": "Resident Permit|waiting period",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "natural",
+   "old": {
+    "state": "value",
+    "value": 21.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "abstain",
+    "value": null,
+    "reason": "scope"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "permits#0"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "Held-out stress set written after the Phase-3 freeze; same author as the pilot, gold unreviewed."
+ }
+}

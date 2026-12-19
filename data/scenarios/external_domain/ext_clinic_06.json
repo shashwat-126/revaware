@@ -1,0 +1,135 @@
+{
+ "scenario_id": "ext_clinic_06",
+ "domain": "clinic",
+ "split": "heldout",
+ "revision_types": [
+  "value_change"
+ ],
+ "difficulty": {
+  "depth": 0,
+  "n_leaf": 2
+ },
+ "documents": {
+  "v1": {
+   "departments": "## Radiology\nRadiology has a deductible of 200 dollars.\n\n## Pharmacy\nPharmacy has a deductible of 50 dollars.\n"
+  },
+  "v2": {
+   "departments": "## Radiology\nRadiology now has a deductible of 250 dollars.\n\n## Pharmacy\nPharmacy has a deductible of 50 dollars.\n"
+  }
+ },
+ "gold_facts": {
+  "v1": [
+   {
+    "entity": "Radiology",
+    "relation": "deductible",
+    "value": 200.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "departments",
+    "chunk_id": "departments#0",
+    "span": "Radiology has a deductible of 200 dollars"
+   },
+   {
+    "entity": "Pharmacy",
+    "relation": "deductible",
+    "value": 50.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "departments",
+    "chunk_id": "departments#1",
+    "span": "Pharmacy has a deductible of 50 dollars"
+   }
+  ],
+  "v2": [
+   {
+    "entity": "Radiology",
+    "relation": "deductible",
+    "value": 250.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "departments",
+    "chunk_id": "departments#0",
+    "span": "Radiology now has a deductible of 250 dollars"
+   },
+   {
+    "entity": "Pharmacy",
+    "relation": "deductible",
+    "value": 50.0,
+    "unit": "dollars",
+    "scope": null,
+    "supersedes": false,
+    "doc": "departments",
+    "chunk_id": "departments#1",
+    "span": "Pharmacy has a deductible of 50 dollars"
+   }
+  ]
+ },
+ "gold_rules": {
+  "v1": [],
+  "v2": []
+ },
+ "gold_edges": {
+  "v1": [],
+  "v2": []
+ },
+ "queries": [
+  {
+   "qid": "q1",
+   "text": "What is the deductible of Radiology?",
+   "key": "Radiology|deductible",
+   "category": "direct",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 200.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 250.0,
+    "reason": "direct"
+   },
+   "gold_impact": "affected",
+   "dependency_impacted": true,
+   "evidence_new": [
+    "departments#0"
+   ]
+  },
+  {
+   "qid": "q2",
+   "text": "What is the deductible of Pharmacy?",
+   "key": "Pharmacy|deductible",
+   "category": "unrelated",
+   "depth": 0,
+   "query_form": "canonical",
+   "old": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "direct"
+   },
+   "new": {
+    "state": "value",
+    "value": 50.0,
+    "reason": "direct"
+   },
+   "gold_impact": "unaffected",
+   "dependency_impacted": false,
+   "evidence_new": [
+    "departments#1"
+   ]
+  }
+ ],
+ "annotation": {
+  "status": "author_drafted_unreviewed",
+  "annotators": [
+   "claude (drafting)"
+  ],
+  "adjudicated": false,
+  "notes": "External-domain set (clinic admin), written after Phase-3 freeze. Design: stress: single-word entity names. Same author as other natural sets, gold unreviewed."
+ },
+ "design": "stress: single-word entity names"
+}
